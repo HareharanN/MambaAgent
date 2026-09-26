@@ -1,194 +1,154 @@
 # MambaAgent
 
-A retrieval-augmented, sandbox-verified coding agent. Given a repository and a
-task, it retrieves relevant code, asks a model to rewrite the file, runs the
-tests in an isolated container, and feeds failures back until the tests pass
-or the retry budget runs out.
+Research artifact for **"Beyond Quadratic Attention: Retrieval-Augmented Mamba
+Selective State Space Models for Memory-Efficient Repository-Level Coding
+Agents."**
 
-Built for the MambaAgent paper: the generator is any OpenAI-compatible server,
-so the same agent runs against Codestral Mamba 7B and the Qwen2.5-Coder
-Transformer baseline with only the prompt format changing.
+MambaAgent is a retrieval-augmented, sandbox-verified coding agent. Given a
+repository and a task, it retrieves relevant code, asks a model to rewrite the
+file, runs the tests in an isolated container, and feeds failures back until
+the tests pass or the retry budget runs out. It runs unchanged on any model
+behind an OpenAI-compatible completions endpoint; the paper evaluates it on
+Codestral Mamba 7B (a pure state space model) and Qwen2.5-Coder-7B-Instruct
+(a Transformer).
 
-| Paper stage (Fig. 1) | Module |
+This repository holds the agent, the evaluation harnesses, the Part 1 training
+and replication scripts, and the per-task result files behind every table and
+figure in the paper.
+
+## Layout
+
+| Path | Contents |
 |---|---|
-| Indexer | `index.py`, `chunking.py` |
-| Retriever | `retrieval.py`, `lexical.py` |
-| Context packer | `packing.py`, `tokens.py` |
-| Generator | `llm.py`, `prompts.py` |
-| Executor | `sandbox.py` |
-| ReAct loop | `agent.py`, `edits.py` |
+| `src/mambaagent/` | The agent: indexer, hybrid retriever, packer, generator client, Docker sandbox, retry loop |
+| `src/mambaagent/evals/` | HumanEvalFix harness (`mambaagent-hefix`) |
+| `eval/` | RepoBench harness, coherence probe, serving-capacity sweep, re-scoring and analysis scripts |
+| `training/` | Part 1: JavaCorpus preparation, fine-tuning, the base paper's own evaluation path, checkpoint conversion |
+| `results/` | Per-task outputs behind every table (see below) |
+| `examples/demo_repo/` | Small repository with a planted bug, used by the tests and for demos |
+| `tests/` | Tests covering chunking, retrieval, packing, edit parsing, the sandbox and the full loop |
+| `demo/` | Interactive demo (in progress) |
+| `paper/` | Paper source and figures |
 
 ## Install
 
-Into the existing laptop environment:
-
 ```bash
-cd mambaagent
-source ~/mamba-eval/.venv/bin/activate
-uv pip install -e ".[dense,dev]"
-python -m pytest            # 122 passed with Docker; 121 + 1 skipped without
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[dense,dev,eval]"
+python -m pytest          # the sandbox test needs Docker; it skips without it
 ```
 
-The sandbox needs Docker. On WSL, either enable Docker Desktop's WSL
-integration or install Docker Engine inside the distribution, then check with
-`docker version`. `--sandbox local` runs without isolation, for debugging only.
+The agent needs a running vLLM server and Docker. Nothing here downloads model
+weights.
 
-## Run locally (laptop, 4060)
+## Run the agent
 
-Serve a small instruction-tuned model:
-
-```bash
-export VLLM_WSL2_ENABLE_PIN_MEMORY=1 VLLM_USE_FLASHINFER_SAMPLER=0
-vllm serve Qwen/Qwen2.5-Coder-1.5B-Instruct --served-model-name qwen \
-  --max-model-len 8192 --gpu-memory-utilization 0.85 --port 8000
-```
-
-Then, in another terminal:
+Serve a model, then point the agent at a repository:
 
 ```bash
+vllm serve mistralai/Mamba-Codestral-7B-v0.1 --served-model-name codestral \
+  --max-model-len 16384 --gpu-memory-utilization 0.90 --max-num-seqs 64 \
+  --no-enable-prefix-caching --port 8000
+
 mambaagent run examples/demo_repo "discounted prices come out wrong" \
-  --base-url http://localhost:8000 --model qwen --format chatml \
-  --test "python -m unittest discover -s tests -t ." \
-  --trace runs/demo.jsonl
+  --base-url http://localhost:8000 --model codestral --format mistral \
+  --test "python -m unittest discover -s tests -t ." --trace runs/demo.jsonl
 ```
 
-The repository is never modified. The diff is printed on success; add
-`--apply` to write it back.
+The repository is never modified; the diff is printed, and `--apply` writes it
+back. Use `--format mistral` for Codestral Mamba and `--format chatml` for
+Qwen. `mambaagent --help` lists the rest.
 
-## Run against Codestral on the pod
+`--max-num-seqs 64` is required for Codestral Mamba on a 48 GB card: vLLM's
+default reserves recurrent state for 256 slots during profiling and runs out of
+memory.
 
-Forward the pod's vLLM port over SSH rather than using the HTTP proxy, which
-can time out on long generations:
+## Reproduce the paper's results
 
-```bash
-ssh -N -L 8000:localhost:8000 -p <PORT> root@<IP>     # leave running
-```
+Every run writes per-task CSV or JSONL, so results can be re-scored offline
+without a GPU.
 
-```bash
-mambaagent run <repo> "<task>" --base-url http://localhost:8000 \
-  --model codestral --format mistral --test "<command>" --trace runs/codestral.jsonl
-```
-
-Codestral's HF tokenizer ships without a chat template, so the agent renders
-the Mistral `[INST]` format itself and uses `/v1/completions`. Before the first
-real run, confirm `[INST]` is read as a control token and not as text:
+**HumanEvalFix (agent repair).** Validate the harness with no model, then
+evaluate:
 
 ```bash
-curl -s localhost:8000/tokenize -H 'Content-Type: application/json' \
-  -d '{"model":"codestral","prompt":"[INST] hi [/INST]","add_special_tokens":false}'
-```
-
-Expect a handful of token ids. If `[INST]` expands into several pieces, use
-`--format plain`.
-
-## Useful commands
-
-```bash
-mambaagent index  <repo>                  # build or refresh the index
-mambaagent search <repo> "query" -k 8     # see what retrieval returns
-mambaagent run    <repo> "task" ...       # run the agent
-```
-
-Key `run` options:
-
-| Option | Default | Meaning |
-|---|---|---|
-| `--format` | `chatml` | `chatml` (Qwen), `mistral` (Codestral), `chat`, `plain` |
-| `--test` | byte-compile | command that must exit 0 |
-| `--target` | top retrieved file | file the agent may edit (repeatable) |
-| `--budget` | 8192 | prompt + generation tokens; checked against the server |
-| `--top-k` | 4 | retrieved excerpts |
-| `--retries` | 3 | extra attempts after the first |
-| `--tokenizer` | `server` | exact counts via `/tokenize`; or an HF id; or `none` |
-| `--embedder` | MiniLM-L6-v2 | any sentence-transformers id, or `hash` (offline) |
-| `--retrieval` | `hybrid` | `dense`, `lexical`, or `hybrid` |
-| `--history` | `last` | `last` (bounded) or `full` (accumulating, like a chat agent) |
-| `--feedback` | `attempt` | `attempt` (failed code + error) or `error` (error only) |
-
-Server settings can be set once with `MAMBAAGENT_BASE_URL`, `MAMBAAGENT_MODEL`,
-`MAMBAAGENT_FORMAT` and `MAMBAAGENT_TOKENIZER`.
-
-## Trace format (RQ5)
-
-`--trace` appends one JSON object per turn:
-
-| Field | Meaning |
-|---|---|
-| `turn`, `ok`, `stage`, `summary` | outcome; stage is `parse`, `validate`, `exec` or `applied` |
-| `prompt_tokens` | server-reported prompt size, including template tokens |
-| `prompt_tokens_local` | packer's count of system + user text |
-| `completion_tokens`, `finish_reason` | generation size; `length` means it was cut off |
-| `gen_latency_s` | client-measured generation time |
-| `rtt_s` | round trip to `/health` just before generating |
-| `exec_s`, `exit_code` | sandbox run |
-| `sections` | token cost of system, task, format, feedback, editable, excerpts |
-| `editable`, `excerpts`, `edited` | what the model saw and changed |
-
-For a remote server, `gen_latency_s - rtt_s` approximates server-side time.
-Prompt size grows across turns as feedback accumulates, which is the
-multi-turn cost being measured.
-
-## Evaluation: HumanEvalFix
-
-164 Python functions with human-written bugs, from HumanEvalPack. Each becomes
-a two-file repo; the agent may edit only `solution.py` and sees the tests.
-
-```bash
-uv pip install -e ".[eval]"
-
-# 1. Check the harness with no model: canonical passes, buggy fails, everywhere.
 mambaagent-hefix --out runs/hefix --validate
-
-# 2. Evaluate. Resumable: rerun the same command after an interruption.
-mambaagent-hefix --out runs/hefix_qwen15 \
-  --base-url http://localhost:8000 --model qwen --format chatml
-
-# 3. Re-print the summary at any time.
-mambaagent-hefix --out runs/hefix_qwen15 --summary
+mambaagent-hefix --out runs/hefix_codestral \
+  --base-url http://localhost:8000 --model codestral --format mistral \
+  --tokenizer mistralai/Mamba-Codestral-7B-v0.1 --budget 16384
+mambaagent-hefix --out runs/hefix_codestral_full --history full   # same, full transcript
 ```
 
-The summary reports pass on turn 1 (a single attempt, the closest analogue to
-published pass@1), pass within all turns (what execution feedback adds), the
-cumulative curve, pass rate by bug type, the share of retries that merely
-repeat an earlier response, and mean prompt size and latency per turn. Keep
-`--workers 1` when latency matters; parallel requests share the GPU.
-
-`--history last` (default) shows the last failed attempt in full and earlier
-ones as one-line summaries, so prompts plateau. `--history full` keeps every
-attempt, the way a chat-style agent accumulates its transcript, so prompts grow
-each turn; when the budget fills, the oldest attempts are compacted first. RQ5
-runs both.
-
-## Design decisions
-
-- **Whole-file edits, not diffs.** Small models produce malformed patches far
-  more often than they misplace a file. Only files shown in full may be
-  rewritten, so a rewrite can never silently drop code the model never saw.
-- **Test files are read-only.** Unless named with `--target`, test files are
-  shown as context but cannot be edited; otherwise an agent can pass by
-  rewriting the test that judges it.
-- **Every turn starts from the original code.** Failed edits are reverted, not
-  accumulated. Turn N sees the original plus everything it has been told.
-- **Few snippets, never padding.** The RQ4 pilot measured roughly 4 ES points
-  lost per extra snippet, so the packer fills the budget in priority order
-  (instructions, feedback, editable files, then excerpts) and stops.
-- **Hybrid retrieval.** Dense and BM25 rankings fused with reciprocal rank
-  fusion. The pilot found a general-purpose embedder alone contributed little
-  on code; identifier matching with camelCase/snake_case splitting and light
-  stemming covers what it misses.
-- **Server-side token counts.** The served model's tokenizer counts the budget,
-  so it is exact for every model with no tokenizer download.
-- **Hardened sandbox.** No network, memory capped with no swap, capped CPU and
-  process count, all capabilities dropped, read-only root, non-root user, and
-  a timeout that kills the container.
-
-## Tests
+**RepoBench (repository-level completion).** The 200 cached tasks are in
+`results/repobench/tasks_java_8k.jsonl`, so every configuration scores
+identical samples:
 
 ```bash
-python -m pytest                       # all tests
-python -m pytest tests/test_cli.py     # end to end over HTTP
+python eval/repobench_eval.py --model codestral --port 8000 \
+  --tokenizer mistralai/Mamba-Codestral-7B-v0.1 --level 8k --limit 200 \
+  --tasks-file results/repobench/tasks_java_8k.jsonl \
+  --budget 8192 --context-mode retrieve --postprocess firstline \
+  --out out/codestral_b8192.csv
 ```
 
-The suite drives the full CLI against a local HTTP server that emulates vLLM's
-completion, tokenize and detokenize endpoints, so the whole loop is tested
-without a GPU. The Docker test runs only where Docker is available.
+**Serving capacity.** One server start per context length, with every server
+log kept:
+
+```bash
+python eval/efficiency_matrix.py --model <path> --name codestral \
+  --lengths 1024 2048 4096 8192 16384 32768 \
+  --extra "--no-enable-prefix-caching --max-num-seqs 64" --out out/matrix
+```
+
+**Usable context.**
+
+```bash
+python eval/coherence_probe_v2.py --model codestral --port 8000 \
+  --source <java-source-tree> --targets 1000 4000 8000 16000 32000 \
+  --repeats 5 --out out/probe.csv
+```
+
+**Re-scoring and tables.** RepoBench results in the paper use the
+first-code-line rule, which skips leading blank and comment-only lines before
+taking the first line; `paper_numbers.py` regenerates the per-cell and per-turn
+tables from stored outputs:
+
+```bash
+python eval/rescore_repobench.py results/repobench
+python eval/paper_numbers.py --repobench results/repobench --hefix results/humanevalfix
+```
+
+## Results
+
+| Directory | Behind |
+|---|---|
+| `results/repobench/` | Context-budget sweep and retrieval ablation: 32 cells across both 7B models, six budgets and four context modes, plus the 200 cached tasks |
+| `results/humanevalfix/` | Six agent runs (both 7B models under bounded and full history, and the 1.5B baseline), each with `results.jsonl`, per-turn `trace.jsonl` and the configuration it used |
+| `results/probes/` | Long-prompt coherence probes to 512,000 tokens, the serving-capacity sweeps for both models, and every server log |
+| `results/coherence/` | The 130M fine-tunes probed on normalized and raw Java source |
+
+The trace files carry every turn's prompt size, output size, temperature, seed,
+round-trip time and raw response, which is what the per-turn cost table is
+computed from.
+
+## What is not here
+
+The 130M checkpoints and the released predictions of Liu *et al.* are on
+Zenodo (DOI 10.5281/zenodo.17103446) and are not redistributed here. Model
+weights, virtual environments and Hugging Face caches are excluded.
+
+## Citation
+
+```bibtex
+@inproceedings{hareharan2026mambaagent,
+  title  = {Beyond Quadratic Attention: Retrieval-Augmented Mamba Selective
+            State Space Models for Memory-Efficient Repository-Level Coding
+            Agents},
+  author = {Hareharan N},
+  year   = {2026}
+}
+```
+
+## License
+
+MIT. See `LICENSE`.
