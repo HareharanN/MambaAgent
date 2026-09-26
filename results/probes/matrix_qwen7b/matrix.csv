@@ -1,0 +1,7 @@
+model,max_model_len,status,max_concurrency,kv_cache_tokens,available_gib,weights_gib,startup_s,error
+qwen7b,1024,ok,475.98,487408.0,26.03,14.29,250.4,
+qwen7b,2048,ok,237.99,487408.0,26.03,14.29,154.2,
+qwen7b,4096,ok,119.0,487408.0,26.03,14.29,158.2,
+qwen7b,8192,ok,59.5,487408.0,26.03,14.29,160.3,
+qwen7b,16384,ok,29.75,487408.0,26.03,14.29,158.2,
+qwen7b,32768,ok,14.87,487408.0,26.03,14.29,154.2,

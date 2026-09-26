@@ -1,0 +1,6 @@
+{"model": "qwen7b", "max_model_len": 1024, "status": "ok", "startup_s": 250.4, "max_concurrency": 475.98, "kv_cache_tokens": 487408.0, "available_gib": 26.03, "weights_gib": 14.29}
+{"model": "qwen7b", "max_model_len": 2048, "status": "ok", "startup_s": 154.2, "max_concurrency": 237.99, "kv_cache_tokens": 487408.0, "available_gib": 26.03, "weights_gib": 14.29}
+{"model": "qwen7b", "max_model_len": 4096, "status": "ok", "startup_s": 158.2, "max_concurrency": 119.0, "kv_cache_tokens": 487408.0, "available_gib": 26.03, "weights_gib": 14.29}
+{"model": "qwen7b", "max_model_len": 8192, "status": "ok", "startup_s": 160.3, "max_concurrency": 59.5, "kv_cache_tokens": 487408.0, "available_gib": 26.03, "weights_gib": 14.29}
+{"model": "qwen7b", "max_model_len": 16384, "status": "ok", "startup_s": 158.2, "max_concurrency": 29.75, "kv_cache_tokens": 487408.0, "available_gib": 26.03, "weights_gib": 14.29}
+{"model": "qwen7b", "max_model_len": 32768, "status": "ok", "startup_s": 154.2, "max_concurrency": 14.87, "kv_cache_tokens": 487408.0, "available_gib": 26.03, "weights_gib": 14.29}

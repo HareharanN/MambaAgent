@@ -1,0 +1,202 @@
+model,target,rep,start_unit,prompt_tokens,prompt_tokens_server,completion_tokens,es,is_empty,wall_s,error,completion,ground_truth
+codestral,192000,0,AbstractLangTest.java,191983,191983,64,50.0,0,31.492,,"ul()));
+        assertEquals(""range"", e.getParameterName());
+    }
+
+    @Test
+    void testContains_String() {
+        final CharRange range = CharRange.is('c');
+        assertFalse(range.contains(""b""));
+        assertTrue(range.contains(""","ull));
+        assertEquals(""range"", e.getMessage());
+    }
+
+    @Test
+    void testEmptySet() {
+        // isNotIn(MIN_VALUE, MAX_VALUE) denotes the empty set: it excludes the entire character space.
+        final CharRange emptySet = Cha"
+codestral,192000,1,CalendarUtilsTest.java,191978,191978,64,96.44,0,32.888,,"().getDeclaringClass());
+        assertEquals(PubliclyShadowedChild.class, FieldUtils.getDeclaredField(PubliclyShadowedChild.class, ""b"").g().getDeclaringClass());
+        assertEquals(PubliclyShadowedChild.class, FieldUtils.getDeclaredField(","etDeclaringClass());
+        assertEquals(PubliclyShadowedChild.class, FieldUtils.getDeclaredField(PubliclyShadowedChild.class, ""b"").getDeclaringClass());
+        assertEquals(PubliclyShadowedChild.class, FieldUtils.getDeclaredField(Publicly"
+codestral,192000,2,FailableDoubleBinaryOperatorTest.java,191981,191981,64,100.0,0,34.42,,"base).append(""a"", (char) 65).toString());
+        assertEquals(baseStr + ""[a=A,b=B]"", new ToStringBuilder(base).append(""a"", (char) 65).append(""b"", (char) 66).toString());
+   ","base).append(""a"", (char) 65).toString());
+        assertEquals(baseStr + ""[a=A,b=B]"", new ToStringBuilder(base).append(""a"", (char) 65).append(""b"", (char) 66).toString());"
+codestral,192000,3,CharSet.java,191988,191988,64,88.43,0,35.583,," A {@code null} String will return {@code -1}. A {@code null} or zero length search array will return {@code -1}.
+     * </p>
+     *
+     * <pre>
+     * StringUtils.indexOfAny(null, *)                  = -1
+    ","A {@code null} String will return {@code -1}. A {@code null} search string will return {@code -1}.
+     * </p>
+     *
+     * <pre>
+     * StringUtils.indexOfAny(null, *)            = -1
+     * StringUtils."
+codestral,192000,4,UncheckedExecutionException.java,192018,192018,64,62.58,0,36.637,,"Transients  whether to include transient fields
+     * @param reflectUpToClass  last superclass to include for comparison
+     * @param excludeFields  fields to exclude
+     * @return {@code true} if the two Objects have tested equals.
+     * @see EqualsExclude","Transients  whether to include transient fields
+     * @param reflectUpToClass  The superclass to reflect up to (inclusive),
+     *  may be {@code null}
+     * @param testRecursive  whether to call reflection equals on non-primitive
+     *  fields recursively.
+"
+codestral,256000,0,AbstractLangTest.java,255984,255984,64,50.21,0,50.936,,"ONS);
+        final String maxClassNameWithDimensions = maxClassName + maxDimensions;
+        assertGetClassReturnsClass(maxClassName);
+        assertGetClassReturnsClass(maxClassNameWithDimensions);
+        assertGetClassThrowsClassNotFound(maxClassName + ""a"");
+        assert","ONS);
+        final String maxOpens = StringUtils.repeat(""["", MAX_ARRAY_DIMENSIONS);
+        assertThrows(ClassNotFoundException.class, () -> ClassUtils.getClass(maxClassName));
+        assertNotNull(ClassUtils.getClass(""java.lang.String"" + maxDimensions));
+        assertThrow"
+codestral,256000,1,CalendarUtilsTest.java,256004,256004,64,77.4,0,51.946,,"auseContains(TEST_MESSAGE));
+        assertTrue(trace.causeContains(TEST_MESSAGE_2));
+        assertTrue(message.contains(TEST_MESSAGE_2));
+    }
+
+    @Test
+    void testContextedExceptionStringThrowableContext() {
+        exceptionContext = new","ontains(""ContextedException""));
+        assertTrue(trace.contains(TEST_MESSAGE));
+        assertTrue(trace.contains(TEST_MESSAGE_2));
+        assertTrue(message.contains(TEST_MESSAGE_2));
+    }
+
+    @Test
+    void testContextedExceptionStringThr"
+codestral,256000,2,FailableDoubleBinaryOperatorTest.java,256013,256013,64,98.41,0,51.812,,".insert(index, null, null)      = null
+     * ArrayUtil.insert(index, array, null)     = cloned copy of 'array'
+     * ArrayUtil.insert(index, null, values)    = null
+     * </pre>
+     *
+     *","s.insert(index, null, null)      = null
+     * ArrayUtils.insert(index, array, null)     = cloned copy of 'array'
+     * ArrayUtils.insert(index, null, values)    = null
+     * </pre>
+     *
+   "
+codestral,256000,3,CharSet.java,256011,256011,64,100.0,0,53.009,," *
+     * @param str     The CharSequence to check, may be null.
+     * @param prefix  The prefix to find, may be null.
+     * @return {@code true} if the CharSequence starts with the prefix, case-sensitive, or both {@code null}.
+","*
+     * @param str    The CharSequence to check, may be null.
+     * @param prefix The prefix to find, may be null.
+     * @return {@code true} if the CharSequence starts with the prefix, case-sensitive, or both {@code null}.
+ "
+codestral,256000,4,UncheckedExecutionException.java,255998,255998,64,60.67,0,51.3,,"    }
+
+    /**
+     * Appends to the {@code toString} the {@code toString} of an {@link Object}.
+     *
+     * <p>
+     * A {@code null} {@code toString} is ignored.
+     * </p>
+     *
+     *","    }
+
+    /**
+     * Appends to the {@code toString} another toString.
+     * <p>
+     * NOTE: It assumes that the toString has been created from the same ToStringStyle.
+     * </p>
+    "
+codestral,384000,0,AbstractLangTest.java,384009,384009,64,72.13,0,77.23,,"(""<<A>>"").matches());
+    }
+
+    @Test
+    void testDotAllPattern() {
+        assertTrue(RegExUtils.dotAll(""<A>.*</A>"").ma(""<<A>>"").matches());
+    }
+
+    @Test
+    void testDotAll","tcher(""<A>\nxy\n</A>"").matches());
+    }
+
+    @Test
+    void testDotAllMatcher() {
+        assertTrue(RegExUtils.dotAllMatcher(""<A>.*</A>"", (CharSequence) ""<A>\nxy\n</A>"").matches("
+codestral,384000,1,CalendarUtilsTest.java,384011,384011,64,81.4,0,77.481,,"ither(0, -1, new CompareToBuilder().append(o1, o2, String.CASE_INSENSITIVE_ORDER).toComparison());
+        o2 = ""Wilma"";
+        assertTrue(new CompareToBuilder().append(o1, o2, String","quals(0, new CompareToBuilder().append(o1, o2, String.CASE_INSENSITIVE_ORDER).toComparison());
+        assertEquals(0, new CompareToBuilder().append(o2, o1, String.CASE_INSENSITIVE_ORD"
+codestral,384000,2,FailableDoubleBinaryOperatorTest.java,383996,383996,64,41.33,0,77.261,,"ired rightmost sub-packages will be shortened. For example, if the class name is
+     * {@code org.apache.commons.lang3.StringUtils}, the abbreviated class name will be {@code o.a.c.l.StringUtils}.
+     * </p>","ckage names are shortened, the class simple name remains untouched. (See examples.)
+     * </p>
+     * <p>
+     * The result will be longer than the desired length only if all the package names shortened to a "
+codestral,384000,3,CharSet.java,383990,383990,64,96.96,0,78.264,,"
+     * @param end  The inclusive end value, not null.
+     * @param value  The object to validate, not null.
+     * @param message  The {@link String#format(String, Object...)} exception message if invalid, not null.
+     * @param values ","m end  The inclusive end value, not null.
+     * @param value  The object to validate, not null.
+     * @param message  The {@link String#format(String, Object...)} exception message if invalid, not null.
+     * @param values  The o"
+codestral,384000,4,UncheckedExecutionException.java,383999,383999,64,88.35,0,77.361,,"elength(nullArray, nullArray));
+        assertTrue(ArrayUtils.isSamelength(nullArray, emptyArray));
+        assertFalse(ArrayUtils.isSamelength(nullArray, oneArray));
+        assertFalse(ArrayUtils.isSamelength(nullArray, twoArray","eLength(emptyArray, nullArray));
+        assertTrue(ArrayUtils.isSameLength(emptyArray, emptyArray));
+        assertFalse(ArrayUtils.isSameLength(emptyArray, oneArray));
+        assertFalse(ArrayUtils.isSameLength(emptyArray, twoA"
+codestral,512000,0,AbstractLangTest.java,512023,512023,64,97.44,0,105.434,," assertEquals(expectedResults.length, results.length);
+            for (int i = 0; i < expectedResults.length; i++) {
+                assertEquals(expectedResults[i], results[i]);
+            }
+        }
+
+        {
+            final String[] results;
+           ","         assertEquals(expectedResults.length, results.length);
+            for (int i = 0; i < expectedResults.length; i++) {
+                assertEquals(expectedResults[i], results[i]);
+            }
+        }
+
+        {
+            final String[]"
+codestral,512000,1,CalendarUtilsTest.java,512000,512000,64,90.61,0,106.691,," * @param toIndex   The index of the last element (exclusive) to be filled with {@code '\0'}.
+     * @return The given array.
+     * @see Arrays#fill(char[],int,int,char)
+     * @see ArrayFill#fill(char"," * @param toIndex   The index of the last element (exclusive) to be filled with {@code '\0'}.
+     * @return The given array.
+     * @see Arrays#fill(char[], int, int, char)
+     * @since 3.21.0
+     *"
+codestral,512000,2,FailableDoubleBinaryOperatorTest.java,511975,511975,64,96.72,0,104.354,," ls.EMPTY },
+                            { ""\u000e"", StringUtils.EMPTY },
+                            { ""\u000f"", StringUtils.EMPTY },
+                            { ""\u0010"", StringUtils.EMPTY },
+                            { ""\u0011"",","ls.EMPTY },
+                            { ""\u000c"", StringUtils.EMPTY },
+                            { ""\u000e"", StringUtils.EMPTY },
+                            { ""\u000f"", StringUtils.EMPTY },
+                            { ""\u0010"","
+codestral,512000,3,CharSet.java,512003,512003,64,100.0,0,103.315,,"Words</th>
+     *   <th>wrapOn</th>
+     *   <th>result</th>
+     *  </tr>
+     *  <tr>
+     *   <td>null</td>
+     *   <td>*</td>","Words</th>
+     *   <th>wrapOn</th>
+     *   <th>result</th>
+     *  </tr>
+     *  <tr>
+     *   <td>null</td>
+     *   <td>*</td>"
+codestral,512000,4,UncheckedExecutionException.java,512002,512002,64,99.77,0,103.149,," ""char -> double"");
+        assertFalse(ClassUtils.isAssignable(Character.class, Boolean.TYPE, true), ""char -> boolean"");
+        // test int conversions
+        assertFalse(ClassUtils.isAssignable(Integer.class, Character.TYPE, true), ""int ->"," ""char -> double"");
+        assertFalse(ClassUtils.isAssignable(Character.class, Boolean.TYPE, true), ""char -> boolean"");
+        // test int conversions
+        assertFalse(ClassUtils.isAssignable(Integer.class, Character.TYPE, true), ""int -"

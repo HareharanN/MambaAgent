@@ -1,0 +1,9 @@
+nohup: ignoring input
+qwen7b @   1,024: starting... ok      concurrency=475.98   (250s)
+qwen7b @   2,048: starting... ok      concurrency=237.99   (154s)
+qwen7b @   4,096: starting... ok      concurrency=119.0    (158s)
+qwen7b @   8,192: starting... ok      concurrency=59.5     (160s)
+qwen7b @  16,384: starting... ok      concurrency=29.75    (158s)
+qwen7b @  32,768: starting... ok      concurrency=14.87    (154s)
+
+wrote /workspace/results/matrix_qwen7b/matrix.csv

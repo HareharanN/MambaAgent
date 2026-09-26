@@ -1,0 +1,6 @@
+model,max_model_len,status,max_concurrency,kv_cache_tokens,available_gib,weights_gib,startup_s,error
+codestral,1024,ok,217.0,222208.0,27.99,13.63,292.4,
+codestral,2048,ok,217.0,444416.0,27.99,13.63,192.3,
+codestral,4096,ok,217.0,888832.0,28.03,13.63,188.2,
+codestral,8192,ok,217.0,1777664.0,28.03,13.63,186.2,
+codestral,16384,ok,217.0,3555328.0,28.03,13.63,186.2,

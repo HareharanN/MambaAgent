@@ -1,0 +1,51 @@
+nohup: ignoring input
+corpus: 625 units, 8,451,601 chars
+    1000 rep0 @   994 tok  ES= 84.07   1.573s  '} @Retention(RetentionPolicy.RUNTIME) @Target(Elemen'
+    1000 rep1 @   984 tok  ES= 48.39   1.223s  'arUtils#getYear(LocalDate)} */ @Test void testGetYea'
+    1000 rep2 @   980 tok  ES= 93.42   1.221s  '} @Test void testAndThen_invokesBothConsumers() thro'
+    1000 rep3 @   979 tok  ES= 55.37   1.222s  'characters</li> * <li>{@code "a-z"} * - set containi'
+    1000 rep4 @  1013 tok  ES= 80.11   1.205s  'ionUtils.toUnmodifiableList()); } /** * Maps the giv'
+    4000 rep0 @  4000 tok  ES= 45.41   1.671s  'rees() { assertNotEquals(field1, field2); assertNotE'
+    4000 rep1 @  3995 tok  ES= 42.93   1.666s  'TestGmtMinus3(expectedValue, pattern, TimeZone.getDe'
+    4000 rep2 @  4009 tok  ES= 40.85   1.672s  'and * the terms of the license. * * You are free to '
+    4000 rep3 @  3991 tok  ES= 60.00   1.671s  'final CharSet chars = CharSet.getInstance(set); retu'
+    4000 rep4 @  3989 tok  ES= 37.91   1.680s  'bandonedLockCheck} you can check if a lock is held b'
+    8000 rep0 @  7983 tok  ES= 76.69   2.347s  '.getProcessor(IA64); assertEqualsTypeNotNull(Process'
+    8000 rep1 @  8008 tok  ES= 62.02   2.333s  'Calendar.set(Calendar.MILLISECOND, 1); assertEquals('
+    8000 rep2 @  8009 tok  ES= 80.43   2.313s  'static org.apache.commons.lang3.LangAssertions.asser'
+    8000 rep3 @  7998 tok  ES= 39.48   2.360s  '* Converts a character to a character array. * * @pa'
+    8000 rep4 @  8003 tok  ES= 47.54   2.323s  'the JDK is * used. * </p> * * <p> * The {@link org.a'
+   16000 rep0 @ 15976 tok  ES= 97.79   3.577s  '; newArra = ArrayUtils.addFirst((short[]) null, (sho'
+   16000 rep1 @ 15986 tok  ES= 41.76   3.617s  '* * Any January 1 could be considered as the ultimat'
+   16000 rep2 @ 15993 tok  ES=  0.00   2.621s  '```'
+   16000 rep3 @ 16003 tok  ES= 53.10   3.656s  'ation of the classifiers used to identify the class '
+   16000 rep4 @ 15989 tok  ES= 98.33   3.648s  '*/ public static <O> Builder<O> builder() { return n'
+   32000 rep0 @ 32000 tok  ES= 98.66   6.300s  'Wint[]{1, 0, 2, 3}, ArrayUtils.insert(1, array, 0));'
+   32000 rep1 @ 32023 tok  ES= 73.63   6.380s  'atic Date ceiling(Calendar calendar, int field) asse'
+   32000 rep2 @ 31985 tok  ES= 73.50   6.398s  ').apply(null, null)); assertThrows(IOException.class'
+   32000 rep3 @ 31993 tok  ES= 92.83   6.468s  'return Integer.TYPE.equals(toClass) || Long.TYPE.equ'
+   32000 rep4 @ 32025 tok  ES= 98.76   6.540s  '* s not assignable. * @throws IllegalAccessException'
+   64000 rep0 @ 63983 tok  ES= 43.79  12.104s  '& Serializable) null)); } @Test void testClone() { f'
+   64000 rep1 @ 63975 tok  ES= 84.09  12.281s  'DurationFormatUtils.formatDurationWords(120 * 1000, '
+   64000 rep2 @ 64018 tok  ES= 46.62  12.456s  '} @Test void testFullExample() throws SecurityExcept'
+   64000 rep3 @ 63983 tok  ES= 97.28  12.530s  '* @param <O> Input type. * @param <R> Return type. *'
+   64000 rep4 @ 64005 tok  ES= 73.79  12.757s  'na be assigned // are the class and Object if (type '
+  128000 rep0 @128023 tok  ES= 75.74  24.577s  'assertEquals(4, array[1]); assertEquals(1, array[2])'
+  128000 rep1 @127999 tok  ES= 48.79  25.403s  'ones.getTimeZone("America/New_York"); assertEquals(t'
+  128000 rep2 @127994 tok  ES= 59.28  26.031s  'new HashCodeBuilder(INITIAL, CONSTANT).append(member'
+  128000 rep3 @127981 tok  ES= 59.49  26.491s  'I>{@code text.replaceAll(regex, replacement)}</lI> *'
+  128000 rep4 @128004 tok  ES= 76.48  26.313s  '* @param <E> The type of checked exception the consu'
+
+wrote 35 rows to /workspace/results/codestral_gt_raw.csv
+
+ target   n  mean ES   median     min     max  empty
+   1000   5    72.27    80.11   48.39   93.42   0/5
+   4000   5    45.42    42.93   37.91   60.00   0/5
+   8000   5    61.23    62.02   39.48   80.43   0/5
+  16000   5    58.20    53.10    0.00   98.33   0/5
+  32000   5    87.48    92.83   73.50   98.76   0/5
+  64000   5    69.11    73.79   43.79   97.28   0/5
+ 128000   5    63.96    59.49   48.79   76.48   0/5
+
+baseline (shortest prompt) mean ES = 72.27
+Read the cliff as the length where mean ES drops well below the baseline, or where empties appear.

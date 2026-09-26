@@ -1,0 +1,204 @@
+model,target,rep,start_unit,prompt_tokens,prompt_tokens_server,completion_tokens,es,is_empty,wall_s,error,completion,ground_truth
+ft4096,500,0,AnnotationUtils.java,506,506,64,36.89,0,0.431,,". This is used to avoid the need to * create a new instance of {@link AnnotationUtils} * and to avoid the need to create a new instance of {@link AnnotationUtils} * to be created. * * @see <a href=""http://docs.oracle.com/javase/7/"," as recommended.
+     */
+    private static final ToStringStyle TO_STRING_STYLE = new ToStringStyle() {
+
+        /** Serialization version */
+        private static final long serialVersionUID = 1L;
+
+        {
+            setDefau"
+ft4096,500,1,Functions.java,510,510,64,39.12,0,0.134,,"Case); } </pre> */ public static < T , R > Function apply ( final Function < T , R > function , final String ... values ) { return apply ( function , values ) ; } } </s>40> </s>40> </s>40> </s>40> </s","Case)  = ""A""
+     * Functions.applyNonNull(null, String::toUpperCase) = null
+     * Functions.applyNonNull(""a"", s -> null)            = null
+     * }</pre>
+     * <p>
+     * Useful when working with e"
+ft4096,500,2,package-info.java,514,514,64,30.81,0,0.133,, // <-- this is a proxy class. // <-- this is a proxy class. // <-- this is a proxy class. // <-- this is a proxy class. // <-- this is a proxy class. // <-- this is a proxy class. // <-- this is a proxy class. //,"
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.concurrent.CopyOnWriteArrayList;
+
+import org.apache.commons.lang3.ArrayUtils;
+import org.apache.commons.lang3.Seriali"
+ft4096,500,3,ReflectionToStringBuilderCustomImplementationNoForceTest.java,479,479,64,39.54,0,0.135,,uncher.CommandLine ; import org . apache . commons . lang3 . builder . CommandLine ; import org . apache . commons . lang3 . builder . CommandLineBuilder ; import org . apache . commons . lang3 . builder . CommandLineBuilder ; import org . apache . commons . lang,"ng3.builder;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.lang.reflect.Field;
+
+import org.junit.jupiter.api.Test;
+
+/**
+ * Tests {@link ReflectionToStringBuilder} always uses {@link ReflectionToStringBuilder#getValue(Field)} to get th"
+ft4096,500,4,TypeLiteralTest.java,485,485,64,49.06,0,0.143,,">(), new TypeLiteral<String>()) ; } } } ) ) ; } } </s><s>></s> <s>Test</s> </s><s>Test</s> </s><s>Test"" </s><s>Test</s> </s",">() {
+        }, new TypeLiteral<List<String>>() {
+        });
+    }
+
+    @SuppressWarnings(""rawtypes"")
+    @Test
+    void "
+ft4096,1000,0,AnnotationUtils.java,1021,1021,64,38.53,0,0.134,,"ithElement the element to compare against. * @return the value of the element, or <tt>null</tt> if the element is <tt>null</tt>. * @throws IllegalArgumentException if the element is <tt>null</tt> or <tt>null</tt> if the element is","componentType The component type of the array
+     * @param o1 The first object
+     * @param o2 The second object
+     * @return A flag whether these objects are equal
+     */
+    private static boolean arrayMemberEquals(final Cl"
+ft4096,1000,1,Functions.java,988,988,64,27.05,0,0.137,,===== null // <p> // <p> // <p> // <p> // <p> // <p> // <p> // <p> // <p> // <p> // <p> // <p> // <p> // <p> // <p> //,"          = null
+     * Functions.applyNonNull("" a "", String::toUpperCase, s -> null)    = null
+     * }</pre>
+     * "
+ft4096,1000,2,package-info.java,1018,1018,64,24.52,0,0.14,,"_e_error, ExceptionUtils::r_e_error, ExceptionUtils::r_e_error, ExceptionUtils::r_e_error, ExceptionUtils::r_e_error, ExceptionUtils::r_e_error, ExceptionUtils::r_e_error, ExceptionUtils::r_","ethrow);
+        }
+
+        /**
+         * Constructs a new instance.
+         *
+         * @param handler Handles Throwables.
+         * @since 3.15.0
+         */
+        public ProxyInvoca"
+ft4096,1000,3,ReflectionToStringBuilderCustomImplementationNoForceTest.java,1025,1025,64,58.56,0,0.151,,"_DISABLED_PROPERTY_KEY , value = false) public class ReflectionToStringBuilderExcludeTest extends ReflectionToStringBuilder { private final String CUSTOM_PREFIX = ""prefix:string"" ; private final String field = ""string"" ; private final String object = ""object"" ; private final","_ACCESSIBLE, value = ""false"")
+public class ReflectionToStringBuilderExcludeNoForceTest extends ReflectionToStringBuilderExcludeTest {
+    // TODO Override failing methods with new assertions
+}
+
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contr"
+ft4096,1000,4,TypeLiteralTest.java,1014,1014,64,30.96,0,0.138,,"ureAssertionError(null); } public static void assertNull ( String message , Object ... args ) { assertNull ( message , args ) ; } public static void assertNull ( String message , Object ... args ) { assertNull ( message , args ) ; } public static void assertNull ( String message , Object","ort static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.awt.Insets;
+import java.io.Serializable;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
+import java.lang.reflect.GenericArrayType;
+import java.lang.reflect.Method;
+import java.lang.reflect.Paramet"
+ft4096,2000,0,AnnotationUtils.java,1992,1992,64,50.27,0,0.163,,1 = a2 . annotationType ( ) ; final Class<? extends Annotation > t2 = a2 . annotationType ( ) ; if ( type1 . equals ( t1 ) && type2 . equals ( t2 ) ) { return true ; } if ( type1 . equals ( t1 ) &&,"ype2 = a2.annotationType();
+        Validate.notNull(type1, ""Annotation %s with null annotationType()"", a1);
+        Validate.notNull(type2, ""Annotation %s with null annotationType()"", a2);
+       "
+ft4096,2000,1,Functions.java,1982,1982,64,64.89,0,0.158,,"2, final Function < T , R > mapper3 , final Function < T , R > mapper4 ) { return applyNonNull(null, mapper1, mapper2, mapper3, mapper4); } }","2,
+            final Function<? super V, ? extends R> mapper3) {
+        return applyNonNull(applyNonNull(applyNonNull(value1, mapper1), mapp"
+ft4096,2000,2,package-info.java,2025,2025,64,45.45,0,0.16,,uned listener interface. * <p> * This constructor is needed for serialization. * </p> * * <p> * The constructor is called to create a new EventListenerSupport object which supports the * * specified listener interface. * </p> * * <p> * The constructor is called to create,"ovided
+     * listener interface using the specified class loader to create the JDK
+     * dynamic proxy.
+     *
+     * @param listenerInterface The listener interface.
+     * @param classLoader       The class loader.
+     * @throws NullPointerException if {@code listen"
+ft4096,2000,3,ReflectionToStringBuilderCustomImplementationNoForceTest.java,1992,1992,64,49.62,0,0.149,,_FIELD_NAME)); // This is a test for the test String toString = builder.toString(); assertTrueIfAccessible(toString.contains(INTEGER_FIELD_NAME)); assertTrueIfAccessible(toString.contains(STRING_FIELD_NAME)); } },"_FIELD_NAME));
+        assertTrueIfAccessible(toString.contains(STRING_FIELD_NAME));
+
+        builder = new ReflectionToStringBuilder(SECOND_NULL, null, null, null, false, false, true);
+        toString = builder"
+ft4096,2000,4,TypeLiteralTest.java,2024,2024,64,34.43,0,0.149,,pe() throws Exception; // test return a Stripe object. return new Stripe(0.0); // test return a Stripe object. return new Stripe(1.0); // test return a Stripe object. return new Stripe(1.0); // test return a Stripe object.,"ng[] m1();
+    public abstract <K, V> Map<? extends K, V[]> m10();
+    public abstract <K, V> Map<? extends K, List<V[]>> m11();
+    public abstract List m12();
+    public abstract Map m13();
+    public abstract Properties"
+ft4096,4000,0,AnnotationUtils.java,4000,4000,64,44.0,0,0.206,,"a-z]"") // .setCharSequence(""abc"") // .setString(""abc"") // .setString(""abc"") // .setString(""abc"") // .setString(""abc"") // .setString(""abc"") // .setString(""abc"") // .setString(""abc"") // .",""")
+ *     .setSuffix(""]"")
+ *     .setDelimiter("", "")
+ *     .get();
+ * }
+ * ...
+ * // Builds straight into a StringBuilder:
+ * StringBuilder sbuilder = new StringBuilder(""1"");
+ * JOINER"
+ft4096,4000,1,Functions.java,3988,3988,64,44.91,0,0.191,,"ly-typed wrapper for the given <em>consumer</em> Method. For example, a classic setter method (as opposed * * to a fluent setter). You call the BiConsumer with two arguments: the method arguments to the method * * and the method argument. * * @param <","tly-typed wrapper for the given target.
+     */
+    @SuppressWarnings(""unchecked"")
+    public static <T, U> FailableBiConsumer<T, U, Throwable> asFailableBiConsumer(final Method method) {
+        return asInterfaceInstance(FailableBiConsumer.class, me"
+ft4096,4000,2,package-info.java,4002,4002,64,59.5,0,0.2,,"Name , final String eventTypes ) { this . target = target ; this . methodName = methodName ; this . eventTypes = eventTypes ; } @ Override public String toString ( ) { return ""EventBindingInvocationHandler"" ; } @ Override public EventBindingInvocationHandler getHandler ( )","thodName, final String[] eventTypes) {
+            this.target = target;
+            this.methodName = methodName;
+            this.eventTypes = new HashSet<>(Arrays.asList(eventTypes));
+        }
+
+        /**
+         * Checks whether a method for the passed in parameters"
+ft4096,4000,3,ReflectionToStringBuilderCustomImplementationNoForceTest.java,4007,4007,64,73.47,0,0.193,,Present(toString); } },"ldAbsent(toString);
+    }
+
+    @Test
+   "
+ft4096,4000,4,TypeLiteralTest.java,4001,4001,64,29.17,0,0.206,,TypeUtils.java:1713) * * * * * *� *� *� *� *� *� *� *� *� *� *� *� *� *� *,"TypeUtils.java:1731)
+    at org.apache.commons.lang3.reflect.TypeUtils.toS"
+ft4096,6000,0,AnnotationUtils.java,5994,5994,64,68.64,0,0.24,,"<Appendable, T, IOException> appender) { this . appender = appender ; this . prefix = prefix ; this . suffix = suffix ; this . delimiter = delimiter ; this . appender . accept ( appendable , ) ; } public final < T extends Appendable , E","<Appendable, T, IOException> appender) {
+        this.prefix = nonNull(prefix);
+        this.suffix = nonNull(suffix);
+        this.delimiter = nonNull(delimiter);
+        this.appender = appender != null ? appender : (a, e) -> a.append"
+ft4096,6000,1,Functions.java,6023,6023,64,21.33,0,0.243,, } } </s>50; <s>50; <s>50; <s>50; <s>50; <s>50; <s>50; <s>50; <s>50; <s>50; <s>50; <s>50; <s,"
+    }
+
+    /**
+     * No instances needed.
+     */
+    private Predicates() {
+        // e"
+ft4096,6000,2,package-info.java,5999,5999,64,3.31,0,0.246,,003.10.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.,"3.6
+     */
+    @SuppressWarnings(""unchecked"")
+    public static <L"
+ft4096,6000,3,ReflectionToStringBuilderCustomImplementationNoForceTest.java,5981,5981,64,43.3,0,0.244,,clude { } public static class TestExcludeTest { } },"tends AbstractBuilderTest {
+
+    final class TestFe"
+ft4096,6000,4,TypeLiteralTest.java,5989,5989,64,38.44,0,0.237,,es to the method { // test the method with a generic type and a generic type parameter. // test the method with a generic type and a generic type parameter. // test the method with a generic type and a generic type parameter. // test the method with a generic type and a generic type parameter. // test the,"ws NoSuchFieldException {
+        final ParameterizedType iterableType = (ParameterizedType) getClass().getField(""iterable"").getGenericType();
+        assertNull(TypeUtils.determineTypeArguments(Object.class, iterableType));
+        final Map<TypeVariable<?>, Type> typeVarAssigns = TypeUtils.determineType"
+ft4096,8000,0,AnnotationUtils.java,7984,7984,64,81.01,0,0.275,,"_32, Processor.Type.X86_32), ""x86_32"");","_32, Processor.Type.X86), ""x86"", ""i386"","
+ft4096,8000,1,Functions.java,8019,8019,64,56.92,0,0.283,, * @param value The value to be applied to the first argument. If <," * @param <U> The type of the second argument to the function
+ * @"
+ft4096,8000,2,package-info.java,8020,8020,64,69.23,0,0.284,," The middle element,"," The middle element type.
+     * @param "
+ft4096,8000,3,ReflectionToStringBuilderCustomImplementationNoForceTest.java,8013,8013,64,25.81,0,0.285,,Field) >,"Value) > 0);
+        }
+
+        validate"
+ft4096,8000,4,TypeLiteralTest.java,7999,7999,64,0.0,1,0.279,,,"d testGetRawType_LANG_1697() {
+        a"
+ft4096,10000,0,AnnotationUtils.java,9989,9989,64,0.0,1,0.323,,,   * @param val The value to store in al
+ft4096,10000,1,Functions.java,10007,10007,64,0.0,1,0.331,,,"   @Override
+    public int compareTo(fi"
+ft4096,10000,2,package-info.java,10006,10006,64,18.67,0,0.346,, < </ </ </ </ </ </ </ </ </ </ </ </ </ </,"e pair.
+     *
+     * @param value  The rig"
+ft4096,10000,3,ReflectionToStringBuilderCustomImplementationNoForceTest.java,10001,10001,64,58.31,0,0.34,, the License. * You may obtain a copy of the License at: <http://www .apache .org/licenses/licenses [ ]/license- // . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .,"
+ * the License.  You may obtain a copy of the License at
+ *
+ *      https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, "
+ft4096,10000,4,TypeLiteralTest.java,9994,9994,64,5.71,0,0.317,,_ ),"dcardType().build());
+        final Type"
+ft4096,12000,0,AnnotationUtils.java,11982,11982,64,25.64,0,0.362,, . get ( ) ; },"rray;
+    }
+
+    /**
+     * Sorts the gi"
+ft4096,12000,1,Functions.java,11998,11998,64,0.0,1,0.381,,                              ,"byteValue() {
+        return value;
+    "
+ft4096,12000,2,package-info.java,11993,11993,64,16.22,0,0.372,, < T ;  </ </ </ </ </ </ </ </  </  </," Map.Entry<L, R>, Comparable<Pair<L, R>>"
+ft4096,12000,3,ReflectionToStringBuilderCustomImplementationNoForceTest.java,12013,12013,64,0.0,0,0.357,,·,"assertEquals(baseStr + ""[a=[3, 4]]"", new"
+ft4096,12000,4,TypeLiteralTest.java,12001,12001,64,8.33,0,0.369,,        opio   opio   opio   opio   opio   opio   opio,"aramType.getRawType());
+        assertEquals(t"
+ft4096,14000,0,AnnotationUtils.java,14007,14007,64,0.0,0,0.403,, <,   public static final int SAFE_MAX_ARRA
+ft4096,14000,1,Functions.java,13989,13989,64,10.61,0,0.412,,_** ; { { < ; _ ; _ ; _ { * { { { _ _ _ _ { . _ _ _ _ { m _ _ _ _ { this _ _ _ _ { testing In _ _ _ _ { < { _ _ _ _ { _ { _,"ackage org.apache.commons.lang3.mutable;
+
+import java.util.concurrent.atomic.DoubleAccumulator;
+import java.util.concurrent"
+ft4096,14000,2,package-info.java,14004,14004,64,22.08,0,0.403,," by the ""Citation ""）） ） ） ） ） ） ） ） ） ）       </   </ </ </ </ </ </ </ </ </ </ </"," regarding copyright ownership.
+ * The ASF licenses this file to You under the Apa"
+ft4096,14000,3,ReflectionToStringBuilderCustomImplementationNoForceTest.java,14019,14019,64,0.0,1,0.411,,,"ons.emptyList(), false).toString());
+   "
+ft4096,14000,4,TypeLiteralTest.java,13997,13997,64,0.0,1,0.4,,                 ,"gListTypeArray, superObjectListTypeArray"

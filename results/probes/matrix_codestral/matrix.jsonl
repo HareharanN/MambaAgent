@@ -1,0 +1,5 @@
+{"model": "codestral", "max_model_len": 1024, "status": "ok", "startup_s": 292.4, "max_concurrency": 217.0, "kv_cache_tokens": 222208.0, "available_gib": 27.99, "weights_gib": 13.63}
+{"model": "codestral", "max_model_len": 2048, "status": "ok", "startup_s": 192.3, "max_concurrency": 217.0, "kv_cache_tokens": 444416.0, "available_gib": 27.99, "weights_gib": 13.63}
+{"model": "codestral", "max_model_len": 4096, "status": "ok", "startup_s": 188.2, "max_concurrency": 217.0, "kv_cache_tokens": 888832.0, "available_gib": 28.03, "weights_gib": 13.63}
+{"model": "codestral", "max_model_len": 8192, "status": "ok", "startup_s": 186.2, "max_concurrency": 217.0, "kv_cache_tokens": 1777664.0, "available_gib": 28.03, "weights_gib": 13.63}
+{"model": "codestral", "max_model_len": 16384, "status": "ok", "startup_s": 186.2, "max_concurrency": 217.0, "kv_cache_tokens": 3555328.0, "available_gib": 28.03, "weights_gib": 13.63}

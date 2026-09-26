@@ -1,0 +1,291 @@
+model,target,rep,start_unit,prompt_tokens,prompt_tokens_server,completion_tokens,es,is_empty,wall_s,error,completion,ground_truth
+ft1024,500,0,AnnotationUtils.java,506,506,64,38.81,0,0.469,,". * * @see org.apache.commons.lang3.style.PrintStyle#printAnnotations() */ public static class PrintStyle { public static final String ANNOTATION_PREFIX = ""<STR_LIT>"" ; public static final String ANNOTATION_SUFFIX = ""<STR_LIT"," as recommended.
+     */
+    private static final ToStringStyle TO_STRING_STYLE = new ToStringStyle() {
+
+        /** Serialization version */
+        private static final long serialVersionUID = 1L;
+
+        {
+            set"
+ft1024,500,1,Functions.java,510,510,64,40.3,0,0.128,,"Case); } * } */ public static < T , R > Function < T , R > apply ( final Function < T , R > function ) { return function . apply ( ) ; } } </s><s> package org . apache . commons . lang3 . function ; import org . apache .","Case)  = ""A""
+     * Functions.applyNonNull(null, String::toUpperCase) = null
+     * Functions.applyNonNull(""a"", s -> null)            = null
+     * }</pre>
+     * <p>
+     * Useful when working with expressions that may "
+ft1024,500,2,package-info.java,514,514,64,28.95,0,0.133,, // <clinit> private final class InvocationHandler { public static final Object [ ] _default_handler = new Object [ <NUM_LIT:0> ] ; public static final Object [ ] _default_handler_array = new Object [ <NUM_LIT:0> ] ; public static,"
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.concurrent.CopyOnWriteArrayList;
+
+import org.apache.commons.lang3.ArrayUtils;
+import org.apache.commons.lang3.SerializationUtils;
+impo"
+ft1024,500,3,ReflectionToStringBuilderCustomImplementationNoForceTest.java,479,479,64,39.54,0,0.133,,uncher.CommandLine ; import org . apache . commons . lang3 . builder . CommandLine ; import org . apache . commons . lang3 . builder . CommandLineBuilder ; import org . apache . commons . lang3 . builder . CommandLineBuilder ; import org . apache . commons . lang,"ng3.builder;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.lang.reflect.Field;
+
+import org.junit.jupiter.api.Test;
+
+/**
+ * Tests {@link ReflectionToStringBuilder} always uses {@link ReflectionToStringBuilder#getValue(Field)} to get th"
+ft1024,500,4,TypeLiteralTest.java,485,485,64,45.62,0,0.131,,">(), new TypeLiteral<String>()) ; } } } ) ; } } </s><s> package org . eclipse . jdt . internal . core . test . lang ; import org . eclipse . jdt . internal . core . test . lang . TypeLiteral ; import org . eclipse . j",">() {
+        }, new TypeLiteral<List<String>>() {
+        });
+    }
+
+    @SuppressWarnings(""rawtypes"")
+    @Test
+    void testRaw() {
+        assertNullPointerException(() -> new TypeLiteral() {
+        });
+    }
+
+  "
+ft1024,1000,0,AnnotationUtils.java,1021,1021,64,50.37,0,0.13,,ithElement The first element of the array to compare. * @param ithElement The second element of the array to compare. * @return <tt>true</tt> if the two elements are equal. * @throws NullPointerException if the first element is null */ public static boolean isEqual ( final Object,"componentType The component type of the array
+     * @param o1 The first object
+     * @param o2 The second object
+     * @return A flag whether these objects are equal
+     */
+    private static boolean arrayMemberEquals(final Class<?> componentType, final Object o1, final Objec"
+ft1024,1000,1,Functions.java,988,988,64,36.09,0,0.13,,"===== = null ; } </pre> */ public static < T , R > R apply ( final Function < T , R > function , final Object ... values ) { return apply ( function , values ) ; } public static < T , R > R apply ( final Object ... values ) { return apply ( Functions .","          = null
+     * Functions.applyNonNull("" a "", String::toUpperCase, s -> null)    = null
+     * }</pre>
+     * <p>
+     * Useful when working with expressions that may return {@code null} as it allows a single-line expression without using tempo"
+ft1024,1000,2,package-info.java,1018,1018,64,26.37,0,0.129,,"_e_already_invoked, ExceptionUtils::r_e_already_invoked_as_a_class_or_method, ExceptionUtils::r_e_already_invoked_as_a_class_or_method, ExceptionUtils::r_e_already_invoked_","ethrow);
+        }
+
+        /**
+         * Constructs a new instance.
+         *
+         * @param handler Handles Throwables.
+         * @since 3.15.0
+         */
+        "
+ft1024,1000,3,ReflectionToStringBuilderCustomImplementationNoForceTest.java,1025,1025,64,57.95,0,0.14,,"_DISABLE_EXCLUDE_TESTS , value = true ) public class ReflectionToStringBuilderExcludeTest extends ReflectionToStringBuilder { private final String CUSTOM_PREFIX = ""prefix:string"" ; private final String field = ""string"" ; private final String object = ""object"" ; @ Over","_ACCESSIBLE, value = ""false"")
+public class ReflectionToStringBuilderExcludeNoForceTest extends ReflectionToStringBuilderExcludeTest {
+    // TODO Override failing methods with new assertions
+}
+
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ "
+ft1024,1000,4,TypeLiteralTest.java,1014,1014,64,27.97,0,0.13,,"ureAssertion ( new TypeLiteral ( new String ( ""<STR_LIT>"" ) ) , new TypeLiteral ( new String ( ""<STR_LIT>"" ) ) , new TypeLiteral ( new TypeLiteral ( new String ( ""<STR_LIT>"" ) ) ) , new TypeLiteral ( new TypeLiteral","ort static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.awt.Insets;
+import java.io.Serializable;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
+import java.lang.reflect.GenericArr"
+ft1024,2000,0,AnnotationUtils.java,1992,1992,64,46.15,0,0.153,,1 = a2 . annotationType ( ) ; final Class < ? > type2 = a2 . annotationType ( ) ; if ( type1 . isAssignableFrom ( type2 ) ) { return true ; } if ( type1 . isAssignableFrom ( type2 ) ) { return true ; },"ype2 = a2.annotationType();
+        Validate.notNull(type1, ""Annotation %s with null annotationType()"", a1);
+        Validate.notNull(type2, ""Annotation %s with null annotationType()"", a2);
+        if "
+ft1024,2000,1,Functions.java,1982,1982,64,76.6,0,0.15,,"2, final Function <","2,
+            final Function<? super V,"
+ft1024,2000,2,package-info.java,2025,2025,64,58.94,0,0.153,,uned listener interface. * <p> * This constructor is needed for serialization. * </p> * * @param listenerInterface The type of listener interface. * @param pruned * * The type of the listener interface. * @return An EventListenerSupport object. * @throws NullPointerException if {@,"ovided
+     * listener interface using the specified class loader to create the JDK
+     * dynamic proxy.
+     *
+     * @param listenerInterface The listener interface.
+     * @param classLoader       The class loader.
+     * @throws NullPointerException if {@code listenerInterfac"
+ft1024,2000,3,ReflectionToStringBuilderCustomImplementationNoForceTest.java,1992,1992,64,36.28,0,0.15,,_FIELD_NAME)); } } </s><s> package org . eclipse . junit . core . test ; import org . eclipse . junit . core . Test ; import org . eclipse . junit . core . Testable ; import org . eclipse . junit . core . TestableBuilder ;,"_FIELD_NAME));
+        assertTrueIfAccessible(toString.contains(STRING_FIELD_NAME));
+
+        builder = new ReflectionToStringBuilder(SECOND_NULL, null, null, null, false, false, true);
+        toString = builder.toString("
+ft1024,2000,4,TypeLiteralTest.java,2024,2024,64,53.05,0,0.15,,pe < G > m1(); public abstract Object m2 ( ) throws StripeException ; public abstract Object m3 ( ) throws StripeException ; public abstract Object m4 ( ) throws StripeException ; public abstract Object m5 ( ) throws StripeException ; public abstract Object m6 ( ) throws Stri,"ng[] m1();
+    public abstract <K, V> Map<? extends K, V[]> m10();
+    public abstract <K, V> Map<? extends K, List<V[]>> m11();
+    public abstract List m12();
+    public abstract Map m13();
+    public abstract Properties m14();
+    public abstract G m15();
+    public abstra"
+ft1024,4000,0,AnnotationUtils.java,4000,4000,64,0.0,1,0.194,,,""")
+ *     .setSuffix(""]"")
+ *     .setDel"
+ft1024,4000,1,Functions.java,3988,3988,64,0.0,1,0.19,,,"tly-typed wrapper for the given target.
+"
+ft1024,4000,2,package-info.java,4002,4002,64,19.05,0,0.192,,Name,"thodName, final String[] eventTypes) {
+ "
+ft1024,4000,3,ReflectionToStringBuilderCustomImplementationNoForceTest.java,4007,4007,64,0.0,1,0.193,,,"ldAbsent(toString);
+    }
+
+    @Test
+   "
+ft1024,4000,4,TypeLiteralTest.java,4001,4001,64,0.0,1,0.194,,,"TypeUtils.java:1731)
+    at org.apache.c"
+ft1024,6000,0,AnnotationUtils.java,5994,5994,64,0.0,1,0.24,,,"<Appendable, T, IOException> appender) {"
+ft1024,6000,1,Functions.java,6023,6023,64,0.0,1,0.239,,,"
+    }
+
+    /**
+     * No instances need"
+ft1024,6000,2,package-info.java,5999,5999,64,0.0,1,0.241,,,"3.6
+     */
+    @SuppressWarnings(""unche"
+ft1024,6000,3,ReflectionToStringBuilderCustomImplementationNoForceTest.java,5981,5981,64,0.0,1,0.239,,,"tends AbstractBuilderTest {
+
+    final c"
+ft1024,6000,4,TypeLiteralTest.java,5989,5989,64,0.0,0,0.238,,-,"ws NoSuchFieldException {
+        final "
+ft1024,8000,0,AnnotationUtils.java,7984,7984,64,8.33,0,0.284,,"1010""ennotnotnotnotnotnotnotnotnotennotnotingnot","_32, Processor.Type.X86), ""x86"", ""i386"", ""i486"","
+ft1024,8000,1,Functions.java,8019,8019,64,0.0,0,0.286,,��--, * @param <U> The type of the second arg
+ft1024,8000,2,package-info.java,8020,8020,64,19.66,0,0.283,," adequon predecesstเnotomenclเicillinเ _ yoursneonเznotเ oursnotnotnot""เ manslaughterเ adequnotเing adequ- only notton adequnotzomenclเ adequcal adequ ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------icillinnotnothเ only noton notnotเเ"," The middle element type.
+     * @param <R> The right element type.
+     * @param left  The left element, may not be null.
+     * @param middle  The middle element, may not be null.
+     * @param right  The right element, may not be null.
+     * @return An immutable triple formed from the three parameters, not null.
+     * @throws NullPointerException if any input is null.
+     * @since 3.13.0
+     */
+    public static <L, M, R> Immutabl"
+ft1024,8000,3,ReflectionToStringBuilderCustomImplementationNoForceTest.java,8013,8013,64,30.74,0,0.289,,"iscussiondebtedobenztrltrlamssllerfessionalbellumim doxorrieVectrlernatedebted Compound Compoundrieti PROVIDtiumberaddamdebtedumbaicontinued an�tra Compoundrolet PROVIDnเernateaporation not�not PROVIDtเenternate (notylvania not PROVID, ShepherdเaedaCTORiscussion��addamumbai ( PROVID with PROVID with","Value) > 0);
+        }
+
+        validateNonIncludeFieldsAbsent(toString, fieldsToShow, valuesToShow);
+    }
+
+    private void validateNonIncludeFieldsAbsent(final String toString, final String[] IncludeFields, final String[] IncludeFieldsValues) {
+        final String[] nonIncludeFields = ArrayUtils"
+ft1024,8000,4,TypeLiteralTest.java,7999,7999,64,26.26,0,0.28,,"keeperlocalhostnotเ.ÃÂnotttiเccordingOLORtiaedanotmedscimonitrie.nottiaedaเnotเlocalhost ,.�เnnot��ccording nottiaedaเเccording Excelliเnot��aeda.เ CURInotเentเentเmathrsfsเnotaeda notÂ not.เ","d testGetRawType_LANG_1697() {
+        assertEquals(int[].class, TypeUtils.getRawType(TypeUtils.genericArrayType(Integer.TYPE), Integer.TYPE));
+        // LANG-1697:
+        assertNull(TypeUt"
+ft1024,10000,0,AnnotationUtils.java,9989,9989,64,30.55,0,0.328,,"bellumernate notapinerie.ernate, triglycerernate,ing notaedaomenclaedaaedadebtedrieernateernatelernateiscussionernate�dtdentrieernatenoternate.ernate,ernaterieernaterieingernatenoternateccordingernate noternatenotomenclernate.ernate comtccordingernatenotccordingernate.rie.","   * @param val The value to store in all elements of the array.
+     * @return The given array.
+     * @see Arrays#fill(int[],int)
+     */
+    public static int[] fill(final int[] a, final int val) {
+        if (a != null) {
+            Arrays.fill(a, val);
+        }
+    "
+ft1024,10000,1,Functions.java,10007,10007,64,33.6,0,0.326,,�uvantenentingernate (ingpections adequ�ernatepections tdebteddebteddebtedcalcal�aeda taedaaedauvant taedauvantdtdaedauvant (enenenpections adequ�aedauvant tdebteddebteddebtednotenpectiondebteddebteddebted,"   @Override
+    public int compareTo(final MutableBoolean other) {
+        return BooleanUtils.compare(this.value, other.value);
+    }
+
+    /**
+     * Compares this object to the specified object. The res"
+ft1024,10000,2,package-info.java,10006,10006,64,28.85,0,0.328,, anumbaiomenclomenclomenclเiterraneanomenclomenclเdtdomenclเ adequomenclเנomenclเomenclomenclנnotomencllocalhostaddamomenclเdtdomenclเ oromenclเomenclomencl CURItiomenclernateomencllocalhost predecessrernatenotomenclomenclเdtdaedaomenclเomenclเdtdaedaomenclernatetiernateAILlocalhostเ,"e pair.
+     *
+     * @param value  The right value to set, not null.
+     * @return The old value for the right element.
+     */
+    @Override
+    public R setValue(final R value) {
+        final R result = getRight();
+        setRight(value);
+        return result;
+    }
+
+}
+
+/*
+ *"
+ft1024,10000,3,ReflectionToStringBuilderCustomImplementationNoForceTest.java,10001,10001,64,32.37,0,0.316,," only notrolettiinctionsrolet Compoundernaterolet Compoundaedalocalhostaeda triglycerrie triglyceriscussion triglyceriffrieylvania,roletlocalhosternate notcularrolet withPDATE. noternateernate noternateiffiscussionylvania.medscimonitmedscimonitmedscimonitpntdrierieernate inletcherlocalhostiscussionrolet withaddamumbaiaeda,omenclumbaiumbaiccordinglocalhostpntdiscussion","
+ * the License.  You may obtain a copy of the License at
+ *
+ *      https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an ""AS IS"" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific l"
+ft1024,10000,4,TypeLiteralTest.java,9994,9994,64,28.42,0,0.319,," not notlocalhostlocalhostlocalhostpntdIntlocalhostเnottaireaeda Compoundrielocalhostaedatiomenclaedadtdaedaomenclเomenclernate noternateccording noternatenotomenclumbaiing not.unreadable not务rie întrmedscimonit notÃÂdtdiscussionaeda atmedscimonittaire务aeda notuted��aeda.ernate,medscimonit,","dcardType().build());
+        final Type to1 = TypeUtils.parameterize(Class.class, TypeUtils.wildcardType().withUpperBounds(topre1).build());
+        final Type from1 = TypeUtils.parameterize(Class.class, TestIF.class);
+        assertFalse(TypeUtils.isAssignable(from1, to1), ""Class<TestIF>"
+ft1024,12000,0,AnnotationUtils.java,11982,11982,64,34.23,0,0.365,," sideenching doingativesambersenching��enchingetendtddtddtddtdccordingdtdletcherernateernateernateးernate�dtdentdtdiscussiondebtedernate, opiorieernate,ernate,ernate.ernate.ernate completiondtdernate notletcherernate (dtdernate,ernate,.aedaaternateernate aternateernate notCLUDE","rray;
+    }
+
+    /**
+     * Sorts the given array into ascending order and returns it.
+     *
+     * @param <T> The array type.
+     * @param array The array to sort (may be null).
+     * @param comparator The comparator to determine the order of the array. A {@code null} valu"
+ft1024,12000,1,Functions.java,11998,11998,64,31.66,0,0.373,,EXPORT opioernaterieernatedebtedernateernatedebted opioipsychaeda opioaeda opioernatenoticularly opioingletcherdebtedaedaORANDminstertenernatepectionsdtd��aeda tdtd)}+comingsrie notinentcomingsaedaÃÂdtd起dtdEXPORTdebteddtdaedaaedaaedaaedaaeda� noticularly14514pectionsdtdEXPORTempredtd14514 opio,"byteValue() {
+        return value;
+    }
+
+    /**
+     * Compares this mutable to another in ascending order.
+     *
+     * @param other  The other mutable to compare to, not null.
+     * @return negative if this is less, zero if equal, positive if greater.
+     */
+    @Override
+    public in"
+ft1024,12000,2,package-info.java,11993,11993,64,15.86,0,0.367,,addamomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomencl," Map.Entry<L, R>, Comparable<Pair<L, R>>, Serializable {
+
+    /** Serialization version */
+    private static final long serialVersionUID = 4954918890077093841L;
+
+    /**
+     * An empty array.
+     * <p>
+     * Consider using {@link #emptyArray()} to avoid generics warnings.
+     * </p>
+     *
+     * @since 3.10
+     */
+    public static final Pair<?, ?>[] EMPTY_ARRAY = {};
+
+    "
+ft1024,12000,3,ReflectionToStringBuilderCustomImplementationNoForceTest.java,12013,12013,64,30.08,0,0.37,,ernateomenclomenclrierie sheathomenclrierie sheathomenclomenclaeda opioernateaedadtdaeda opioernatelocalhostaedaaeda Sceneomenclaeda opioغ Anlocalhosternateaeda[]$[]$empre sheathtrlernateernatetiaedaernate rie. sheathernateomenclomenclaedaernateernateomenclernateernate.dtdernateernatelocalhostaedaernatelocalhostaeda,"assertEquals(baseStr + ""[a=[3, 4]]"", new ToStringBuilder(base).append(""a"", Arrays.asList(i3, i4), true).toString());
+    }
+
+    @Test
+    void testLong() {
+        assertEquals(baseStr + ""[3]"", new ToStringBuilder(base).append(3L).toString());
+        assertEquals(baseStr + ""[a=3]"", new ToStringBuilder(base).append("
+ft1024,12000,4,TypeLiteralTest.java,12001,12001,64,31.87,0,0.36,,"omenclomenclomencldtdomenclomenclomencllyomenclomenclaedaomenclomenclaedaomencl predecessdtdÃÂomenclernaterierielocalhosternate nowomenclaedadtdaedaaedaernatelocalhostiscussionernate.ernate,-.aeda.dtdaedaernatelocalhostaedaغomencltaireaedamathrsfsomenclaedaernate EXPORT.ernate,غ, taedaaeda","aramType.getRawType());
+        assertEquals(typeArgClass, paramType.getActualTypeArguments()[0]);
+
+        assertFalse(WildcardType.class.isAssignableFrom(paramType.getClass()));
+        assertFalse(paramType.getClass().isAssignableFrom(WildcardType.class));
+
+        final WildcardType te"
+ft1024,14000,0,AnnotationUtils.java,14007,14007,64,34.06,0,0.414,,dtdhabilitationdtddtddtddtddtddtdernatedtdernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernateernatedtdaeda opioernate,"   public static final int SAFE_MAX_ARRAY_LENGTH = Integer.MAX_VALUE - 8;
+
+    /**
+     * Copies the given array and adds the given element at the end of the new array.
+     * <p>
+     * The new array contains the same elements of the input
+     * array plus the given element in the last position. The component type of
+     * the new array is the same as tha"
+ft1024,14000,1,Functions.java,13989,13989,64,32.51,0,0.404,,rietipernate notdtdernate tdtddtdernatedtdccordingdtdernatedtdaedadtdernaterie înt înt . penetratingrieriedtd14514ernate tdtd14514ernate.dtdiscussionomenclernatedtdiscussionaedaernate tdtdaedaernate tdtd14514ernate (dtdEXPORTdebteddtd14514 opioernateernateernateernateernateernatecomdtd,"ackage org.apache.commons.lang3.mutable;
+
+import java.util.concurrent.atomic.DoubleAccumulator;
+import java.util.concurrent.atomic.DoubleAdder;
+
+/**
+ * A mutable {@code double} wrapper.
+ * <p>
+ * This class was created before the introduction of the {@link java.util.concurrent.atomic} "
+ft1024,14000,2,package-info.java,14004,14004,64,29.42,0,0.409,,dtdernatedtdsemblyernateletcherernateculeernateernateernate\dtdciparumomencldtdernateomenclomenclernateomenclomenclomenclomenclomenclomenclomenclomenclernateomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclomenclเdtddtddtddtddebtedomenclomenclomenclernateernateernateernateernateernateernateernateernateernate," regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the ""License""); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to "
+ft1024,14000,3,ReflectionToStringBuilderCustomImplementationNoForceTest.java,14019,14019,64,29.34,0,0.408,,"omencldtddtddtddtddtddtddtddtddtddtddtddtddtddtddtddtddtddtddtddtddtddtddtddtdernatedtddtdernateernatedtdaeda opiodtdernateomenclaedaaedaarijuomenclomenclomenclccordingdtdernate,dtdamssdtd opioaeda opio opio nowdtd opioaeda opioernate, opioingdtdaeda","ons.emptyList(), false).toString());
+        assertEquals(""[]"", new ToStringBuilder(base).append(""a"", Collections.emptyList(), true).toString());
+        assertEquals(""<size=1>"", new ToStringBuilder(base).append(""a"", Collections.singletonList(i3), fa"
+ft1024,14000,4,TypeLiteralTest.java,13997,13997,64,29.72,0,0.405,,"ernatedebteddtdaedadtdÃÂ tmedscimoniternate enerernate,vironmentaeda tdebteddebteddebtedtaireiscussionaeda 10ANNELaeda.dtddtdernateomenclomenclaeda tdtdiunreadabledtdccordingdtdcketdtdiscussionaeda ( plaindtd14514omenclaedaomenclaeda.dtd14514omencliscussionaeda. EXPORT. taedaaeda14514","gListTypeArray, superObjectListTypeArray));
+
+        assertTrue(TypeUtils.isAssignable(stringListTypeArray, stringListTypeArray));
+        assertTrue(TypeUtils.isAssignable(stringListTypeArray, subStringListTypeArray));
+        assertFalse(TypeUtils.isAssignable(subStringListTypeArray"

@@ -1,0 +1,400 @@
+model,target,rep,start_unit,prompt_tokens,prompt_tokens_server,completion_tokens,es,is_empty,wall_s,error,completion,ground_truth
+codestral,1000,0,AbstractLangTest.java,994,994,64,84.07,0,1.573,,"
+    }
+
+    @Retention(RetentionPolicy.RUNTIME)
+    @Target(ElementType.TYPE)
+    public @interface NestAnnotationOnType {
+        boolean booleanValue();
+        boolean[] booleanValues();
+        byte byteValue();
+        byte[] byteValues();","
+    }
+
+    @Target(ElementType.FIELD)
+    @Retention(RetentionPolicy.RUNTIME)
+    public @interface TestAnnotation {
+        boolean booleanValue();
+        boolean[] booleanValues();
+        byte byteValue();
+        byte[] byteValues();"
+codestral,1000,1,CalendarUtilsTest.java,984,984,64,48.39,0,1.223,,"arUtils#getYear(LocalDate)}
+     */
+    @Test
+    void testGetYearLocalDate() {
+        assertEquals(2015, CalendarUtils.getYear(LocalDate.of(2015, 1, 1)));
+        assertEquals(20","darUtils#toLocalDate()} from https://github.com/apache/commons-lang/pull/725.
+     */
+    @Test
+    void testToLocalDate() {
+        final Calendar calendar = new GregorianCalendar"
+codestral,1000,2,FailableDoubleBinaryOperatorTest.java,980,980,64,93.42,0,1.221,," }
+
+    @Test
+    void testAndThen_invokesBothConsumers() throws IOException {
+        final AtomicReference<Double> ref1 = new AtomicReference<>();
+        final AtomicReference<Double> ref2 = new AtomicReference<>();
+        final FailableDoubleConsumer"," }
+
+    @Test
+    void testAndThen_bothInvoked() throws IOException {
+        final AtomicReference<Double> ref1 = new AtomicReference<>();
+        final AtomicReference<Double> ref2 = new AtomicReference<>();
+        final FailableDoubleConsumer<IOExcep"
+codestral,1000,3,CharSet.java,979,979,64,55.37,0,1.222,," characters</li>
+     *  <li>{@code ""a-z""}
+     * - set containing 'a', 'b', 'c', ..., 'y', 'z'</li>
+     *  <li>{@code ""a-zA-Z""}
+     * - set","characters</li>
+     *  <li>Single character, such as ""a""
+     *  - set containing just that character</li>
+     *  <li>Multi character, such"
+codestral,1000,4,UncheckedExecutionException.java,1013,1013,64,80.11,0,1.205,,"ionUtils.toUnmodifiableList());
+    }
+
+    /**
+     * Maps the given instance as unchecked.
+     *
+     * @param <T> The result type returned by the Future's {@link #get()} and {@link #get(long, TimeUnit)}","tors.toList());
+    }
+
+    /**
+     * Creates a new instance on the given Future.
+     *
+     * @param <T> The result type returned by this Future's {@link #get()} and {@link #get(long, TimeUnit)} methods."
+codestral,4000,0,AbstractLangTest.java,4000,4000,64,45.41,0,1.671,,"rees() {
+        assertNotEquals(field1, field2);
+        assertNotEquals(field1, field3);
+        assertNotEquals(field1, field4);
+        assertNotEquals(field2, field3);
+        assertNotEquals(field2, field4);
+","ypes() {
+        assertFalse(AnnotationUtils.equals(field1.getAnnotation(TestAnnotation.class), field4.getAnnotation(NestAnnotation.class)));
+        assertFalse(AnnotationUtils.equals(field4.getAnnotation(NestAnn"
+codestral,4000,1,CalendarUtilsTest.java,3995,3995,64,42.93,0,1.666,,"TestGmtMinus3(expectedValue, pattern, TimeZone.getDefault());
+    }
+
+    private void testGmtMinus3(final String expectedValue, final String pattern, final Locale locale) {
+        fTestGmtMinus3(expectedValue, pattern, locale);","inal TimeZone timeZone = TimeZones.getTimeZone(""GMT-3"");
+        assertFormats(expectedValue, pattern, timeZone, createFebruaryTestDate(timeZone));
+    }
+
+    @Test
+    void testLANG1000() throws Exception {
+        final String"
+codestral,4000,2,FailableDoubleBinaryOperatorTest.java,4009,4009,64,40.85,0,1.672,," and
+ * the terms of the license.
+ *
+ * You are free to use, modify and distribute this file.
+ *
+ * @license <a href=""http://www.apache.org/licenses/LICENSE-2.0"">Apache
+ * License, Version 2.0</a","hip.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the ""License""); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of "
+codestral,4000,3,CharSet.java,3991,3991,64,60.0,0,1.671,,"        final CharSet chars = CharSet.getInstance(set);
+        return Streams.of(str.toCharArray()).filter(chars::contains).count();
+    }
+
+    /**
+     * Takes an argument in set-syntax, see evaluateSet,
+     * and","        final CharSet chars = CharSet.getInstance(set);
+        int count = 0;
+        for (final char c : str.toCharArray()) {
+            if (chars.contains(c)) {
+                count++;
+            }
+    "
+codestral,4000,4,UncheckedExecutionException.java,3989,3989,64,37.91,0,1.68,,"bandonedLockCheck} you can check if a lock is held by the current
+ * thread. This is useful in situations where you want to ensure that a lock is held by the current thread. If the lock
+ * is not held, an {@link java.lang.IllegalMonitorStateException} is thrown","tomicSafeInitializer} there is yet another variant implementing the
+ * lazy initializing pattern. Its implementation is close to
+ * {@link org.apache.commons.lang3.concurrent.AtomicInitializer}; it also uses atomic variables internally and therefore
+ * does not"
+codestral,8000,0,AbstractLangTest.java,7983,7983,64,76.69,0,2.347,,".getProcessor(IA64);
+        assertEqualsTypeNotNull(Processor.Type.IA_64, processor);
+        assertTrue(processor.isIA64());
+        // PPC
+        processor = ArchUtils.getProcessor(PPC);
+        assertEqualsTypeNotNull(Processor.Type.",".getProcessor(IA64);
+        assertEqualsTypeNotNull(Processor.Type.IA_64, processor);
+        assertTrue(processor.isIA64());
+        assertNotEqualsTypeNotNull(Processor.Type.X86, processor);
+        assertFalse(processor.isX86());
+    "
+codestral,8000,1,CalendarUtilsTest.java,8008,8008,64,62.02,0,2.333,,"Calendar.set(Calendar.MILLISECOND, 1);
+        assertEquals(1, DateUtils.getFragmentInMilliseconds(aCalendar, Calendar.MILLISECOND));
+        assertEquals(0, DateUtils.getFragmentInSeconds(aCalendar, Calendar.MIL","ssertEquals(0, DateUtils.getFragmentInDays(aCalendar, Calendar.MILLISECOND));
+    }
+
+    @Test
+    void testMillisecondFragmentInLargerUnitWithDate() {
+        assertEquals(0, DateUtils.getFragmentInMilliseconds("
+codestral,8000,2,FailableDoubleBinaryOperatorTest.java,8009,8009,64,80.43,0,2.313,," static org.apache.commons.lang3.LangAssertions.assertNullPointerException;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.","static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTh"
+codestral,8000,3,CharSet.java,7998,7998,64,39.48,0,2.36,,"
+     * Converts a character to a character array.
+     *
+     * @param ch  The character to convert
+     * @return The character array of size 1
+     */
+    private static char[] toCharArray(final char ch) {
+        return new char[] {ch","*
+     * Tests whether the character is ASCII 7 bit numeric.
+     *
+     * <pre>
+     *   CharUtils.isAsciiNumeric('a')  = false
+     *   CharUtils.isAsciiNumeric('A')  = false
+     *   CharUtils.isAsciiNumeric('3')  = true
+     *  "
+codestral,8000,4,UncheckedExecutionException.java,8003,8003,64,47.54,0,2.323,," the JDK is
+ * used.
+ * </p>
+ *
+ * <p>
+ * The {@link org.apache.commons.lang3.concurrent.BasicThreadFactory} class is immutable. This means that it is
+ * thread-safe. However, the {@link org."," the JDK is
+ * used.
+ * </p>
+ *
+ * <h2>Synchronization objects</h2>
+ *
+ * <p>
+ * The {@code concurrent} package also provides some support for specific synchronization problems with threads."
+codestral,16000,0,AbstractLangTest.java,15976,15976,64,97.79,0,3.577,,";
+        newArra = ArrayUtils.addFirst((short[]) null, (short) 0);
+        assertArrayEquals(new short[] { 0 }, newArra);
+        assertEquals(Short.TYPE, newArra.getClass().getComponentType());
+        newArra =","y;
+        newArray = ArrayUtils.addFirst((short[]) null, (short) 0);
+        assertArrayEquals(new short[] { 0 }, newArray);
+        assertEquals(Short.TYPE, newArray.getClass().getComponentType());
+        newAr"
+codestral,16000,1,CalendarUtilsTest.java,15986,15986,64,41.76,0,3.617,," *
+  * Any January 1 could be considered as the ultimate extreme.
+  * Instead of comparing the results if the input has a difference of 1 millisecond we check the output to be exactly January first.
+  *
+  * @param minDate The lower bound
+  * @param max","    * Tests DateUtils.round()-method with Calendar.AM_PM
+     * Includes rounding the extremes of both AM and PM of one day
+     * Includes rounding to January 1
+     *
+     * @throws Exception so we don't have to catch it
+     */
+    @Test
+    void t"
+codestral,16000,2,FailableDoubleBinaryOperatorTest.java,15993,15993,4,0.0,0,2.621,,"
+```","ssertions.assertNotNull;
+import static o"
+codestral,16000,3,CharSet.java,16003,16003,64,53.1,0,3.656,,"ation of the classifiers used to identify the class of a class.
+     *
+     * @since 3.10
+     */
+    public enum Classifier {
+        /**
+         * The classifier for an array class.
+         */
+        ARRAY,
+        /**
+        ","rates inclusivity literals for {@link #hierarchy(Class, Interfaces)}.
+     *
+     * @since 3.2
+     */
+    public enum Interfaces {
+
+        /** Includes interfaces. */
+        INCLUDE,
+
+        /** Excludes interfaces. */
+"
+codestral,16000,4,UncheckedExecutionException.java,15989,15989,64,98.33,0,3.648,," */
+        public static <O> Builder<O> builder() {
+            return new Builder<>();
+        }
+
+        /**
+         * Constructs a new instance from a builder.
+         *
+         * @param builder A builder.
+         */
+        private StampedLockVisitor(final","      */
+        public static <O> Builder<O> builder() {
+            return new Builder<>();
+        }
+
+        /**
+         * Constructs a new instance from a builder.
+         *
+         * @param builder A builder.
+         */
+        private StampedLockVisitor"
+codestral,32000,0,AbstractLangTest.java,32000,32000,64,98.66,0,6.3,,"Wint[]{1, 0, 2, 3}, ArrayUtils.insert(1, array, 0));
+        assertArrayEquals(new int[]{1, 2, 3, 0}, ArrayUtils.insert(array.length, array, 0));
+        assertArray","w int[]{1, 0, 2, 3}, ArrayUtils.insert(1, array, 0));
+        assertArrayEquals(new int[]{1, 2, 3, 0}, ArrayUtils.insert(array.length, array, 0));
+        assertArra"
+codestral,32000,1,CalendarUtilsTest.java,32023,32023,64,73.63,0,6.38,,"atic Date ceiling(Calendar calendar, int field)
+        assertEquals(cal1,
+                DateUtils.ceiling(cal1, Calendar.YEAR),
+                ""ceiling year-1 failed"");
+        assertEquals(cal2,
+                DateUtils.ceiling(cal2","tatic Date ceiling(Object date, int field)
+        assertEquals(dateParser.parse(""January 1, 2003""),
+                DateUtils.ceiling((Object) date1, Calendar.YEAR),
+                ""ceiling year-1 failed"");
+        assertEquals(datePars"
+codestral,32000,2,FailableDoubleBinaryOperatorTest.java,31985,31985,64,73.5,0,6.398,,").apply(null, null));
+        assertThrows(IOException.class, () -> nopFailableBiFunction.andThen(nopFailableFunction).apply(null, null));
+        //
+        assertThrows(IOException.class, () -> failingBiFunctionTest.andThen(",").apply(null, null));
+        nopFailableBiFunction.andThen(nopFailableFunction).apply(null, null);
+        // Documented in Javadoc edge-case.
+        assertNullPointerException(() -> failingBiFunctionTest.andThen(null));
+   "
+codestral,32000,3,CharSet.java,31993,31993,64,92.83,0,6.468,,"				return Integer.TYPE.equals(toClass) || Long.TYPE.equals(toClass) || Float.TYPE.equals(toClass) || Double.TYPE.equals(toClass);
+  			}
+            if (Byte.TYPE.equals(cls)) {
+","              return Integer.TYPE.equals(toClass) || Long.TYPE.equals(toClass) || Float.TYPE.equals(toClass) || Double.TYPE.equals(toClass);
+            }
+            if (Byt"
+codestral,32000,4,UncheckedExecutionException.java,32025,32025,64,98.76,0,6.54,,"
+     *             s not assignable.
+     * @throws IllegalAccessException
+     *             if the field is not made accessible or is {@code final}
+     * @throws SecurityException if an underlying accessible object's method denies the request.
+     * @see SecurityManager#checkPermission","s not assignable.
+     * @throws IllegalAccessException
+     *             if the field is not made accessible or is {@code final}.
+     * @throws SecurityException if an underlying accessible object's method denies the request.
+     * @see SecurityManager#checkPermission
+     */
+    "
+codestral,64000,0,AbstractLangTest.java,63983,63983,64,43.79,0,12.104,," & Serializable) null));
+    }
+
+    @Test
+    void testClone() {
+        final Object[] array = { ""a"", ""b"", ""c"" };
+        final Object[] clone = ArrayUtils.clone(array);
+        assertNotSame(array, clone);
+",") null));
+    }
+
+    /**
+     * Tests generic array creation with parameters of same type.
+     */
+    @Test
+    void testArrayCreation() {
+        final String[] array = ArrayUtils.toArray(""foo"", ""bar"");
+ "
+codestral,64000,1,CalendarUtilsTest.java,63975,63975,64,84.09,0,12.281,,"DurationFormatUtils.formatDurationWords(120 * 1000, false, false);
+        assertEquals(""0 days 0 hours 2 minutes"", text);
+        text = DurationFormatUtils.formatDurationWords(121 * 1000, false,","onWords(120 * 1000, false, false);
+        assertEquals(""0 days 0 hours 2 minutes 0 seconds"", text);
+        text = DurationFormatUtils.formatDurationWords(121 * 1000, false, false);
+        asser"
+codestral,64000,2,FailableDoubleBinaryOperatorTest.java,64018,64018,64,46.62,0,12.456,," }
+
+    @Test
+    void testFullExample() throws SecurityException, ReflectiveOperationException {
+        final Method method = String.class.getMethod(""charAt"", int.class);
+        final FailableFunction<String, Character, Throwable> function = MethodInvokers.","     assertNullPointerException(() -> MethodInvokers.asFailableFunction((Method) null));
+    }
+
+    @Test
+    void testFindAndInvoke() throws SecurityException {
+        // Finding
+        final List<FailableFunction<Object, Object, Throwable>> invokers = Str"
+codestral,64000,3,CharSet.java,63983,63983,64,97.28,0,12.53,,"
+     * @param <O> Input type.
+     * @param <R> Return type.
+     * @param <T> Thrown exception.
+     * @deprecated Use {@link org.apache.commons.lang3.function.FailableFunction}.
+     */
+    @Dep","
+     * @param <I> Input type 1.
+     * @param <R> Return type.
+     * @param <T> Thrown exception.
+     * @deprecated Use {@link org.apache.commons.lang3.function.FailableFunction}.
+     */
+"
+codestral,64000,4,UncheckedExecutionException.java,64005,64005,64,73.79,0,12.757,,"na be assigned
+        // are the class and Object
+        if (type instanceof GenericArrayType) {
+            return toClass.equals(Object.class) || toClass.equals(GenericArrayType.class);
+        }
+        // *
+        if (type instanceof WildcardType) {","an be assigned
+        // are class Object and array classes
+        if (type instanceof GenericArrayType) {
+            return toClass.equals(Object.class)
+                    || toClass.isArray() && isAssignable(((GenericArrayType) type).getGenericCompon"
+codestral,128000,0,AbstractLangTest.java,128023,128023,64,75.74,0,24.577,,"assertEquals(4, array[1]);
+        assertEquals(1, array[2]);
+        assertEquals(2, array[3]);
+    }
+
+    @Test
+    void testShiftFloat() {
+        ArrayUtils.shift((float[]) null, 1);
+        final float[] array","ssertEquals(4, array[1]);
+        assertEquals(1, array[2]);
+        assertEquals(2, array[3]);
+    }
+
+    @Test
+    void testShiftDoubleArrayNull() {
+        final double[] array = null;
+        ArrayUtils.shift(a"
+codestral,128000,1,CalendarUtilsTest.java,127999,127999,64,48.79,0,25.403,,"ones.getTimeZone(""America/New_York"");
+        assertEquals(timeZone, TimeZones.toTimeZone(timeZone));
+    }
+}
+
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the","ones.toTimeZone(TimeZones.GMT);
+        assertEquals(TimeZones.GMT.getID(), timeZone.getID());
+        assertEquals(TimeZones.GMT.toString(), timeZone.toString());
+        final TimeZone unwrap = ((ImmutableTimeZone) TimeZones."
+codestral,128000,2,FailableDoubleBinaryOperatorTest.java,127994,127994,64,59.28,0,26.031,," new HashCodeBuilder(INITIAL, CONSTANT).append(member).toHashCode());
+    }
+
+    /**
+     * {@code append(Object)} must not collapse an object whose own {@code hashCode()} is reflection based to the bare
+     * initial value. Regression for the","  new HashCodeBuilder(INITIAL, CONSTANT).append((Object) member).toHashCode());
+
+        // The same defect reached through a normal, acyclic graph: a nested object's content must still influence
+        // the enclosing reflection hash.
+     "
+codestral,128000,3,CharSet.java,127981,127981,64,59.49,0,26.491,,"I>{@code text.replaceAll(regex, replacement)}</lI>
+     * </ul>
+     *
+     * <p>A {@code null} reference passed to this method is a no-op.</p>
+     *
+     * <p>Unlike in the {@link","i>{@code text.replaceAll(regex, replacement)}</li>
+     *  <li>{@code Pattern.compile(regex).matcher(text).replaceAll(replacement)}</li>
+     * </ul>
+     *
+     * <p>A {@code null}"
+codestral,128000,4,UncheckedExecutionException.java,128004,128004,64,76.48,0,26.313,," * @param <E> The type of checked exception the consumer may throw.
+ * @since 3.11
+ */
+@FunctionalInterface
+public interface FailableBiConsumer<T, U, E extends Throwable> {
+
+    /**
+     * Performs this operation on the given","* @param <E> The kind of thrown exception or error.
+ * @since 3.11
+ */
+@FunctionalInterface
+public interface FailableBiConsumer<T, U, E extends Throwable> {
+
+    /** NOP singleton */
+    @SuppressWarnings(""rawtypes"")
+    Fai"

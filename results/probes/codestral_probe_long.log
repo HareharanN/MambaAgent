@@ -1,0 +1,33 @@
+nohup: ignoring input
+corpus: 625 units, 8,451,601 chars
+  192000 rep0 @191983 tok  ES= 50.00  31.492s  'ul())); assertEquals("range", e.getParameterName());'
+  192000 rep1 @191978 tok  ES= 96.44  32.888s  '().getDeclaringClass()); assertEquals(PubliclyShadow'
+  192000 rep2 @191981 tok  ES=100.00  34.420s  'base).append("a", (char) 65).toString()); assertEqua'
+  192000 rep3 @191988 tok  ES= 88.43  35.583s  'A {@code null} String will return {@code -1}. A {@co'
+  192000 rep4 @192018 tok  ES= 62.58  36.637s  'Transients whether to include transient fields * @pa'
+  256000 rep0 @255984 tok  ES= 50.21  50.936s  'ONS); final String maxClassNameWithDimensions = maxC'
+  256000 rep1 @256004 tok  ES= 77.40  51.946s  'auseContains(TEST_MESSAGE)); assertTrue(trace.causeC'
+  256000 rep2 @256013 tok  ES= 98.41  51.812s  '.insert(index, null, null) = null * ArrayUtil.insert'
+  256000 rep3 @256011 tok  ES=100.00  53.009s  '* * @param str The CharSequence to check, may be nul'
+  256000 rep4 @255998 tok  ES= 60.67  51.300s  '} /** * Appends to the {@code toString} the {@code t'
+  384000 rep0 @384009 tok  ES= 72.13  77.230s  '("<<A>>").matches()); } @Test void testDotAllPattern'
+  384000 rep1 @384011 tok  ES= 81.40  77.481s  'ither(0, -1, new CompareToBuilder().append(o1, o2, S'
+  384000 rep2 @383996 tok  ES= 41.33  77.261s  'ired rightmost sub-packages will be shortened. For e'
+  384000 rep3 @383990 tok  ES= 96.96  78.264s  '* @param end The inclusive end value, not null. * @p'
+  384000 rep4 @383999 tok  ES= 88.35  77.361s  'elength(nullArray, nullArray)); assertTrue(ArrayUtil'
+  512000 rep0 @512023 tok  ES= 97.44  105.434s  'assertEquals(expectedResults.length, results.length)'
+  512000 rep1 @512000 tok  ES= 90.61  106.691s  '* @param toIndex The index of the last element (excl'
+  512000 rep2 @511975 tok  ES= 96.72  104.354s  'ls.EMPTY }, { "\\u000e", StringUtils.EMPTY }, { "\\u00'
+  512000 rep3 @512003 tok  ES=100.00  103.315s  'Words</th> * <th>wrapOn</th> * <th>result</th> * </t'
+  512000 rep4 @512002 tok  ES= 99.77  103.149s  '"char -> double"); assertFalse(ClassUtils.isAssignab'
+
+wrote 20 rows to /workspace/results/codestral_gt_raw_long.csv
+
+ target   n  mean ES   median     min     max  empty
+ 192000   5    79.49    88.43   50.00  100.00   0/5
+ 256000   5    77.34    77.40   50.21  100.00   0/5
+ 384000   5    76.03    81.40   41.33   96.96   0/5
+ 512000   5    96.91    97.44   90.61  100.00   0/5
+
+baseline (shortest prompt) mean ES = 79.49
+Read the cliff as the length where mean ES drops well below the baseline, or where empties appear.

@@ -1,0 +1,73 @@
+{
+ "n": 164,
+ "retries": 338,
+ "repeat_rate": 0.7071005917159763,
+ "pass_turn1": 0.2804878048780488,
+ "pass_by_turn": {
+  "1": 0.2804878048780488,
+  "2": 0.3170731707317073,
+  "3": 0.34146341463414637,
+  "4": 0.3902439024390244
+ },
+ "pass_final": 0.3902439024390244,
+ "errors": 0,
+ "by_bug_type": {
+  "excess logic": {
+   "n": 31,
+   "pass": 0.2903225806451613
+  },
+  "function misuse": {
+   "n": 8,
+   "pass": 0.5
+  },
+  "missing logic": {
+   "n": 33,
+   "pass": 0.24242424242424243
+  },
+  "operator misuse": {
+   "n": 25,
+   "pass": 0.44
+  },
+  "value misuse": {
+   "n": 44,
+   "pass": 0.5
+  },
+  "variable misuse": {
+   "n": 23,
+   "pass": 0.43478260869565216
+  }
+ },
+ "failed_attempt_stages": {
+  "exec": 438
+ },
+ "per_turn": {
+  "1": {
+   "prompt_tokens": 484.25,
+   "completion_tokens": 76.14,
+   "gen_latency_s": 1.188,
+   "exec_s": 0.757,
+   "attempts": 164
+  },
+  "2": {
+   "prompt_tokens": 718.932,
+   "completion_tokens": 78.559,
+   "gen_latency_s": 1.214,
+   "exec_s": 0.903,
+   "attempts": 118
+  },
+  "3": {
+   "prompt_tokens": 741.071,
+   "completion_tokens": 78.955,
+   "gen_latency_s": 1.244,
+   "exec_s": 0.937,
+   "attempts": 112
+  },
+  "4": {
+   "prompt_tokens": 747.361,
+   "completion_tokens": 79.296,
+   "gen_latency_s": 1.247,
+   "exec_s": 0.968,
+   "attempts": 108
+  }
+ }
+}

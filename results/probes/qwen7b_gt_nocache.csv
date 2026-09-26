@@ -1,0 +1,299 @@
+model,target,rep,start_unit,prompt_tokens,prompt_tokens_server,completion_tokens,es,is_empty,wall_s,error,completion,ground_truth
+qwen7b,1000,0,AbstractLangTest.java,1006,1006,64,72.16,0,1.37,,"ion(booleanValue = true, booleanValues = {true, false}, byteValue = 1, byteValues = {1, 2},
+            charValue = 'a', charValues = {'a', 'b'}, doubleValue = 1.0, doubleValues = {1.0, 2.","on(
+            booleanValue = false,
+            booleanValues = { false },
+            byteValue = 0,
+            byteValues = { 0 },
+            charValue = 0,
+            charValues = "
+qwen7b,1000,1,CalendarUtilsTest.java,1010,1010,64,48.03,0,1.195,," Calendar calendar = Calendar.getInstance(timeZone);
+        calendar.set(2021, Calendar.JANUARY, 1, 12, 0, 0);
+        final LocalDateTime localDateTime = new CalendarUtils(calendar).toLocalDateTime();
+        assertEquals(LocalDateTime.of(2021, Month.J","ZoneId zoneId = timeZone.toZoneId();
+        final Calendar calendar = new GregorianCalendar(timeZone);
+        calendar.setTimeInMillis(0);
+        assertEquals(LocalDateTime.ofInstant(calendar.toInstant(), calendar.getTimeZone().toZoneId()), new Calen"
+qwen7b,1000,2,FailableDoubleBinaryOperatorTest.java,1012,1012,40,70.0,0,0.788,," @Test
+    void testAndThen_nullArgument() {
+        final FailableDoubleConsumer<IOException> consumer = v -> {};
+        assertNullPointerException(() -> consumer.andThen(null));
+    }
+}","  @Test
+    void testAndThen_nullAfter_throwsNullPointerException() throws Throwable {
+        final FailableDoubleConsumer<IOException> consumer = v -> {
+        };
+        assertNullPoi"
+qwen7b,1000,3,CharSet.java,982,982,64,38.19,0,1.19,," * @param charSetStr  the CharSet string, must not be null
+     * @return a CharSet instance
+     * @throws IllegalArgumentException if the CharSet string is invalid
+     */
+    public static CharSet getInstance(final String charSetStr) {
+        if (charSetStr == null || charSetStr.isEmpty())"," * <p>If the same range is defined twice using the same syntax, only
+     * one range will be kept.
+     * Thus, ""a-ca-c"" creates only one range of ""a-c"".</p>
+     *
+     * <p>If the start and end of a range are in the wrong order,
+     * they are reversed. Thus ""a-e"" is the same as ""e-a"".
+  "
+qwen7b,1000,4,UncheckedExecutionException.java,1004,1004,64,56.43,0,1.176,,"ion} \u2192 {@link UncheckedExecutionException}</li>
+     * </ul>
+     *
+     * @return The result of the computation.
+     * @throws UncheckedInterruptedException if the current thread was interrupted while waiting.
+     * @throws UncheckedExecutionException if the computation threw an exception","tion} \u2192 {@link UncheckedExecutionException}</li>
+     * </ul>
+     */
+    @Override
+    V get();
+
+    /**
+     * Gets per {@link Future#get(long, TimeUnit)} but rethrows checked exceptions as unchecked.
+     * <p>
+     * The default mapping from checked to unchecked is:
+     * </p>
+     * <u"
+qwen7b,4000,0,AbstractLangTest.java,4015,4015,3,0.0,0,0.566,,"
+```","etAnnotation(TestAnnotation.class)));
+  "
+qwen7b,4000,1,CalendarUtilsTest.java,3998,3998,3,0.0,0,0.544,,"
+```","rmats(""Sun, 08 Jun 2003 10:11:12 +0000"","
+qwen7b,4000,2,FailableDoubleBinaryOperatorTest.java,4004,4004,64,99.56,0,1.601,,"() throws IOException {
+        final FailableDoubleUnaryOperator<IOException> op = v -> v * 2;
+        assertEquals(6.0, op.applyAsDouble(3.0));
+    }
+
+    @Test
+    void testApplyAsDouble_throwsException() {
+        final IOException expected = new IOException(""","t() throws IOException {
+        final FailableDoubleUnaryOperator<IOException> op = v -> v * 2;
+        assertEquals(6.0, op.applyAsDouble(3.0));
+    }
+
+    @Test
+    void testApplyAsDouble_throwsException() {
+        final IOException expected = new IOException("
+qwen7b,4000,3,CharSet.java,4002,4002,64,94.21,0,1.597,,"     * set-syntax argument.
+     *
+     * <pre>
+     * CharSetUtils.squeeze(null, *)        = null
+     * CharSetUtils.squeeze("""", *)          = """"
+     * CharSetUtils.squeeze(*, null)        = *
+     * CharSetUtils.squeeze(*, """")          = *
+     * CharSetUtils.squeeze(""","     * supplied set.
+     *
+     * <pre>
+     * CharSetUtils.squeeze(null, *)        = null
+     * CharSetUtils.squeeze("""", *)          = """"
+     * CharSetUtils.squeeze(*, null)        = *
+     * CharSetUtils.squeeze(*, """")          = *
+     * CharSetUtils.squeeze(""he"
+qwen7b,4000,4,UncheckedExecutionException.java,4008,4008,64,76.65,0,1.62,," class NewsLoader extends BackgroundInitializer<String> {
+ *   private final String url;
+ *
+ *   public NewsLoader(String url) {
+ *     this.url = url;
+ *   }
+ *
+ *   protected String initialize() throws ConcurrentException {
+ *     try {
+ *       // Load the content of the URL
+ *       String","class URLLoader extends BackgroundInitializer<String> {
+ *   // The URL to be loaded.
+ *   private final URL url;
+ *
+ *   public URLLoader(URL u) {
+ *     url = u;
+ *   }
+ *
+ *   protected String initialize() throws ConcurrentException {
+ *     try {
+ *       InputStream in = url.openStream()"
+qwen7b,8000,0,AbstractLangTest.java,8020,8020,64,99.54,0,2.235,,"ar[] actual = ArrayFill.clear(array);
+        assertSame(array, actual);
+        for (final char v : actual) {
+            assertEquals(val, v);
+        }
+    }
+
+    @Test
+    void testClearCharArrayNull() {
+        final char[] array = null;
+        final char[] actual = ArrayFill","r[] actual = ArrayFill.clear(array);
+        assertSame(array, actual);
+        for (final char v : actual) {
+            assertEquals(val, v);
+        }
+    }
+
+    @Test
+    void testClearCharArrayNull() {
+        final char[] array = null;
+        final char[] actual = ArrayFill."
+qwen7b,8000,1,CalendarUtilsTest.java,7983,7983,3,0.0,0,1.146,,"
+```","ils.getFragmentInMinutes(c, Calendar.YEA"
+qwen7b,8000,2,FailableDoubleBinaryOperatorTest.java,8015,8015,64,97.58,0,2.244,,"st extends AbstractLangTest {
+
+    @Test
+    void testApplyAsDouble_returnsResult() throws IOException {
+        final FailableIntToDoubleFunction<IOException> f = v -> v / 2.0;
+        assertEquals(1.5, f.applyAsDouble(3));
+    }
+
+    @Test
+","est extends AbstractLangTest {
+
+    @Test
+    void testApplyAsDouble_returnsResult() throws IOException {
+        final FailableIntToDoubleFunction<IOException> f = v -> v * 1.5;
+        assertEquals(4.5, f.applyAsDouble(3));
+    }
+
+    @Tes"
+qwen7b,8000,3,CharSet.java,8022,8022,64,83.58,0,2.256,," str  the String to convert
+     * @return the first character of the String
+     * @throws NullPointerException if the String is null
+     * @throws IllegalArgumentException if the String is empty
+     */
+    public static char toChar(final String str) {
+        Objects.requireNonNull(str, ""str"");
+        if (","str  The character to convert
+     * @return The char value of the first letter of the String
+     * @throws NullPointerException if the string is null
+     * @throws IllegalArgumentException if the String is empty
+     */
+    public static char toChar(final String str) {
+        Validate.notEmpty(str, ""The St"
+qwen7b,8000,4,UncheckedExecutionException.java,8019,8019,64,85.99,0,2.264,," ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package org.apache.commons.lang3.concurrent;
+
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+import java.util","ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.apache.commons.lang3.concurrent.locks;
+
+import java.util.Objects;
+import java.util.concurrent.locks.Lock;
+import java.util.concurrent.locks.ReadWriteLock;
+import java.util.concurrent.locks.ReentrantLock;
+import "
+qwen7b,16000,0,AbstractLangTest.java,16010,16010,64,97.35,0,3.635,," }, ArrayUtils.addAll(new int[] { 1, 1000 }, null));
+
+        // long
+        assertArrayEquals(new long[] { 1L, 1000L, -1000L, -1L }, ArrayUtils.addAll(new long[] { 1L,","}, ArrayUtils.addAll(new int[] { 1, 1000 }, null));
+
+        // long
+        assertArrayEquals(new long[] { 1L, -1L, 1000L, -1000L }, ArrayUtils.addAll(new long[] { 1L,"
+qwen7b,16000,1,CalendarUtilsTest.java,15994,15994,64,100.0,0,3.664,,".000"");
+        roundedDownDate = dateTimeParser.parse(""April 16, 2008 0:00:00.000"");
+        lastRoundedDownDate = dateTimeParser.parse(""April 23, 2008 23:59",".000"");
+        roundedDownDate = dateTimeParser.parse(""April 16, 2008 0:00:00.000"");
+        lastRoundedDownDate = dateTimeParser.parse(""April 23, 2008 23:59"
+qwen7b,16000,2,FailableDoubleBinaryOperatorTest.java,15993,15993,64,100.0,0,3.655,,"redicate<String, IOException> p = s -> true;
+        assertTrue(p.and(s -> true).test(""x""));
+    }
+
+    @Test
+    void testAnd_firstFalse_returnsFalse() throws IOException {
+        final FailablePredicate<String, IOException> p = s -> false;
+        assertFalse(p.and(s -> true","redicate<String, IOException> p = s -> true;
+        assertTrue(p.and(s -> true).test(""x""));
+    }
+
+    @Test
+    void testAnd_firstFalse_returnsFalse() throws IOException {
+        final FailablePredicate<String, IOException> p = s -> false;
+        assertFalse(p.and(s -> true"
+qwen7b,16000,3,CharSet.java,16021,16021,64,75.46,0,3.697,,"ers in the list depend on the contents of earlier
+     * entries.
+     * </p>
+     *
+     * @param cls The class to look up, may be {@code null}.
+     * @return A {@link List} of all interfaces or an empty list if none.
+     */
+    public static List","er duplicates are ignored, so the order is
+     * maintained.
+     * </p>
+     *
+     * @param cls The class to look up, may be {@code null}.
+     * @return The {@link List} of interfaces in order, {@code null} if null input.
+     */
+    public stati"
+qwen7b,16000,4,UncheckedExecutionException.java,15998,15998,64,55.29,0,3.722,," {
+            Constructor<T> ctor = cls.getConstructor(parameterTypes);
+            if (AccessibleObjects.setAccessible(ctor)) {
+                return ctor;
+            }
+        } catch (final NoSuchMethodException e) {
+            // ignore
+        }
+        // check all the constructors for a match
+        Constructor<?>[] ctors ="," {
+            return MemberUtils.setAccessibleWorkaround(cls.getConstructor(parameterTypes));
+        } catch (final NoSuchMethodException ignored) {
+            // ignore
+        }
+        Constructor<T> result = null;
+        /*
+         * (1) Class.getConstructors() is documented to return Constructor<T> so as long as the array is"
+qwen7b,32000,0,AbstractLangTest.java,32000,32000,64,42.72,0,7.201,," ));
+    }
+
+    @Test
+    void testRemoveAllIntArrayNegativeIndex() {
+        assertIndexOutOfBoundsException(() -> ArrayUtils.removeAll(new int[] { 1, 2 }, -1));
+    }
+
+    @Test
+    void testRemoveAllIntArrayOutOfBoundsIndex() {
+        assertIndexOutOfBoundsException(() -> ArrayUtils.removeAll","));
+
+        array = ArrayUtils.removeAll(new int[] { 1, 2, 3, 4, 5, 6, 7 }, 1, 3, 5);
+        assertArrayEquals(new int[]{1, 3, 5, 7}, array);
+        assertEquals(Integer.TYPE, array.getClass().getComponentType());
+
+        array = ArrayUtils.removeAll(new int[] { 1, 2, 3, 4, 5, 6, 7 }, 0, 2, "
+qwen7b,32000,1,CalendarUtilsTest.java,31998,31998,64,47.8,0,7.287,,"(dateStr, parsers));
+    }
+
+    @Test
+    void testParseDateWithLeniency_Lang486() throws ParseException {
+        final GregorianCalendar cal = new GregorianCalendar(1998, 6, 30);
+        final String dateStr = ""02 942","(dateStr, parsers));
+    }
+
+    /**
+     * Tests various values with the round method
+     *
+     * @throws Exception so we don't have to catch it
+     */
+    @Test
+    void testRound() throws Exception {
+        // tes"
+qwen7b,32000,2,FailableDoubleBinaryOperatorTest.java,31988,31988,3,0.0,0,6.214,,"
+```","wable {
+        final Testable<?, ?> tes"
+qwen7b,32000,3,CharSet.java,31992,31992,64,62.67,0,7.476,,"     * (1, 0, 0, 0) is converted as follow: '8' (1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0,","     * (1, 0, 0, 0) is converted as follow: '1'.
+     * </p>
+     *
+     * @param src"
+qwen7b,32000,4,UncheckedExecutionException.java,32000,32000,64,56.84,0,7.539,," * @param method The method to look up, must not be {@code null}
+     * @return The accessible method, or {@code null} if none found
+     * @throws NullPointerException if the method is {@code null}
+     * @since 3.2
+     */
+    public static Method getAccessible"," * @param cls The implementing class, may be null.
+     * @param method The method that we wish to call, may be null.
+     * @return The accessible method or null.
+     * @since 3.19.0
+     */
+    public static Method getAccessibleMethod(final Class<?> cls, fina"

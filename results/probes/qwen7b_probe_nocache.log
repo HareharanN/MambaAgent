@@ -1,0 +1,39 @@
+nohup: ignoring input
+corpus: 625 units, 8,451,601 chars
+    1000 rep0 @  1006 tok  ES= 72.16   1.370s  'ion(booleanValue = true, booleanValues = {true, fals'
+    1000 rep1 @  1010 tok  ES= 48.03   1.195s  'Calendar calendar = Calendar.getInstance(timeZone); '
+    1000 rep2 @  1012 tok  ES= 70.00   0.788s  '@Test void testAndThen_nullArgument() { final Failab'
+    1000 rep3 @   982 tok  ES= 38.19   1.190s  '* @param charSetStr the CharSet string, must not be '
+    1000 rep4 @  1004 tok  ES= 56.43   1.176s  'ion} \\u2192 {@link UncheckedExecutionException}</li>'
+    4000 rep0 @  4015 tok  ES=  0.00   0.566s  '```'
+    4000 rep1 @  3998 tok  ES=  0.00   0.544s  '```'
+    4000 rep2 @  4004 tok  ES= 99.56   1.601s  '() throws IOException { final FailableDoubleUnaryOpe'
+    4000 rep3 @  4002 tok  ES= 94.21   1.597s  '* set-syntax argument. * * <pre> * CharSetUtils.sque'
+    4000 rep4 @  4008 tok  ES= 76.65   1.620s  'class NewsLoader extends BackgroundInitializer<Strin'
+    8000 rep0 @  8020 tok  ES= 99.54   2.235s  'ar[] actual = ArrayFill.clear(array); assertSame(arr'
+    8000 rep1 @  7983 tok  ES=  0.00   1.146s  '```'
+    8000 rep2 @  8015 tok  ES= 97.58   2.244s  'st extends AbstractLangTest { @Test void testApplyAs'
+    8000 rep3 @  8022 tok  ES= 83.58   2.256s  'str the String to convert * @return the first charac'
+    8000 rep4 @  8019 tok  ES= 85.99   2.264s  'ANY KIND, either express or implied. * See the Licen'
+   16000 rep0 @ 16010 tok  ES= 97.35   3.635s  '}, ArrayUtils.addAll(new int[] { 1, 1000 }, null)); '
+   16000 rep1 @ 15994 tok  ES=100.00   3.664s  '.000"); roundedDownDate = dateTimeParser.parse("Apri'
+   16000 rep2 @ 15993 tok  ES=100.00   3.655s  'redicate<String, IOException> p = s -> true; assertT'
+   16000 rep3 @ 16021 tok  ES= 75.46   3.697s  'ers in the list depend on the contents of earlier * '
+   16000 rep4 @ 15998 tok  ES= 55.29   3.722s  '{ Constructor<T> ctor = cls.getConstructor(parameter'
+   32000 rep0 @ 32000 tok  ES= 42.72   7.201s  ')); } @Test void testRemoveAllIntArrayNegativeIndex('
+   32000 rep1 @ 31998 tok  ES= 47.80   7.287s  '(dateStr, parsers)); } @Test void testParseDateWithL'
+   32000 rep2 @ 31988 tok  ES=  0.00   6.214s  '```'
+   32000 rep3 @ 31992 tok  ES= 62.67   7.476s  "* (1, 0, 0, 0) is converted as follow: '8' (1, 0, 0,"
+   32000 rep4 @ 32000 tok  ES= 56.84   7.539s  '* @param method The method to look up, must not be {'
+
+wrote 25 rows to /workspace/results/qwen7b_gt_nocache.csv
+
+ target   n  mean ES   median     min     max  empty
+   1000   5    56.96    56.43   38.19   72.16   0/5
+   4000   5    54.08    76.65    0.00   99.56   0/5
+   8000   5    73.34    85.99    0.00   99.54   0/5
+  16000   5    85.62    97.35   55.29  100.00   0/5
+  32000   5    42.01    47.80    0.00   62.67   0/5
+
+baseline (shortest prompt) mean ES = 56.96
+Read the cliff as the length where mean ES drops well below the baseline, or where empties appear.

@@ -1,0 +1,8 @@
+nohup: ignoring input
+codestral @   1,024: starting... ok      concurrency=217.0    (292s)
+codestral @   2,048: starting... ok      concurrency=217.0    (192s)
+codestral @   4,096: starting... ok      concurrency=217.0    (188s)
+codestral @   8,192: starting... ok      concurrency=217.0    (186s)
+codestral @  16,384: starting... ok      concurrency=217.0    (186s)
+
+wrote /workspace/results/matrix_codestral/matrix.csv

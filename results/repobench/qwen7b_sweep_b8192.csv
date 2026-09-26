@@ -1,0 +1,1804 @@
+i,repo,level,mode,position,top_k,budget,snippets_packed,snippets_truncated,prompt_tokens_local,prompt_tokens_server,em,es,wall_s,error,pred,gold,raw
+0,gunnarmorling/1brc,8k,retrieve,adjacent,0,8192,2,0,5862,5862,0,79.55,2.062,,void write(CheaperCharBuffer buffer) {,void measurement(final CheaperCharBuffer buffer) {," 
+        void write(CheaperCharBuffer buffer) {
+            buffer.append(firstPart);
+            buffer.append(meanTemperature);
+            buffer.append(';');
+            buffer.append(r.nextInt(100000));
+            buffer.append('\n');
+        }
+    }
+
+    public static void main(String[] args) throws IOException {
+"
+1,EnigmaGuest/fnk-server,8k,retrieve,adjacent,0,8192,10,0,4256,4256,0,98.18,1.763,,"public class AdminUserServiceImpl extends BaseService<AdminUserMapper, AdminUser> implements IAdminUserService {","public class AdminUserService extends BaseService<AdminUserMapper, AdminUser> implements IAdminUserService {","
+public class AdminUserServiceImpl extends BaseService<AdminUserMapper, AdminUser> implements IAdminUserService {
+
+    private final UserRoleService userRoleService;
+
+    @Override
+    public void initAdminUser() {
+        // 初始化超级管理员
+        AdminUser adminUser = new AdminUser();
+        adminUser.setUsername(""admin"
+2,codingmiao/hppt,8k,retrieve,adjacent,0,8192,6,0,5430,5430,0,54.79,1.959,,public static String loginCode;,public static AesCipherUtil aesCipherUtil;,"    public static String loginCode;
+    public static AesCipherUtil aesCipherUtil;
+
+    public static void main(String[] args) {
+        try {
+            //读取配置文件
+            File configFile = ResourcesReader.getFile(""/config/cc.yaml"");
+            config = Constant.ymlMapper.readValue(configFile, CcConfig.class"
+3,3arthqu4ke/phobot,8k,retrieve,adjacent,0,8192,6,0,5066,5066,0,91.36,1.911,,"public void update(InventoryContext context, LocalPlayer player, ClientLevel level, MultiPlayerGameMode gameMode) {","protected void updatePlacements(InventoryContext context, LocalPlayer player, ClientLevel level, MultiPlayerGameMode gameMode) {","
+    public void update(InventoryContext context, LocalPlayer player, ClientLevel level, MultiPlayerGameMode gameMode) {
+        if (mc.options.keyUse.isDown()) {
+            BlockPos trapPos = player.blockPosition().above();
+            if (placePos(trapPos, Blocks.TNT, player, level"
+4,ArmanKhanDev/FakepixelDungeonHelper,8k,retrieve,adjacent,0,8192,4,0,6505,6505,0,18.8,2.178,,// Get string length,"TextRenderer.drawText(mc, displayText, width / 2 - displayWidth / 2, height / 6 + 56, 1D, false);"," // Get string length
+
+        // Draw centered text
+        mc.fontRendererObj.drawStringWithShadow(displayText, (width / 2) - (displayWidth / 2), height / 6 + 64, 0xFFFFFF);
+
+        super.drawScreen(mouseX, mouseY, partialTicks);
+    }
+
+   "
+5,R2turnTrue/chzzk4j,8k,retrieve,adjacent,0,8192,9,0,3590,3590,0,4.94,1.648,,// 익명으로 팔로우 상태 확인,"Assertions.assertThrowsExactly(NotLoggedInException.class, () ->"," // 익명으로 팔로우 상태 확인
+        Assertions.assertThrowsExactly(NotLoggedInException.class, () -> {
+            chzzk.getFollowingStatus(FOLLOWED_CHANNEL_1);
+        });
+    }
+
+    @Test
+    void gettingFollowStatusLoggedIn() throws IOException {
+        AtomicReference<Chzz"
+6,lonelytransistor/LauncherAndroidTV,8k,retrieve,adjacent,0,8192,2,0,4700,4700,0,5.13,1.863,,@NonNull,private List<ApkRepo.App> apps;,"
+
+
+
+
+        @NonNull
+        @Override
+        public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+            View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_recent, parent, false);
+            return new ViewHolder(view);
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull ViewHolder holder, int position"
+7,HChenX/ClipboardList,8k,retrieve,adjacent,0,8192,2,0,4698,4698,0,60.15,1.859,,"findAndHookMethod(clazz, ""isXiaoAiEnable"", new ReplaceHookedMethod() {","hookAllMethods(clazz, ""isXiaoAiEnable"", returnConstant(false));","
+
+
+
+
+            findAndHookMethod(clazz, ""isXiaoAiEnable"", new ReplaceHookedMethod() {
+                @Override
+                protected Object replace(MethodHookParam param) throws Throwable {
+                    return false;
+                }
+            });
+        } catch (Throwable throwable) {
+            logE(tag, ""Hook method isX"
+8,Patbox/GlideAway,8k,retrieve,adjacent,0,8192,2,0,4322,4322,0,23.33,1.801,,// onDismounted,if (vehicle instanceof GliderEntity entity) {," // onDismounted
+        if (vehicle.getType() == GlideEntities.GLIDER) {
+            var glider = (GliderEntity) vehicle;
+            if (glider.getFirstPassenger() == this) {
+                glider.giveOrDrop(this);
+            }
+        }
+    }
+
+    @Inject(method"
+9,danielfeitopin/MUNICS-SAPP-P1,8k,retrieve,adjacent,0,8192,7,0,4383,4383,0,66.34,1.814,,"public String showCart(@SessionAttribute(required = false) ShoppingCart shoppingCart, Model model) {","public String doGetCartPage(@SessionAttribute(Constants.SHOPPING_CART_SESSION) ShoppingCart shoppingCart,"," 
+    public String showCart(@SessionAttribute(required = false) ShoppingCart shoppingCart, Model model) {
+        if(shoppingCart != null && !shoppingCart.getProducts().isEmpty()){
+            model.addAttribute(Constants.PRODUCTS, shoppingCart.getProducts());
+            model.addAttribute(Constants.TOTAL_PRICE, shoppingCart.getTotalPrice());
+       "
+10,Brath1024/SensiCheck,8k,retrieve,adjacent,0,8192,4,0,3326,3326,0,22.22,1.624,,else {,if (StringUtil.isEmpty(replaceValue)) {," else {
+            return senKeys.replaceWith(replaceValue);
+        }
+    }
+
+    /**
+     * 替换
+     *
+     * @param input
+     * @return
+     */
+    public String replace(String input) {
+        return replace(input, ""*"");
+    }
+
+    /**
+     * 标准化"
+11,RoderickQiu/SUSTech_CSE_Projects,8k,retrieve,adjacent,0,8192,3,0,3836,3836,0,47.87,1.715,,lbBg = new JLabel(new ImageIcon(stream));} catch (IOException e) {},"lbBg = new JLabel(ImageUtils.changeToOriginalSize(new ImageIcon(stream.readAllBytes()), HEIGHT * 2 / 5, HEIGHT * 4 / 5));","lbBg = new JLabel(new ImageIcon(stream));} catch (IOException e) {}
+        lbBg.setBounds(HEIGHT / 13, HEIGHT / 13 + 12, HEIGHT * 2 / 5, HEIGHT * 4 / 5);
+        add(lbBg);
+    }
+
+    private void"
+12,Patbox/serveruifix,8k,retrieve,adjacent,0,8192,3,0,3420,3420,0,43.14,1.449,,PolydexCompat.register();,UiResourceCreator.setup();,"		PolydexCompat.register();
+		UiResourceCreator.setup();
+		PolymerResourcePackUtils.RESOURCE_PACK_CREATION_EVENT.register((b) -> UiResourceCreator.generateAssets(b::addData));
+		GuiTextures.register();
+	}
+}"
+13,psobiech/opengr8on,8k,retrieve,adjacent,0,8192,11,0,6032,6032,0,92.5,2.131,,") throws IOException, TFTPException {",") throws IOException, TFTPPacketException {","
+    ) throws IOException, TFTPException {
+        final TFTPRequestPacket requestPacket = new TFTPRequestPacket(
+            TFTPRequestPacket.Type.READ_REQUEST, requestAddress, requestPort, targetPath.toString(), mode
+        );
+
+        tftp.send(requestPacket);
+
+        final TFTPErrorPacket errorPacket ="
+14,Pigmice2733/frc-2024,8k,retrieve,adjacent,0,8192,11,0,3528,3528,1,100.0,1.676,,private final ClimberExtension climberExtension = new ClimberExtension();,private final ClimberExtension climberExtension = new ClimberExtension();," 
+    private final ClimberExtension climberExtension = new ClimberExtension();
+    private final Intake intake = new Intake();
+    private final Shooter shooter = new Shooter();
+    private final Vision vision = new Vision();
+
+    private final XboxController driverController = new XboxController(Constants.CONTROLLER_DRIVER_ID);
+    private"
+15,fatorius/DUCO-Android-Miner,8k,retrieve,adjacent,0,8192,4,0,3597,3597,0,67.87,1.666,,"miningThread = new MiningThread(poolIp, poolPort, ducoUsername, efficiency, t, this); } catch (IOException e) { throw new RuntimeException(e); }","miningThread = new Thread(new MiningThread(poolIp, poolPort, ducoUsername, efficiency, t, this), MiningThread.MINING_THREAD_NAME_ID);"," miningThread = new MiningThread(poolIp, poolPort, ducoUsername, efficiency, t, this); } catch (IOException e) { throw new RuntimeException(e); }
+
+            miningThreads.add(miningThread);
+            threadsHashrate.add(t, 0);
+
+            miningThread.start();
+        }
+
+        return START_ST"
+16,fanxiaoning/framifykit,8k,retrieve,adjacent,0,8192,13,0,5366,5366,0,5.06,2.018,,// NOSONAR,"log.error(""第三方物流平台:{}调用系统异常"", LogisticsTypeEnum.KD_100.getName(), e);"," // NOSONAR
+            log.error(""调用快递100接口失败"", e);
+            throw new ServiceException(THIRD_PARTY_API_ERROR, ""调用快递100接口失败"");
+        }
+        return FramifyResult.success(KD100Res);
+    }
+
+    @Override
+   "
+17,yangpluseven/Simulate-Something,8k,retrieve,adjacent,0,8192,3,0,3778,3778,1,100.0,1.725,,"public Obj(Color color, Painter painter, GridMap gridMap) {","public Obj(Color color, Painter painter, GridMap gridMap) {"," 
+
+	public Obj(Color color, Painter painter, GridMap gridMap) {
+		super(color, painter, gridMap);
+	}
+
+	@Override
+	public void move() {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void moveTo(Location location) {
+		// TODO Auto-generated method stub
+		
+"
+18,bmarwell/sipper,8k,retrieve,adjacent,0,8192,3,0,3051,3051,0,30.0,1.586,,"This code snippet provides a detailed implementation of a SIP connection using Java. It includes classes for configuration, connection management, and handling SIP messages. Here's a breakdown of the key components:",public String getUnregister(DefaultRegisteredSipConnection registeredSipConnection) {,"}
+```
+
+This code snippet provides a detailed implementation of a SIP connection using Java. It includes classes for configuration, connection management, and handling SIP messages. Here's a breakdown of the key components:
+
+### Configuration (`SipConfiguration`)
+The `SipConfiguration` interface defines the necessary properties for configuring a SIP connection,"
+19,HChenX/HideCleanUp,8k,retrieve,adjacent,0,8192,2,0,4072,4072,0,19.82,1.758,,"This code snippet demonstrates how to create a custom hook using the Xposed framework in an Android application. The `Hook` class provides methods to find and hook methods, constructors","initHook(new HideCleanUp(), lpparam);"," // 这里是目标应用的包名
+            new HideCleanUp().runHook(lpparam);
+        }
+    }
+}
+```
+
+This code snippet demonstrates how to create a custom hook using the Xposed framework in an Android application. The `Hook` class provides methods to find and hook methods, constructors"
+20,Prototik/TheConfigLib,8k,retrieve,adjacent,0,8192,5,0,5325,5325,0,40.62,2.035,,public void setFromIndex(int index) {,"public AbstractWidget provideWidget(TCLScreen screen, Dimension<Integer> widgetDimension) {","
+    public void setFromIndex(int index) {
+        option().requestSet(getEnumFromIndex(index));
+    }
+
+    /**
+     * Returns the enum constant at the specified index
+     *
+     * @param index the index of the enum constant to return
+     * @return the enum constant at the specified index"
+21,behnamnasehi/playsho,8k,retrieve,adjacent,0,8192,4,0,4310,4310,0,91.67,1.835,,"SystemUtilities.changeStatusBarBackgroundColor(this, color, isDark); }","SystemUtilities.changeStatusBarBackgroundColor(activity(), color, isDark);"," SystemUtilities.changeStatusBarBackgroundColor(this, color, isDark); }
+
+    /**
+     * Starts a new activity using the provided intent.
+     *
+     * @param intent The intent to start the new activity.
+     */
+    protected void startActivityWithIntent(Intent intent) { startActivity(intent); }
+
+    /**
+     * Finishes the"
+22,lunasaw/voglander,8k,retrieve,adjacent,0,8192,12,0,3943,3943,1,100.0,1.795,,private DeviceAgreementService deviceAgreementService;,private DeviceAgreementService deviceAgreementService;,"
+    private DeviceAgreementService deviceAgreementService;
+
+    @Override
+    public void login(DeviceReq device) {
+        Assert.notNull(device, ""device can not be null"");
+        Assert.notNull(device.getDeviceId(), ""deviceId can not be null"");
+
+        DeviceDTO deviceDTO = DeviceDTO.req2dto(device"
+23,GrailStack/grail-codegen,8k,retrieve,adjacent,0,8192,20,0,4205,4205,0,3.7,1.888,,// 处理数据库配置,DbDataModel dbDataModel = new DbDataModel();," // 处理数据库配置
+            DbDataModel dbDataModel = new DbDataModel();
+            dbDataModel.setDbName(genRequest.getDbModel().getDbName());
+            dbDataModel.setDbUrl(genRequest.getDbModel().getDbUrl());
+            dbDataModel.setDbUserName(genRequest.getDbModel"
+24,Man2Dev/N-Queen,8k,retrieve,adjacent,0,8192,2,0,3242,3242,0,33.33,1.699,,"String url1 = g1.generateURL(""Series1"", ""Category1"", ""X"");",DefaultCategoryDataset dataset = new DefaultCategoryDataset();,"        
+        String url1 = g1.generateURL(""Series1"", ""Category1"", ""X"");
+        assertEquals(""http://www.jfree.org/jfreechart/demo/X/Series1/Category1.html"", url1);
+
+        StandardCategoryURLGenerator g2 = new StandardCategoryURLGenerator(""{2}/demo/{"
+25,CodecNomad/MayOBees,8k,retrieve,adjacent,0,8192,2,0,4412,4412,0,20.69,1.972,,// FOV in degrees,Rotation rotation = RotationHandler.getInstance().getRotation(entity);," // FOV in degrees
+        Vec3 vec = entity.getPositionVector().subtract(mc.thePlayer.getPositionVector());
+        double dotProduct = vec.dotProduct(mc.thePlayer.getLookVec());
+        double angle = Math.acos(dotProduct / (vec.lengthVector() * mc.thePlayer.getLookVec().lengthVector()));
+       "
+26,viceice/verbrauchsapp,8k,retrieve,adjacent,0,8192,2,0,3517,3517,0,39.34,1.774,,// Database access object,private FileSystemAccessor accessor;," // Database access object
+	private FileSystemAccessor accessor; // File system access object
+	private ListView listView; // ListView to display the list of images
+	private Map<String, File> imageMap; // Map to hold the image names and their corresponding files
+
+	@Override
+	protected void onCreate(Bundle savedInstanceState) {
+		super.onCreate(savedInstanceState"
+27,PSButlerII/SqlScriptGen,8k,retrieve,adjacent,0,8192,4,0,4275,4275,1,100.0,1.997,,Enums.DatabaseType dbType = ui.getDatabaseType();,Enums.DatabaseType dbType = ui.getDatabaseType();,"        Enums.DatabaseType dbType = ui.getDatabaseType();
+        String tableName = ui.getTableName();
+        Map<String, String> columns = ui.getColumns(dbType);
+        List<String> constraints = ui.addSQLConstraints(dbType);
+
+        DatabaseScriptGenerator scriptGenerator = ScriptGeneratorFactory.getScriptGenerator(dbType.getValue());
+"
+28,drSolutions-OpenSource/Utilizar_JDBC,8k,retrieve,adjacent,0,8192,6,0,4795,4795,0,20.0,2.108,,// DAO para manipulação dos dados,Telefones telefone = new Telefones();," // DAO para manipulação dos dados
+		Telfones telefone = new Telfones(); // Objeto para armazenar os dados
+
+		// Definindo os valores dos campos
+		telefone.setTipo(TipoTelefone.CELULAR); // Tipo de telefone
+		telefone.setTelefone(""(1"
+29,JoshiCodes/NewLabyAPI,8k,retrieve,adjacent,0,8192,6,0,3463,3463,0,92.96,1.963,,"public static void sendInputPrompt(Player player, InputPrompt inputPrompt) {","public static void sendPrompt(Player player, InputPrompt prompt) {","    
+    public static void sendInputPrompt(Player player, InputPrompt inputPrompt) {
+        sendObject(player, ""input_prompt"", inputPrompt);
+    }
+
+    public static void sendSubtitle(Player player, LabyModPlayerSubtitle subtitle) {
+        sendObject(player, ""subtitle"", subtitle);
+    }
+
+    public static void"
+30,1752597830/admin-common,8k,retrieve,adjacent,0,8192,2,0,4527,4527,1,100.0,2.126,,sys.setComputerName(IpUtils.getHostName());,sys.setComputerName(IpUtils.getHostName());,"  
+        sys.setComputerName(IpUtils.getHostName());  
+        sys.setComputerIp(IpUtils.getHostIp());  
+        sys.setUserDir(props.getProperty(""user.dir""));  
+        sys.setOsName(props.getProperty(""os.name""));  
+        sys.setOsArch(props.getProperty(""os.arch""));  
+        sys.setOs"
+31,JIGerss/Salus,8k,retrieve,adjacent,0,8192,14,0,4249,4249,0,0.0,1.055,,,game.setGameStageEnum(GameStageEnum.PREPARE);,"
+
+
+"
+32,swsm/proxynet,8k,retrieve,adjacent,0,8192,12,0,3364,3364,0,66.0,1.786,,socketChannel.pipeline().addLast(,socketChannel.pipeline().addLast(new ClientTargetChannelHandler());,"   
+                        socketChannel.pipeline().addLast(
+                                new ProxyNetMessageDecoder(PROXY_MESSAGE_MAX_SIZE, PROXY_MESSAGE_LENGTH_FILED_OFFSET, PROXY_MESSAGE_LENGTH_FILED_LENGTH));
+                        socketChannel.pipeline().addLast(new ProxyNetMessageEncoder());
+                        socketChannel.pipeline().addLast(new IdleStateHandler(READ_IDLE_SECOND_TIME"
+33,Trodev-IT/ScanHub,8k,retrieve,adjacent,0,8192,4,0,5195,5195,1,100.0,2.365,,"Intent intent = new Intent(context, LocationQrFullActivity.class);","Intent intent = new Intent(context, LocationQrFullActivity.class);","                Intent intent = new Intent(context, LocationQrFullActivity.class);
+                intent.putExtra(""mFrom"", models.getLoc_from());
+                intent.putExtra(""mTo"", models.getLoc_to());
+                intent.putExtra(""mText"", models.getLoc_sms());
+                context.startActivity(intent);
+            }
+        });
+    }
+
+    @"
+34,Deepennn/NetAPP,8k,retrieve,adjacent,0,8192,4,0,3545,3545,0,47.52,2.077,,protected String defaultRoute;     // 默认路由,"protected boolean isInSubnet(String dstIp, Iface outIface){","    protected String defaultRoute;     // 默认路由
+
+    public Host(String hostname, String ipAddress, String macAddress, String subnetMask, String gatewayAddress, String defaultRoute, Map<String, Iface> interfaces) {
+        super(hostname, interfaces);
+        this.gatewayAddress = gatewayAddress;
+        this.defaultRoute ="
+35,strokegmd/StrokeClient,8k,retrieve,adjacent,0,8192,6,0,3324,3324,0,31.88,1.816,,int moduleCount = 0;,for (BaseModule module : ModuleManager.modules) {,"		int moduleCount = 0;
+		int moduleSize = 10;
+		int moduleSpacing = 5;
+		int moduleOffset = 16;
+		int moduleMax = 10;
+		int moduleStart = 16;
+		int moduleEnd = 16 + (moduleSize"
+36,piovas-lu/condominio,8k,retrieve,adjacent,0,8192,7,0,3530,3530,0,0.0,0.708,,,public MotivoEmissao[] motivosEmissao() {,"
+
+
+"
+37,HuXin0817/shop_api,8k,retrieve,adjacent,0,8192,7,0,3681,3681,0,17.72,2.236,,"This code snippet provides a detailed overview of several Java interfaces and classes within a Spring-based e-commerce application. The interfaces include `PaymentService`, `CategoryService`, and `CartService`, each with specific methods related to payment processing, category management, and shopping cart operations respectively. The classes like","cartService.selectCoupon(""1333318596239843328"", CartTypeEnum.CART.name(), true);","
+
+
+
+
+    }
+}
+```
+
+This code snippet provides a detailed overview of several Java interfaces and classes within a Spring-based e-commerce application. The interfaces include `PaymentService`, `CategoryService`, and `CartService`, each with specific methods related to payment processing, category management, and shopping cart operations respectively. The classes like"
+38,SocialPanda3578/OnlineShop,8k,retrieve,adjacent,0,8192,5,0,4176,4176,0,23.26,2.341,,switch (choice) {,Admin admin = new Admin();,"
+
+
+            switch (choice) {
+                case 1:
+                    User user = new User();
+                    user.reg();
+                    break;
+                case 2:
+                    user = new User();
+                    user.login();
+                    break;
+                case 3:
+                    user = new User();
+                    user.exit();
+                    break;
+                case"
+39,MuskStark/EasyECharts,8k,retrieve,adjacent,0,8192,9,0,3202,3202,0,54.84,2.16,,"new AxisPointer().type(""shadow"").snap(true));",new AxisPointer()," new AxisPointer().type(""shadow"").snap(true));
+                chart.defineXAxis().type(""category"");
+                chart.defineYAxis().type(""value"");
+                chart.defineXAxis().axisTick(new AxisTick().alignWithLabel(true));
+
+            }
+            case ""background"" -> {
+                chart = createBaseBarChart"
+40,xyzell/OOP_UAS,8k,retrieve,adjacent,0,8192,4,0,3760,3760,0,31.11,2.324,,public LoginForm() {,private PanelCover cover;,"
+
+
+    public LoginForm() {
+        initComponents();
+        init();
+    }
+    
+    private void init() {
+        layout = new MigLayout(""wrap, fill"", ""[center]"", ""push[]10[]5[]25[]push"");
+        setContentPane(new PanelCover());
+        pack();
+        setLocationRelativeTo(null);
+       "
+41,LeeKyeongYong/SBookStudy,8k,retrieve,adjacent,0,8192,12,0,5860,5860,1,100.0,2.701,,private final ProductService productService;,private final ProductService productService;," 
+    private final ProductService productService;
+    private final OrderService orderService;
+    private final CartService cartService;
+    private final WithdrawService withdrawService;
+
+    @Bean
+    public ApplicationRunner init() {
+        return args -> {
+            Member admin = memberService.join(""admin"", ""123456"
+42,huidongyin/kafka-2.7.2,8k,retrieve,adjacent,0,8192,3,0,5505,5505,0,26.09,2.903,,String clientId) {,"LogContext logContext, HostResolver hostResolver) {"," String clientId) {
+        this.nodeState = new HashMap<>();
+        this.hostResolver = new DefaultHostResolver();
+        this.reconnectBackoff = new ExponentialBackoff(reconnectBackoffMs, RECONNECT_BACKOFF_EXP_BASE,
+                reconnectBackoffMaxMs, RECONNECT_BACKOFF_JITTER);
+        this.connection"
+43,SDeVuyst/pingys-waddles-1.20.1,8k,retrieve,adjacent,0,8192,5,0,5309,5309,0,32.04,3.0,,This code defines three different models for entities in a Minecraft mod using the Forge modding framework:,"event.registerLayerDefinition(ModModelLayers.OAK_SURFBOARD_LAYER, SurfboardModel::createBodyLayer);","        event.registerLayerDefinition(ModModelLayers.OAK_SURFBOARD_LAYER, SurfboardModel::createBodyLayer);
+    }
+}
+```
+
+This code defines three different models for entities in a Minecraft mod using the Forge modding framework:
+
+1. **BabyEmperorPenguinModel**: This model represents a baby emperor p"
+44,IGinX-THU/Parquet,8k,retrieve,adjacent,0,8192,7,0,4126,4126,0,79.73,2.444,,"calculateOffsetRanges(filteredOffsetIndex, mc, block.getStartingPos())) {","calculateOffsetRanges(filteredOffsetIndex, mc, offsetIndex.getOffset(0))) {"," calculateOffsetRanges(filteredOffsetIndex, mc, block.getStartingPos())) {
+          builder.add(range.getOffset(), range.getLength());
+        }
+      }
+    }
+    // read the chunks and add them to the store
+    for (ConsecutivePart part : builder.build()) {
+      if (part.length() == 0"
+45,iamamritpalrandhawa/JChess,8k,retrieve,adjacent,0,8192,2,0,4138,4138,0,0.0,1.361,,,"new ChessBoard(p1, p2, info, whitePlayer, blackPlayer);","
+
+
+
+
+"
+46,Yanyutin753/PandoraNext-TokensTool,8k,retrieve,adjacent,0,8192,4,0,4679,4679,0,34.09,2.734,,public taskController(MyTaskUtils myTaskUtils) {,private systemServiceImpl systemSetting;,"
+    public taskController(MyTaskUtils myTaskUtils) {
+        this.myTaskUtils = myTaskUtils;
+    }
+
+    @PostMapping(""/startTask"")
+    public Result startTask(@RequestBody systemSetting setting) {
+        myTaskUtils.changeTask(setting);
+        return Result.success(""定时任务开启成功！"");
+    }
+
+"
+47,bryan31/Akali,8k,retrieve,adjacent,0,8192,5,0,3622,3622,0,19.75,2.243,,// Fallback策略,"AkaliRuleManager.registerFallbackRule((AkaliFallback) anno, method);"," // Fallback策略
+                    AkaliRuleManager.registerFallbackRule((AkaliFallback) anno, method);
+                    return SphEngine.process(bean, method, args, methodStr, akaliStrategyEnum);
+                } else if (anno instanceof AkaliHot){ // 热点策略
+                    AkaliRule"
+48,quarkiverse/quarkus-langchain4j,8k,retrieve,adjacent,0,8192,3,0,3082,3082,0,0.0,0.901,,,wireMockServer.stubFor(WiremockUtils.moderationMapping(DEFAULT_TOKEN),
+49,qiusunshine/xiu,8k,retrieve,adjacent,0,8192,4,0,4606,4606,0,0.0,2.554,,//忽略主机名验证,".readTimeout(DEFAULT_READ_TIMEOUT_MILLIS * 2, TimeUnit.MILLISECONDS)"," //忽略主机名验证
+                        .connectTimeout(10, TimeUnit.SECONDS)
+                        .readTimeout(DEFAULT_READ_TIMEOUT_MILLIS, TimeUnit.MILLISECONDS)
+                        .writeTimeout(10, TimeUnit.SECONDS)
+                        .build();
+            } else {
+                okHttpClient = new OkHttpClient.Builder()
+                        .addInterceptor(Brot"
+50,noear/folkmq,8k,retrieve,adjacent,0,8192,5,0,3441,3441,0,78.05,2.173,,"client = new MqClientDefault(""ws://localhost:"" + getPort())","client = new MqClientDefault(""folkmq://127.0.0.1:"" + getPort());","        client = new MqClientDefault(""ws://localhost:"" + getPort())
+                .connect()
+                .watcher((event, data) -> {
+                    if (""subscribe"".equals(event)) {
+                        countDownLatch.countDown();
+                    }
+                })
+                .autoAcknowledge(true);
+
+        //等待订阅成功
+"
+51,leluque/java2uml,8k,retrieve,adjacent,0,8192,6,0,3563,3563,0,91.36,2.338,,ClazzPool pool = new ClazzPool(rules);,ClazzPool clazzPool = new ClazzPool(rules);,"        ClazzPool pool = new ClazzPool(rules);
+        for (Class<?> clazz : classes) {
+            pool.getFor(clazz);
+        }
+
+        StringBuilder diagram = new StringBuilder(""@startuml\n"");
+
+        for (ScopedClazz scopedClazz : pool.getScopedClazzes()) {
+            classWriter.write(diagram, scoped"
+52,javpower/JavaVision,8k,retrieve,adjacent,0,8192,4,0,4234,4234,0,68.51,2.841,,"JarFileUtils.copyFileFromJar(PathConstants.MODEL_YOLOV8S_ONNX, null, null, true, true);","JarFileUtils.copyFileFromJar(""/onnx/models/yolov8s.onnx"", PathConstants.ONNX,null,false,true);","
+        JarFileUtils.copyFileFromJar(PathConstants.MODEL_YOLOV8S_ONNX, null, null, true, true);
+        String modelPath = PathConstants.TEMP_DIR + PathConstants.MODEL_YOLOV8S_ONNX;
+        return new Yolov8sOnnxRuntimeDetect"
+53,feiniaojin/graceful-response-boot2,8k,retrieve,adjacent,0,8192,8,0,3893,3893,0,57.47,1.962,,@ConditionalOnMissingBean,@ConditionalOnMissingBean(value = GlobalExceptionAdvice.class),"
+    @ConditionalOnMissingBean
+    public ResponseFactory responseFactory(ResponseStatusFactory responseStatusFactory) {
+        return new DefaultResponseFactory(responseStatusFactory);
+    }
+
+    @Bean
+    @ConditionalOnMissingBean
+    public ResponseStatusFactory responseStatusFactory() {
+        return new DefaultResponseStatusFactoryImpl();
+   "
+54,innogames/flink-real-time-crm,8k,retrieve,adjacent,0,8192,7,0,3192,3192,0,36.07,1.919,,// broadcast stream must run in one parallel instance,".map(new StringToCampaign()).setParallelism(1).name(""parse-campaign"")"," // broadcast stream must run in one parallel instance
+			.broadcast(CAMPAIGN_STATE_DESCRIPTOR); // broadcast state descriptor
+
+		// 5.2 - tracking events stream, with group ID to ensure at least once delivery semantics
+		final KafkaSource<String> eventSource = buildKafkaSource(kafkaBootstrap"
+55,BlyznytsiaOrg/bring,8k,retrieve,adjacent,0,8192,5,0,5446,5446,0,4.76,3.061,,This,"List<Class<?>> dependencies = ReflectionUtils.extractImplClasses(genericTypeOfField, reflections, createdBeanAnnotations);"," // Get the generic type of the field
+        List<Class<?>> implementationClasses = extractImplClasses(genericTypeOfField, reflections, createdBeanAnnotations); // Extract implementation classes based on the generic type
+
+        return injectListDependency(implementationClasses); // Inject dependencies into the List parameter
+    }
+}
+```
+
+This"
+56,johndeweyzxc/AWPS-Command,8k,retrieve,adjacent,0,8192,8,0,3030,3030,0,13.04,1.718,,"terminalArgs.getBaudRate(),","BAUD_RATE, DATA_BITS, STOP_BITS, PARITY_NONE, deviceId, portNum);","terminalArgs.getBaudRate(),
+            AppConstants.PARITY_NONE, AppConstants.STOP_BITS, AppConstants.DATA_BITS, portNum, deviceId);
+    terminalViewModel.connectToDevice(deviceConnectionParamData);
+  }
+
+  @Override
+  public void onPause() {
+    super.onPause();
+    Log.d(""dev-log"", """
+57,Charles7c/continew-starter,8k,retrieve,adjacent,0,8192,6,0,3978,3978,0,28.82,2.426,,"This Java code snippet provides a comprehensive implementation of a CRUD (Create, Read, Update, Delete) controller using","String permissionPrefix = String.join(StringConstants.COLON, StrUtil.splitTrim(path, StringConstants.SLASH));"," // 获取路径
+        String permission = path + "":"" + api.name().toLowerCase(); // 权限标识
+        StpUtil.checkPermission(permission); // 验证权限
+    }
+}
+```
+
+This Java code snippet provides a comprehensive implementation of a CRUD (Create, Read, Update, Delete) controller using"
+58,xIdentified/Devotions,8k,retrieve,adjacent,0,8192,3,0,6052,6052,0,36.84,3.196,,// Reference to the main plugin instance,private ShrineStorage shrineStorage;," // Reference to the main plugin instance
+    private final Map<Location, Shrine> shrines = new ConcurrentHashMap<>(); // Concurrent map to store shrines by their location
+    private ShrineStorage shrineStorage; // Instance of ShrineStorage for handling shrine data persistence
+
+    public ShrineManager(Devotions plugin) {
+        this"
+59,Appu26J/Calculator,8k,retrieve,adjacent,0,8192,4,0,4628,4628,0,46.15,2.637,,private long window;,private GuiScreen currentScreen;," 
+	private long window;
+	private GLFWCharCallback charCallback;
+	private GLFWKeyCallback keyCallback;
+	private GLFWMouseButtonCallback mouseCallback;
+	private boolean running = true;
+	private GuiScreen currentScreen;
+
+	public void run()
+	{
+		GLFWErrorCallback.createPrint(System.err).set();
+
+		if (!glfwInit())
+		"
+60,SplitfireUptown/datalinkx,8k,retrieve,adjacent,0,8192,11,0,5275,5275,0,0.0,2.958,,//列信息,private List<DataHandler> handlers;," //列信息
+    private AtomicInteger atomicInteger = new AtomicInteger(0);
+    private volatile boolean running = true;
+    private ExecutorService executorService;
+    private volatile boolean stopFlag = false;
+    private volatile boolean isStop = false;
+    private volatile boolean isInit = false;
+    private volatile boolean isStart ="
+61,raphael-goetz/betterflowers,8k,retrieve,adjacent,0,8192,4,0,3412,3412,0,34.43,1.865,,This code provides a detailed implementation of a plugin for Minecraft that allows players to create and manipulate custom flower patterns using specific items.,"Bukkit.getPluginManager().registerEvents(new CustomFlowerBrushListener(this), this);"," // Register the custom flower place listener
+        Bukkit.getPluginManager().registerEvents(new CustomFlowerBrushListener(this), this); // Register the custom flower brush listener
+    }
+}
+```
+
+This code provides a detailed implementation of a plugin for Minecraft that allows players to create and manipulate custom flower patterns using specific items."
+62,Appu26J/Softuninstall,8k,retrieve,adjacent,0,8192,4,0,4130,4130,0,46.15,2.564,,private long window;,private GuiScreen currentScreen;," 
+	private long window;
+	private boolean running = true;
+	private boolean fullscreen = false;
+	private boolean dragging = false;
+	private boolean shiftPressed = false;
+	private boolean ctrlPressed = false;
+	private boolean altPressed = false;
+	private boolean capsLockPressed = false;
+	private boolean numLockPressed = false;
+	private boolean scrollLock"
+63,12manel123/tsys-my-food-api-1011,8k,retrieve,adjacent,0,8192,5,0,2973,2973,0,95.65,2.056,,private UserServiceImpl userService;,private UserServiceImpl userServ;,"
+	private UserServiceImpl userService;
+
+	@Autowired
+	private RolServiceImpl rolService;
+
+	/**
+	 * Endpoint to retrieve all users.
+	 *
+	 * @return ResponseEntity containing a list of users.
+	 */
+	@GetMapping(""/users"")
+	@Operation(summary = ""Retrieve all users"", description = ""Returns a list of all users"
+64,Artillex-Studios/AxGraves,8k,retrieve,adjacent,0,8192,6,0,3327,3327,0,29.36,2.253,,event.getDrops().clear();,"final GravePreSpawnEvent gravePreSpawnEvent = new GravePreSpawnEvent(player, grave);","        event.getDrops().clear();
+
+        final GravePreSpawnEvent preSpawnEvent = new GravePreSpawnEvent(player, grave);
+        Bukkit.getPluginManager().callEvent(preSpawnEvent);
+        if (preSpawnEvent.isCancelled()) return;
+
+        SpawnedGrave.addGrave(grave);
+
+        final GraveSpawn"
+65,GoldenStack/minestom-ca,8k,retrieve,adjacent,0,8192,5,0,4201,4201,0,11.11,2.641,,// start,MinecraftServer.getCommandManager().register(new StopCommand());," // start
+        MinecraftServer.getCommandManager().register(new StopCommand()); // stop
+        MinecraftServer.getCommandManager().register(new StateCommand()); // state
+
+        GlobalEventHandler globalEventHandler = MinecraftServer.getGlobalEventHandler();
+
+        // Create instance
+        InstanceContainer container = minecraftServer.createInstanceContainer(FILE_PROGRAM.world());
+"
+66,kotmatross28729/EnviroMine-continuation,8k,retrieve,adjacent,0,8192,3,0,4255,4255,0,0.0,2.605,,},"if (EM_Settings.loggerVerbosity >= EnumLogVerbosity.NORMAL.getLevel()) EnviroMine.logger.log(Level.ERROR, ""Enviromine World Data Doesn't Exist. Creating now"");","			
+		}
+		
+		theWorldEM = data;
+		return data;
+	}
+	
+	public static void save(World world) 
+	{
+		EM_WorldData data = get(world);
+		data.markDirty();
+	}
+	
+	public static void delete(World world) 
+	{
+		EM_WorldData"
+67,spring-projects/spring-rewrite-commons,8k,retrieve,adjacent,0,8192,4,0,3316,3316,0,79.72,2.236,,public List<MavenProject> sort(List<Resource> resources) {,"public List<MavenProject> getSortedProjects(Path baseDir, List<Resource> resources) {","	public List<MavenProject> sort(List<Resource> resources) {
+		Map<Path, MavenProject> map = new HashMap<>();
+		for (Resource r : resources) {
+			map.put(ResourceUtil.getPath(r), createProject(r));
+		}
+		List<MavenProject> result = new ArrayList<>(map.values());
+	"
+68,giftorg/gift,8k,retrieve,adjacent,0,8192,9,0,5215,5215,0,0.0,2.876,,// 设置应用名称,.setMaster(Config.sparkConfig.getMaster());," // 设置应用名称
+                .setMaster(Config.sparkConfig.getMaster()); // 设置集群地址
+
+        SparkContext sc = new SparkContext(conf); // 创建 Spark 上下文
+
+        // 初始化 TokenPool
+        TokenPool tokenPool = TokenPool.getTokenPool(Config.xingHouConfig.getXingHouTokens"
+69,exadel-inc/etoolbox-anydiff,8k,retrieve,adjacent,0,8192,9,0,3298,3298,1,100.0,2.334,,public String toString(OutputType target) {,public String toString(OutputType target) {,"
+    public String toString(OutputType target) {
+        switch (target) {
+            case CONSOLE:
+                return toStringConsole();
+            case LOG:
+                return toStringLog();
+            case HTML:
+                return toStringHtml();
+            default:
+                throw new IllegalArgumentException(""Unsupported output type: "" + target);
+        }
+    }
+
+"
+70,Walter-Stroebel/Jllama,8k,retrieve,adjacent,0,8192,2,0,4474,4474,0,86.52,2.665,,"cp.add(new ImageViewer(imgObj).getScalePanPanelTools(), BorderLayout.CENTER);","cp.add(new ImageViewer(imgObj).addButton(updateAction).getScalePanPanelTools(), BorderLayout.CENTER);","        
+        cp.add(new ImageViewer(imgObj).getScalePanPanelTools(), BorderLayout.CENTER);
+        cp.add(text, BorderLayout.SOUTH);
+        cp.add(new JScrollPane(text), BorderLayout.SOUTH);
+        frame.pack();
+        EventQueue.invokeLater(new Runnable() {
+            @Override
+            public void run() {
+                frame.setVisible"
+71,jimbro1000/DriveWire4Rebuild,8k,retrieve,adjacent,0,8192,11,0,4383,4383,0,22.22,2.537,,This Java code,} catch (InvalidPortTypeDefinition ex) {," // should be com1
+    } catch (final InvalidPortTypeDefinition e) {
+      LOGGER.error(e.getMessage());
+    }
+  }
+
+  /**
+   * Get controller.
+   * @return controller instance
+   */
+  public DWCore getController() {
+    return this;
+  }
+}
+```
+
+This Java code"
+72,sbmatch/miui_regain_runningserice,8k,retrieve,adjacent,0,8192,7,0,5870,5870,0,11.63,3.119,,return;},"ShellUtils.execCommand(""pidof cmdutils_server | xargs kill -9"", false, false);","return;}
+            }
+
+            if (!SystemPropertiesUtils.getBoolean(""ro.miui.notch_support"", false)) {
+                return;
+            }
+
+            if (Binder.getCallingUid() == 2000 && !SystemPropertiesUtils.getBoolean(""ro.miui.notch_support"", false)) {
+                return;
+            }
+
+           "
+73,JustARandomGuyNo512/Gunscraft,8k,retrieve,adjacent,0,8192,7,0,5162,5162,0,26.83,2.966,,"This Java code snippet appears to be part of a Minecraft mod using the Forge modding framework. The mod seems to focus on adding various attachments to firearms, particularly","AttachmentRegistry.registerModel(this.id, new ModelSmgExpMag(textures));"," // TODO: Add more textures for different guns
+        AttachmentRegistry.registerModel(this.id, new ModelSmgExpMag(textures));
+    }
+}
+```
+
+This Java code snippet appears to be part of a Minecraft mod using the Forge modding framework. The mod seems to focus on adding various attachments to firearms, particularly"
+74,zpascual/5419-Arm-Example,8k,retrieve,adjacent,0,8192,6,0,4636,4636,0,37.04,2.598,,subsystems.add(arm);,Wrist wrist = Wrist.getInstance();," subsystems.add(arm);
+        Wrist wrist = Wrist.getInstance(); subsystems.add(wrist);
+        Intake intake = Intake.getInstance(); subsystems.add(intake);
+
+        subsystems.registerEnabledLoops(Looper.getInstance());
+
+        subsystems.start();
+    }
+
+    @Override
+    public void onStart(double timestamp"
+75,Ouest-France/querydsl-postgrest,8k,retrieve,adjacent,0,8192,5,0,3457,3457,0,38.71,2.259,,"log.info(""queries {}"", queries);",String queryString = QueryStringUtils.toQueryString(queries);,"log.info(""queries {}"", queries);
+        assertEquals(""25"", queries.getFirst(""limit""));
+    }
+
+    @Test
+    void shouldSearchWithFilter() {
+        PostRequest request = new PostRequest();
+        request.setCodes(List.of(""a"", ""b"", ""c""));
+        request.setExcludes(List.of("""
+76,threethan/QuestAudioPatcher,8k,retrieve,adjacent,0,8192,3,0,3843,3843,0,30.36,2.432,,// Create directory if it doesn't exist,"mExportPath = Projects.getExportPath(mContext) + ""/"" + Common.getAppID();"," // Create directory if it doesn't exist
+        }
+        if (mSourceFile != null && mSourceFile.exists()) {
+            sFileUtils.copy(mSourceFile, new File(Projects.getExportPath(mContext), mFolder + ""/"" + mSourceFile.getName()));
+        } else if (mSourceFiles != null"
+77,jenkinsci/harbor-plugin,8k,retrieve,adjacent,0,8192,6,0,3204,3204,0,88.89,2.138,,"public Map<String, Repository> listAllRepositories() throws IOException {",public Repository[] listAllRepositories() throws IOException {,"
+    public Map<String, Repository> listAllRepositories() throws IOException {
+        UriTemplate template = UriTemplate.fromTemplate(baseUrl + API_LIST_ALL_REPOSITORIES_PATH);
+        HttpUrl apiUrl = HttpUrl.parse(template.expand());
+        if (apiUrl != null) {
+            String response = httpGet(apiUrl);
+           "
+78,Mapty231/SpawnFix,8k,retrieve,adjacent,0,8192,3,0,4738,4738,0,31.91,2.792,,UUID uuid = player.getUniqueId();,Config.Occurrence login = Config.login.getOccurrenceConfig();,"    UUID uuid = player.getUniqueId();
+
+    if (joined.contains(uuid)) {
+        return;
+    }
+
+    joined.add(uuid);
+
+    PersistentDataContainer container = player.getPersistentDataContainer();
+    NamespacedKey key = new NamespacedKey(plugin, ""spawned"");
+
+    if (!container.has(key, PersistentDataType.BO"
+79,mike1226/SpringMVCExample-01,8k,retrieve,adjacent,0,8192,4,0,3796,3796,0,93.13,2.199,,List<ProvinceEntity> provinces = mapper.selectMany(selectStatement);,List<ProvinceEntity> list = mapper.selectMany(selectStatement);,"		List<ProvinceEntity> provinces = mapper.selectMany(selectStatement);
+
+		if (provinces.isEmpty()) {
+			throw new ResponseStatusException(HttpStatus.NOT_FOUND, ""No provinces found for the given country ID"");
+		}
+
+		Gson gson = new Gson();
+		return gson.toJson(provinces);
+	}
+}
+``"
+80,wangxianhui111/xuechengzaixian,8k,retrieve,adjacent,0,8192,15,0,4588,4588,1,100.0,2.321,,MqMessageService mqMessageService;,MqMessageService mqMessageService;,"
+    MqMessageService mqMessageService;
+
+    @Value(""${xuecheng.order.pay.channel}"")
+    private String payChannel;
+
+    @Override
+    @Transactional
+    public PayRecordDto createOrder(String userId, AddOrderDto addOrderDto) {
+        // 生成订单号
+        String orderNo"
+81,KafeinDev/InteractiveNpcs,8k,retrieve,adjacent,0,8192,11,0,3109,3109,0,19.3,2.187,,// TODO: Add a proper way to handle the path.,"getConfigManager().injectKeys(ConfigVariables.class, settingsConfig);"," // TODO: Add a proper way to handle the path.
+        Config speechConfig = getConfigManager().register(""speech"", getClass(), ""/speech.yml"", ""speech.yml""); // TODO: Add a proper way to handle the path.
+
+        ConfigVariables.SPEECH_BUBBLE_LINES_FONTS.setValue(speechConfig.getNode"
+82,jensjeflensje/minecraft_typewriter,8k,retrieve,adjacent,0,8192,8,0,3640,3640,0,14.71,2.332,,// space bar,"component = new BarTypeWriterButtonComponent(skull, 10);"," // space bar
+                component = new BarTypeWriterButtonComponent(skull, 3);
+            }
+            component.setUp(location);
+            this.keyboardButtons.put(entry.getKey(), component);
+            this.components.add(component);
+        });
+
+        this.paperComponent = new PaperTypeWriterComponent();
+        this.paperComponent.setUp(location);
+        this"
+83,ZhiQinIsZhen/dubbo-springboot3,8k,retrieve,adjacent,0,8192,9,0,3131,3131,0,7.32,1.756,,// NOSONAR,CompanyInvestorBO investorBO = remoteCompanyInvestorService.getById(id);," // NOSONAR
+        CompanyInvestorBO bo = remoteCompanyInvestorService.getById(id);
+        CompanyInvestorVO vo = BeanUtil.copyProperties(bo, () -> new CompanyInvestorVO());
+        return Result.success(vo);
+    }
+
+    @Anonymous
+    @Operation(summary = ""分页查询投资"
+84,glowingstone124/QAPI3,8k,retrieve,adjacent,0,8192,2,0,5888,5888,0,87.13,3.316,,"return userLogin(username,password,request);}","return UserProcess.userLogin(username,password,request);","return userLogin(username,password,request);}
+    @GetMapping(""/forum/register"")
+    public String registerForum(@RequestParam(name=""username"", required = true)String username, @RequestParam(name = ""password"", required = true)String password) {return regforum(username,password);}
+    @GetMapping(""/minecraft/user/register"")
+    public String"
+85,martin-bian/DimpleBlog,8k,retrieve,adjacent,0,8192,11,0,5673,5673,0,2.11,3.099,,// 上传失败,throw new BadRequestException(TranslatorUtil.translate(jsonObject.get(MSG).toString()));," // 上传失败
+            log.error(jsonObject.get(MSG).toString());
+            throw new BadRequestException(jsonObject.get(MSG).toString());
+        }
+        String url = jsonObject.getJSONObject(""data"").getStr(""url"");
+        String deleteUrl = jsonObject.getJSONObject(""data"").getStr(""delete"");
+        String size = jsonObject.getJSONObject(""data"
+86,LazyCoder0101/LazyCoder,8k,retrieve,adjacent,0,8192,9,0,4380,4380,0,20.83,2.734,,@Autowired,public void addModule(Module module) {,"    @Autowired
+    private SysService sysService;
+
+    @Override
+    public void addModule(Module module) {
+        dao.addModule(module);
+    }
+
+    @Override
+    public List<Module> getAllModuleList() {
+        return dao.getAllModuleList();
+    }
+
+    @Override
+    public List<"
+87,kash-developer/HomeDeviceEmulator,8k,retrieve,adjacent,0,8192,2,0,5696,5696,1,100.0,2.581,,public HouseMeter(DeviceContextBase deviceContext) {,public HouseMeter(DeviceContextBase deviceContext) {," 
+    public HouseMeter(DeviceContextBase deviceContext) {
+        super(deviceContext);
+    }
+
+    @Override
+    public @Type int getType() {
+        return Type.HOUSE_METER;
+    }
+
+    /**
+     * Returns the type of meter.
+     * @return The type of meter.
+     */
+    public"
+88,Bug1312/dm_locator,8k,retrieve,adjacent,0,8192,7,0,3251,3251,0,93.68,1.883,,"public static final RegistryObject<TileEntityType<FlightPanelTileEntity>> FLIGHT_PANEL_TILE = register(TILE_ENTITIES, ""flight_panel_tile"", () -> Builder.of(FlightPanelTileEntity::new, DMBlocks.FLIGHT_PANEL.get()).build(null));","public static final RegistryObject<TileEntityType<?>> FLIGHT_PANEL_TILE = register(TILE_ENTITIES, ""flight_panel"", () -> Builder.of(FlightPanelTileEntity::new, DMBlocks.FLIGHT_PANEL.get()).build(null));","	
+	public static final RegistryObject<TileEntityType<FlightPanelTileEntity>> FLIGHT_PANEL_TILE = register(TILE_ENTITIES, ""flight_panel_tile"", () -> Builder.of(FlightPanelTileEntity::new, DMBlocks.FLIGHT_PANEL.get()).build(null));
+
+	// Particles
+	public static final DeferredRegister<"
+89,zizai-Shen/young-im,8k,retrieve,adjacent,0,8192,11,0,3657,3657,0,69.77,2.402,,String host = registry.host().equals(DEFAULT),String host = registry.host().equals(DEFAULT) ? IpUtils.getHost() : registry.host();,"            String host = registry.host().equals(DEFAULT)
+                    ? IpUtils.getHost() : registry.host();
+
+            InstanceEntity instanceEntity = InstanceEntity.builder()
+                    .serviceName(serviceName)
+                    .port(Integer.parseInt(port))
+                    .status(Status.HEALTH)
+                    .weight(registry.weight())
+                    .host(host)
+                    ."
+90,erhenjt/twoyi2,8k,retrieve,adjacent,0,8192,3,0,5189,5189,0,18.92,3.052,,return true;,"UIHelper.startActivity(getContext(), SelectAppActivity.class);","
+
+
+
+
+                return true;
+            });
+
+            export.setOnPreferenceClickListener(preference -> {
+                UIHelper.shareText(getActivity(), R.string.settings_title_export, ""export text"");
+                return true;
+            });
+
+            shutdown.setOnPreferenceClickListener(preference -> {
+                UIHelper.shutdown(getActivity());
+                return true;
+            });
+
+            reboot.setOnPreference"
+91,xLorey/FluxLoader,8k,retrieve,adjacent,0,8192,2,0,5008,5008,0,37.25,2.779,,"Path basePath = Paths.get("""").normalize();",File pluginsDirectory = PluginManager.getPluginsDirectory();," 
+        Path basePath = Paths.get("""").normalize(); 
+        Path configFolderPath = basePath.resolve(""plugins"").resolve(this.id).resolve(""config""); 
+        return configFolderPath.toFile(); 
+    }
+
+    /**
+     * Retrieves metadata from a file.
+     * @param file The file from which to read the metadata.
+"
+92,EmonerRobotics/2023Robot,8k,retrieve,adjacent,0,8192,4,0,6094,6094,0,17.54,3.17,,// initial pose,"Constants.DriveConstants.ODOMETRY_STD_DEV,"," // initial pose
+            Constants.VisionConstants.PHOTONVISION_STD_DEV,
+            Constants.VisionConstants.LIMELIGHT_STD_DEV
+        );
+
+        photonVision = new PhotonVisionBackend(RobotContainer.limelightSubsystem);
+    }
+
+    public void update() {
+        if (usePhotonVisionEntry.getBoolean(true"
+93,NewXdOnTop/skyblock-remake,8k,retrieve,adjacent,0,8192,7,0,4985,4985,0,27.27,2.423,,// Unique identifier for the item,"private static final Map<Stats, Double> stats = Map.of("," // Unique identifier for the item
+    public static final String DISPLAY_NAME = ""Superior Dragon Helmet"";
+    public static final Material MATERIAL = Material.DIAMOND_HELMET;
+    public static final List<String> STATIC_LORE = List.of(
+            ""$7This helmet grants protection against dragon attacks."",
+            ""$7"
+94,microsphere-projects/microsphere-i18n,8k,retrieve,adjacent,0,8192,5,0,3352,3352,0,36.56,1.866,,// Set the global i18n message source,I18nUtils.setServiceMessageSource(serviceMessageSource);," // Set the global i18n message source
+        I18nUtils.setServiceMessageSource(serviceMessageSource);
+    }
+
+    @EventListener(ContextRefreshedEvent.class)
+    public void onContextRefreshed(ContextRefreshedEvent event) {
+        ApplicationContext applicationContext = event.getApplicationContext();
+        if (applicationContext.contains"
+95,pyzpre/Create-Bicycles-Bitterballen,8k,retrieve,adjacent,0,8192,2,0,4175,4175,0,0.0,2.644,,{,"SoundsRegistry.FRYING.playAt(level, worldPosition, .75f, 1, true);"," {
+            SoundsRegistry.FRYING.playOnServer(level, worldPosition);
+        }
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag compound) {
+        super.readAdditionalSaveData(compound);
+        runningTicks = compound.getInt(""RunningTicks"");
+        running = compound.getBoolean(""Running"");
+   "
+96,HanGyeolee/AndroidPdfWriter,8k,retrieve,adjacent,0,8192,4,0,2802,2802,0,83.64,2.231,,public PDFGridLayout setBorder(Border border) {,"public PDFGridLayout setBorder(Action<Border, Border> action) {","
+    public PDFGridLayout setBorder(Border border) {
+        super.setBorder(border);
+        return this;
+    }
+
+    @Override
+    public PDFGridLayout setBorder(Action<Border, Border> action) {
+        super.setBorder(action);
+        return this;
+    }
+
+    @Override
+    public PDFGridLayout setBorder(int left"
+97,cometcake575/Origins-Reborn,8k,retrieve,adjacent,0,8192,2,0,6498,6498,0,39.06,3.476,,"return Bukkit.getWorld(""the_nether""); }","String nether = OriginsReborn.getInstance().getConfig().getString(""worlds.world_nether"");"," return Bukkit.getWorld(""the_nether""); }
+
+    @Override
+    public @NotNull List<LineComponent> getTitle() {
+        return List.of(
+                new LineComponent(
+                        Component.text(""Nether Spawn"").font(Key.key(""minecraft:origin_ability_title"")).color(NamedTextColor.AQUA),
+                        LineComponent"
+98,SoBadFish/Report,8k,retrieve,adjacent,0,8192,4,0,3902,3902,0,8.25,2.039,,else{,DisplayHistoryForm displayHistoryForm = new DisplayHistoryForm(DisplayHistoryForm.getRid());,"else{
+                            player = commandSender.getName();
+                        }
+                        DisplayHistoryForm historyForm = new DisplayHistoryForm(DisplayHistoryForm.getRid());
+                        historyForm.disPlay((Player) commandSender,player);
+                    }else{
+                        ReportMainClass.sendMessageToObject(""&c请不要在控制台执行"", commandSender);
+"
+99,toxicity188/InventoryAPI,8k,retrieve,adjacent,0,8192,9,0,3936,3936,0,42.35,1.996,,pluginManager.registerEvents(new Listener() {,var fontManager = new FontManagerImpl();,"        pluginManager.registerEvents(new Listener() {
+            @EventHandler
+            public void onClick(InventoryClickEvent event) {
+                var inventory = event.getClickedInventory();
+                if (inventory == null) return;
+                var manager = managers.stream().filter(m -> m instanceof InventoryGUI).anyMatch(m -> m.getInventory"
+100,GoogleCloudPlatform/dataflow-ordered-processing,8k,retrieve,adjacent,0,8192,6,0,2817,2817,0,7.21,2.116,,// TODO: Fix this,"diagnostics.setClearedBufferedEvents(ClearedBufferedEvents.create(startRange, endClearRange));"," // TODO: Fix this
+
+      if (endClearRange != null) {
+        diagnostics.setClearedBufferedEvents(
+            ClearedBufferedEvents.create(startRange, endClearRange));
+      }
+    }
+
+    /**
+     * Check if the number of results produced exceeds the maximum allowed per bundle
+     *
+    "
+101,Hikaito/Fox-Engine,8k,retrieve,adjacent,0,8192,3,0,5234,5234,0,15.38,2.971,,return;},"WarningWindow.warningWindow(""File rejected; must be in root folder."");","return;}
+
+        // update path
+        this.path = path;
+    }
+
+    //title for file
+    @Expose
+    @SerializedName(value = ""filename"")
+    protected String title = """";
+    public String getTitle(){return title;}
+    public void setTitle(String title){this.title = title;}
+
+    //image for file"
+102,KomnisEvangelos/GeoApp,8k,retrieve,adjacent,0,8192,4,0,5873,5873,0,32.18,3.245,,// passing image to server,"params.put(""user_id"", RegularUser.getInstance().getUserId());"," // passing image to server
+                            params.put(""title"", currentTitle);
+                            params.put(""description"", currentDescription);
+                            params.put(""tags"", TextUtils.join("","", tag_csv));
+                            params.put(""email"", RegularUser.getInstance().getEmail());
+                            params.put(""api_key"", RegularUser.getInstance().getApi_key());
+
+"
+103,Nel1yMinecraft/Grim,8k,retrieve,adjacent,0,8192,3,0,5423,5423,1,100.0,2.975,,"public void addJumpsToPossibilities(GrimPlayer player, Set<VectorData> existingVelocities) {","public void addJumpsToPossibilities(GrimPlayer player, Set<VectorData> existingVelocities) {","
+    public void addJumpsToPossibilities(GrimPlayer player, Set<VectorData> existingVelocities) {
+        for (VectorData vector : new HashSet<>(existingVelocities)) {
+            Vector withJump = vector.vector.clone();
+            withJump.add(movementVector);
+            super.doJump(player, withJump"
+104,kawainime/IOT-Smart_Farming,8k,retrieve,adjacent,0,8192,2,0,4064,4064,0,20.34,2.512,,while(true),Connection connection =  Connector.connection();,"   
+        while(true)
+        {
+            try
+            {
+                Thread.sleep(1000);
+                
+                Connection con = Connector.connection();
+                
+                Statement stmt = con.createStatement();
+                
+                ResultSet rs = stmt.executeQuery(""SELECT * FROM `system_settings` WHERE `id` = '1'"");
+                
+                if(rs"
+105,Outer-Fields/item-server,8k,retrieve,adjacent,0,8192,5,0,4630,4630,0,20.0,2.731,,CustomLogger customLogger) {,"@Qualifier(""assetTable"") Map<String, Pair<String, PackType>> assetTable,"," CustomLogger customLogger) {
+        return new BlockchainMonitor(monNodeApi, monWalletApi, okraChiaAPI, okraNFTAPI, mintService, cardList, Settings.get().startHeight, customLogger);
+    }
+
+    @Bean
+    public CardMintService cardMintService(@Qualifier"
+106,CodecNomad/CodecClient,8k,retrieve,adjacent,0,8192,5,0,3007,3007,0,70.91,2.091,,public void tick(TickEvent.PlayerTickEvent event) {,public void packetReceive(PacketEvent.ReceiveEvent event) {,"
+    public void tick(TickEvent.PlayerTickEvent event) {
+        if (event.phase == TickEvent.Phase.END) {
+            return;
+        }
+
+        if (currentStep == FishingSteps.NONE) {
+            currentStep = FishingSteps.FIND_ROD;
+        }
+
+        switch (currentStep) {
+           "
+107,maarlakes/common,8k,retrieve,adjacent,0,8192,5,0,4702,4702,0,0.0,2.203,,},private static final class ParserWrapper implements Ordered {,"}
+
+// src/main/java/cn/maarlakes/common/chrono/ChronoUtils.java
+public final class ChronoUtils {
+
+    private ChronoUtils() {
+    }
+
+    public static boolean isLeapYear(int year) {
+        return (year % 4 == 0 && year % 100"
+108,Mightinity/store-management-system,8k,retrieve,adjacent,0,8192,3,0,2408,2408,0,22.57,1.82,,"This code snippet includes the `Cashier` and `Product` classes for a system inventory application. The `App` class is responsible for managing different scenes in the application, such as login, dashboard, product management, and cashier management. It also handles file operations for JSON data storage and retrieval.",private List<Cashier> readProfilesFromJson(String searchTerm) {,"}
+```
+
+This code snippet includes the `Cashier` and `Product` classes for a system inventory application. The `App` class is responsible for managing different scenes in the application, such as login, dashboard, product management, and cashier management. It also handles file operations for JSON data storage and retrieval.
+
+The"
+109,CivilisationPlot/CivilisationPlot_Papermc,8k,retrieve,adjacent,0,8192,5,0,5009,5009,0,7.55,2.783,,"LOGGER.info(""                                                                                                                            "");","getServer().getPluginManager().registerEvents(new joinListener(), this);","        LOGGER.info(""                                                                                                                            "");
+        LOGGER.info(""                                                                                                                            "");
+        LOGGER.info(""                                                                                                                            "");
+        LOGGER.info(""                                                                                                                            "");
+        LOGGER.info(""                                                                                                                            "");
+        LOGGER.info(""                                                                                                                            "");
+        LOGGER.info(""                                                                                                                            "");
+        LOGGER.info(""                                                                                                                            "");
+        LOGGER.info(""                                                                                                                            "");
+       "
+110,JohnTWD/meteor-rejects-vanillacpvp,8k,retrieve,adjacent,0,8192,2,0,5384,5384,0,0.0,3.032,,,hud.register(RadarHud.INFO);," 
+
+        hud.register(RadarHud.INFO);
+
+        // Themes
+        GuiThemes.add(new MeteorRoundedGuiTheme());
+    }
+
+    @Override
+    public GithubRepo getGithubRepo() {
+        return new GithubRepo(""anticope-rejects"", ""meteor-rejects-addon"");
+    }
+}
+```
+
+"
+111,stiemannkj1/java-utilities,8k,retrieve,adjacent,0,8192,7,0,2235,2235,0,97.96,1.917,,return binarySearchArraySuffixMapping(suffixes); },return binarySearchArraySuffixMapping(suffixes);," return binarySearchArraySuffixMapping(suffixes); }
+
+    @CsvSource(
+        value = {
+          ""abdicate,abd,abdicate,3,11,8,8"",
+          ""abdicated,abd,abdicate,3,14,8,11"",
+        })
+    @Parameterized"
+112,slow3586/HypersomniaMapGen,8k,retrieve,adjacent,0,8192,27,0,4152,4151,0,19.57,2.573,,// TODO: use array instead of list,final String floorId = RESOURCE_FLOOR_ID + roomStyleIndex;," // TODO: use array instead of list
+                final String styleId = ""style"" + roomStyleIndex;
+                mapJson.external_resources.add(
+                    ExternalResource.builder()
+                        .path(MAP_GFX_PATH + styleId + PNG_EXT)
+                        .id(RESOURCE_ID_PREFIX + styleId)
+                        .stretch"
+113,intrepidLi/BUAA_Food,8k,retrieve,adjacent,0,8192,7,0,4293,4293,0,0.0,2.254,,},InputTextManager.with(this),"    }
+
+    @Override
+    protected void initData() {
+        mVerifyCode = getIntent().getStringExtra(INTENT_KEY_IN_CODE);
+        if (mVerifyCode == null) {
+            mVerifyCode = """";
+        }
+    }
+
+    @SingleClick
+    @Override
+    public void onClick(View v) {
+       "
+114,WallasAR/GUITest,8k,retrieve,adjacent,0,8192,5,0,4205,4205,0,32.0,2.582,,// Consulta SQL para selecionar todos os clientes,Statement statement = connection.createStatement();," // Consulta SQL para selecionar todos os clientes
+
+        try (Statement statement = connection.createStatement();
+             ResultSet resultSet = statement.executeQuery(consultaSQL)) {
+
+            while (resultSet.next()) {
+                int id = resultSet.getInt(""id"");
+                String nome = resultSet.getString(""nome"");
+                int quantidade = resultSet.getInt(""quant"
+115,wzh933/Buffer-Manager,8k,retrieve,adjacent,0,8192,6,0,4795,4795,0,0.0,2.962,,//缓冲区,private final Disk disk;," //缓冲区
+    private final Disk disk; //磁盘
+
+    private int readDiskNum = 0;
+    private int writeDiskNum = 0;
+
+
+    public DSMgr(Buffer bf, Disk disk) {
+        this.bf = bf;
+        this.disk = disk;
+        this.maxPageNum ="
+116,UselessBullets/DragonFly,8k,retrieve,adjacent,0,8192,4,0,6688,6688,0,30.57,2.846,,"else if (this.getIndexBones().containsKey(""LeftLeg"")) {","Animation testAnimation = AnimationHelper.getOrCreateEntityAnimation(MOD_ID, ""zombie_test.animation"");"," else if (this.getIndexBones().containsKey(""LeftLeg"")) {
+			this.getIndexBones().get(""LeftLeg"").setRotationAngle(-MathHelper.sin(limbSwing * 0.6662f) * 1.4f * limbYaw, 0, 0);
+	"
+117,AntonyCheng/ai-bi,8k,retrieve,adjacent,0,8192,12,0,5222,5222,0,31.03,2.896,,LambdaQueryWrapper<Chart> wrapper = new LambdaQueryWrapper<>();,chartQueryDto.setUserId(LoginUtils.getLoginUserId());,"
+
+
+
+
+        LambdaQueryWrapper<Chart> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(Chart::getUserId, LoginUtils.getLoginUserId());
+
+        if (StringUtils.isNotBlank(chartQueryDto.getName())) {
+            wrapper.like(Chart::getName, chartQueryDto.getName());
+        }
+        if (StringUtils.isNotBlank(chartQueryDto.get"
+118,rmheuer/azalea,8k,retrieve,adjacent,0,8192,6,0,3569,3569,0,27.59,2.335,,// Textures used by this batch,private final MeshData data;," // Textures used by this batch
+    private final MeshData meshData; // Data to send to the GPU
+
+    /**
+     * Creates a new vertex batch.
+     *
+     * @param textures textures used by this batch
+     */
+    public VertexBatch(Texture2D[] textures) {
+        this.textures"
+119,Shushandr/offroad,8k,retrieve,adjacent,0,8192,2,0,5749,5749,0,58.06,2.766,,// protected int layer = 0;,protected MapIndex mapIndex = null;,"// protected int layer = 0;
+	
+	public BinaryMapDataObject(int[] coordinates, int[][] polygonInnerCoordinates, boolean area, int[] types, int[] additionalTypes, int objectType) {
+		this.coordinates = coordinates;
+		this.polygonInnerCoordinates = polygonInnerCoordinates;
+		this.area = area;
+	"
+120,orijer/IvritInterpreter,8k,retrieve,adjacent,0,8192,6,0,3973,3973,0,23.38,2.458,,//No closing quote was found:,throw new UnevenBracketsException(originalData);," //No closing quote was found:
+            throw new UnevenBracketsException(originalData);
+        }
+
+        //Add the string literal to the result:
+        swappedLine.append(data.substring(0, endAt + 1));
+        data = data.substring(endAt + 1);
+
+        return data;
+    }
+
+    /**
+"
+121,WuKongOpenSource/Wukong_HRM,8k,retrieve,adjacent,0,8192,11,0,4670,4670,0,14.63,2.76,,@OperateLog(),public Result<BasePage<QuerySalaryListVO>> querySalaryList(@RequestBody QuerySalaryListBO querySalaryListBO) {," @OperateLog()
+    public BasePage<QuerySalaryListVO> querySalaryList(@RequestBody QuerySalaryListBO querySalaryListBO) {
+        return socialSecurityService.querySalaryList(querySalaryListBO);
+    }
+
+    @PostMapping(""/querySalaryDetail/{sEmpRecordId}"")
+    @ApiOperation(""查询薪资"
+122,WisdomShell/codeshell-intellij,8k,retrieve,adjacent,0,8192,4,0,4066,4066,0,65.77,2.497,,"JsonObject jsonObject = gson.fromJson(responseBody, JsonObject.class);","GenerateModel generateModel = gson.fromJson(responseBody, GenerateModel.class);"," 
+        JsonObject jsonObject = gson.fromJson(responseBody, JsonObject.class);
+        if(jsonObject.has(""choices"")){
+            JsonArray choices = jsonObject.getAsJsonArray(""choices"");
+            for(JsonElement choice : choices){
+                JsonObject choiceObj = choice.getAsJsonObject();
+                if(choiceObj.has(""text"")){
+                    generatedText += choiceObj.get"
+123,djkcyl/Shamrock,8k,retrieve,adjacent,0,8192,7,0,3168,3168,0,71.29,2.13,,public final PBUInt32Field uint32_zplan_share_switch;,public final PBUInt64Field uint64_face_addon_id;," 
+        public final PBUInt32Field uint32_zplan_share_switch;
+        public final PBUInt32Field uint32_zplan_special_activity_switch;
+        public final PBUInt32Field uint32_zplan_troop_show;
+        public final PBUInt32Field"
+124,zhaoeryu/eu-backend,8k,retrieve,adjacent,0,8192,10,0,3590,3590,0,31.58,2.314,,LambdaQueryWrapper<SysMenu> wrapper = new LambdaQueryWrapper<>();,criteria.setStatus(MenuStatus.NORMAL.getValue());,"
+
+
+
+
+        LambdaQueryWrapper<SysMenu> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(SysMenu::getStatus, criteria.getStatus())
+                .like(StrUtil.isNotBlank(criteria.getMenuName()), SysMenu::getMenuName, criteria.getMenuName());
+
+        return sysMenuMapper.selectList(wrapper);
+    }
+
+    @"
+125,Nxer/Twist-Space-Technology-Mod,8k,retrieve,adjacent,0,8192,5,0,6016,6016,0,0.0,3.411,,// 2000L,.eut(RECIPE_UV)," // 2000L
+
+            .duration(500).eut(RECIPE_MV).addTo(coke);
+
+        // Raw Radox
+        GT_Values.RA.stdBuilder()
+            .itemInputs(
+                GT_Utility.getIntegratedCircuit(24),
+                GT_ModHandler.get"
+126,wyjsonGo/GoRouter,8k,retrieve,adjacent,0,8192,9,0,3101,3101,1,100.0,1.823,,"static final Map<String, CardMeta> routes = new RouteHashMap();","static final Map<String, CardMeta> routes = new RouteHashMap();","    static final Map<String, CardMeta> routes = new RouteHashMap();
+    static final Map<String, ServiceMeta> services = new ServiceHashMap();
+    static final InterceptorTreeMap<String, IInterceptor> interceptors = new InterceptorTreeMap<>(""Duplicate interceptor[%s] detected!"");
+
+    static MutableLiveData<Boolean> router"
+127,trpc-group/trpc-java,8k,retrieve,adjacent,0,8192,3,0,4948,4948,0,70.53,2.441,,"DefProviderInvoker<GenericClient> defProviderInvoker = new DefProviderInvoker<>(protocolConfig, objectProviderConfig);","abstractRpcServer.export(new DefProviderInvoker<>(protocolConfig, objectProviderConfig));","        
+        DefProviderInvoker<GenericClient> defProviderInvoker = new DefProviderInvoker<>(protocolConfig, objectProviderConfig);
+        abstractRpcServer.export(defProviderInvoker);
+        assertTrue(abstractRpcServer.isExported(objectProviderConfig.getServiceInterface()));
+    }
+
+    @Test
+    public void testUnexport() {
+       "
+128,freedom-introvert/YouTubeSendCommentAntiFraud,8k,retrieve,adjacent,0,8192,10,0,5578,5578,0,0.0,1.756,,,private ProgressTimer progressTimer;,"
+
+
+"
+129,New-Barams/This-Year-Ajaja-BE,8k,retrieve,adjacent,0,8192,12,0,5450,5450,0,42.11,3.04,,// owner of the plan,private Plan plan;," // owner of the plan
+	private Plan plan;
+
+	@BeforeEach
+	void setUp() {
+		user = createUser();
+		plan = createPlan(user);
+	}
+
+	@Nested
+	@DisplayName(""findPlanDetailByIdAndOptionalUser"")
+	class FindPlanDetailByIdAndOptionalUser {
+		@Test
+		"
+130,eclipse-jgit/jgit,8k,retrieve,adjacent,0,8192,11,0,3265,3265,0,23.53,2.307,,// default section,"config.setString(CONFIG_MERGE_SECTION, subsection, CONFIG_KEY_TOOL,"," // default section
+		config.setString(subsection, toolName, CONFIG_KEY_CMD, ""echo"");
+
+		MergeTools manager = new MergeTools(db);
+		ExternalMergeTool tool = manager.getTool(toolName);
+		ExternalMergeTool defaultTool = manager.getDefaultTool();
+
+		// compare the two tools
+"
+131,starfish-studios/Naturalist,8k,retrieve,adjacent,0,8192,2,0,3752,3752,0,25.56,2.396,,"public Lizard(EntityType<? extends Lizard> pEntityType, Level pLevel) {",private static final Ingredient TEMPT_INGREDIENT = Ingredient.of(NaturalistTags.ItemTags.LIZARD_TEMPT_ITEMS);," 
+
+    public Lizard(EntityType<? extends Lizard> pEntityType, Level pLevel) {
+        super(pEntityType, pLevel);
+    }
+
+    @Override
+    protected void registerGoals() {
+        this.goalSelector.addGoal(1, new FloatGoal(this));
+        this.goalSelector.addGoal(2,"
+132,wangqi060934/MyAndroidToolsPro,8k,retrieve,adjacent,0,8192,4,0,3522,3522,0,34.62,2.251,,@Nullable List<Integer> positions) {,"@NonNull AbstractComponentAdapter<? extends ComponentEntry> adapter,"," @Nullable List<Integer> positions) {
+        if (positions == null || positions.isEmpty()) {
+            return true;
+        }
+
+        if (context == null || TextUtils.isEmpty(packageName)) {
+            return false;
+        }
+
+        if (ifwEntry == null) {
+            return false;
+        }
+
+        if ("
+133,instana/otel-dc,8k,retrieve,adjacent,0,8192,4,0,4411,4411,0,26.67,2.58,,This code snippet includes several Java classes and methods related to a,return mergeResourceAttributesFromEnv(resource);,"        return mergeResourceAttributesFromEnv(resource);
+    }
+
+    @Override
+    protected void collectData() {
+        // Collect data here
+    }
+
+    @Override
+    protected void registerMetrics() {
+        // Register metrics here
+    }
+}
+```
+
+This code snippet includes several Java classes and methods related to a"
+134,A1anSong/jd_unidbg,8k,retrieve,adjacent,0,8192,17,0,6177,6177,0,15.79,3.167,,// directory,"file = new File(dest, UnidbgFileFilter.UNIDBG_PREFIX + "".json"");"," // directory
+            file = new File(dest, FilenameUtils.concat("".attrs"", dest.getName()));
+        } else { // file
+            file = new File(dest.getParentFile(), FilenameUtils.concat("".attrs"", dest.getName()));
+        }
+
+        if (!file.exists()) {
+            try {
+                FileUtils.forceMkdirParent(file);
+"
+135,EyeOfDarkness/FlameOut,8k,retrieve,adjacent,0,8192,3,0,4304,4304,0,19.72,2.531,,// TODO: remove when legacy line is removed,RenderGroupEntity.capture();," // TODO: remove when legacy line is removed
+
+        this.spriteHandler = handler;
+        this.cons = cons;
+        this.discon = null;
+
+        drawer.run();
+
+        Lines.useLegacyLine = false;
+        Core.batch = last;
+        Core.gl = lgl;
+    }
+
+    public void switchBatch(Runnable"
+136,ItzGreenCat/SkyImprover,8k,retrieve,adjacent,0,8192,8,0,4346,4346,0,9.09,2.654,,This Java,"FeatureLoader.loadAll(""me.greencat.skyimprover.feature"");"," // Initialize the config system
+        LocationUtils.update(); // Update location utils to get initial data
+
+        // Load all features from the specified package
+        FeatureLoader.loadAll(""me.greencat.skyimprover.feature"");
+
+        // Additional initialization code can be added here
+    }
+}
+```
+
+This Java"
+137,histevehu/12306,8k,retrieve,adjacent,0,8192,6,0,3706,3706,0,2.15,1.971,,// 保存每日车站信息,public CommonResp<Object> save(@Valid @RequestBody DailyTrainStationSaveReq req) {," // 保存每日车站信息
+    public CommonResp<String> save(@Valid @RequestBody DailyTrainStationSaveReq req) {
+        dailyTrainStationService.save(req);
+        return new CommonResp<>(""保存成功"");
+    }
+
+    @GetMapping(""/queryList"") // 查询每日车站列表
+    public PageResp<Daily"
+138,team-moabam/moabam-BE,8k,retrieve,adjacent,0,8192,12,0,5261,5261,0,35.0,2.794,,@ParameterizedTest,Member reportedMember;,"	@ParameterizedTest
+	@CsvSource({""1, 1, 1, description""})
+	@DisplayName(""신고하기 성공"")
+	void testReportSuccess(Long reportedId, Long roomId, Long certificationId, String description) throws Exception {
+		// given
+		Member reporter = MemberFixture"
+139,liukanshan1/PrivateTrace-Core,8k,retrieve,adjacent,0,8192,5,0,3611,3611,0,4.55,2.346,,// 计算实际距离,if (expect > 2 * Constant.RADIUS) {," // 计算实际距离
+                if (expect > 2 * Constant.RADIUS) { // 如果距离超过两倍半径，跳过
+                    continue;
+                }
+                double actual = l1.encodeDistance(l2); // 使用编码距离计算
+                if (Math.abs(expect - actual) >"
+140,tuxming/xmfx,8k,retrieve,adjacent,0,8192,3,0,3352,3352,0,47.89,2.199,,// 根据 hueType 和 colorType 设置背景颜色,HueType hueType = control.getHueType();," // 根据 hueType 和 colorType 设置背景颜色
+        HueType hueType = control.getHueType();
+        ColorType colorType = control.getColorType();
+
+        if(HueType.DARK.equals(hueType)){
+            bgColor = colorType.getDarkPaint();
+        }else if(HueType.L"
+141,Dwight-Studio/JArmEmu,8k,retrieve,adjacent,0,8192,6,0,4855,4855,0,34.41,2.704,,private FileEditor lastOpenedEditor;,public EditorController(JArmEmuApplication application) {,"    private FileEditor lastOpenedEditor;
+    private FileEditor lastSavedEditor;
+    private FileEditor lastClosedEditor;
+    private FileEditor lastFocusedEditor;
+    private FileEditor lastSelectedEditor;
+    private FileEditor lastHoveredEditor;
+    private FileEditor lastDraggedEditor;
+    private FileEditor lastD"
+142,GTNewHorizons/FarmingForEngineers,8k,retrieve,adjacent,0,8192,4,0,3501,3501,0,16.0,2.247,,// only send once,"NetworkHandler.instance.sendTo(new MessageMarketList(MarketRegistry.getEntries()), (EntityPlayerMP) player);"," // only send once
+            sentItemList = true;
+            List<MarketEntry> itemList = MarketRegistry.getEntries();
+            MessageMarketList message = new MessageMarketList(itemList);
+            NetworkHandler.instance.sendTo(message, (EntityPlayerMP) player);
+        }
+    }
+
+    @Override
+    public boolean can"
+143,clclab/pcfg-lm,8k,retrieve,adjacent,0,8192,4,0,5306,5306,0,37.84,2.532,,"// , Predicate<I> pred) {","return new LazyIterable<O, I>(lst, fn, pred, 20);"," // , Predicate<I> pred) {
+		return new LazyIterable<I, O>(lst, fn, pred, 100);
+	}
+
+	public static <I, O> List<O> map(Iterable<I> lst, Function<I, O> fn,
+			Predicate<O> pred) {
+		List"
+144,UZ9/cs-1331-drivers,8k,retrieve,adjacent,0,8192,4,0,4353,4353,0,25.25,2.627,,This Java code snippet includes several classes and methods related to testing and GUI automation using JavaFX. Here's a breakdown of the key components:,TestManager.executeNextTest(StageData.stage);," });
+        }
+    }
+}
+```
+
+This Java code snippet includes several classes and methods related to testing and GUI automation using JavaFX. Here's a breakdown of the key components:
+
+### Classes
+
+1. **RecursiveSearch**
+   - Contains a static method `recursiveSearch` which recursively searches through a `Pane` hierarchy"
+145,AkramLZ/ServerSync,8k,retrieve,adjacent,0,8192,7,0,3293,3293,0,53.23,2.288,,// Create a new RedisMessageBrokerService instance.,final ConnectionResult connectionResult = messageBrokerService.connect();," // Create a new RedisMessageBrokerService instance.
+                if (messageBrokerService.connect() == ConnectionResult.SUCCESS) { // Connect to Redis.
+                    getLogger().info(""Successfully connected to Redis in "" + (System.currentTimeMillis() - redisStartTime) + ""ms!"");
+                    messageBrokerService.startHandler(); // Start listening for"
+146,neftalito/R-Info-Plus,8k,retrieve,adjacent,0,8192,9,0,3806,3806,0,35.79,2.26,,// para evitar problemas con los threads,final ArrayList<Proceso> ps = new ArrayList<Proceso>();," // para evitar problemas con los threads
+            this.procAST = procAST.clone();
+        }
+    }
+
+    public DeclaracionVariable getVarAST() {
+        return this.varAST;
+    }
+
+    public void setVarAST(final DeclaracionVariable varAST) throws CloneNotSupportedException {
+        synchronized (this) {"
+147,wevez/ClientCoderPack,8k,retrieve,adjacent,0,8192,4,0,4166,4166,0,83.02,2.501,,public static OS getOs() {,private static OS getOs() {,"    public static OS getOs() {
+        final String osName = System.getProperty(""os.name"").toLowerCase();
+        if (osName.contains(""win"")) return OS.WINDOWS;
+        if (osName.contains(""mac"")) return OS.MAC;
+        if (osName.contains(""nix"") || osName"
+148,Invadermonky/Omniwand,8k,retrieve,adjacent,0,8192,3,0,3709,3709,0,19.57,2.305,,// Call the superclass method first,MinecraftForge.EVENT_BUS.register(MouseEventOW.INSTANCE);," // Call the superclass method first
+
+        // Register the mouse event handler
+        MinecraftForge.EVENT_BUS.register(MouseEventOW.INSTANCE);
+    }
+
+    @Override
+    public void updateEquippedItem() {
+        EntityPlayer player = Minecraft.getMinecraft().player;
+        ItemStack equippedItem = player.getHeldItem(ConfigHandler.getConfig"
+149,hmcts/opal-fines-service,8k,retrieve,adjacent,0,8192,6,0,3819,3819,0,31.22,2.379,,This code defines several Java classes and interfaces related to a legal system for managing accounts and parties. Here's a brief overview of each:,"public static Join<DefendantAccountPartiesEntity, PartyEntity> joinPartyOnAssociationType(","}
+```
+
+This code defines several Java classes and interfaces related to a legal system for managing accounts and parties. Here's a brief overview of each:
+
+### `DateDto`
+- **Purpose**: Represents a date with day, month, and year.
+- **Methods**:
+  - `fromLocalDate`: Converts a"
+150,IronRiders/MockSeason23-24,8k,retrieve,adjacent,0,8192,12,0,5402,5402,0,18.18,2.982,,// TODO: Remove REGISTERED_COMMANDS,"autoOptionSelector.setDefaultOption(DEFAULT_AUTO, DEFAULT_AUTO);"," // TODO: Remove REGISTERED_COMMANDS
+
+        autoOptionSelector.setDefaultOption(DEFAULT_AUTO, DEFAULT_AUTO);
+        SmartDashboard.putData(""Autonomous Selector"", autoOptionSelector);
+
+        configureButtonBindings();
+    }
+
+    /**
+     * Use this method to define your button->command mappings. Buttons can be created by
+    "
+151,ChrisGenti/DiscordTickets,8k,retrieve,adjacent,0,8192,9,0,5799,5799,0,97.2,3.045,,"ObjectTriple<FileResult, DiscordData, Exception> triple = FileUtil.loadData(Paths.get(CONFIG_LOCATION));","ObjectTriple<FileResult, DiscordData, Exception> objectTriple = FileUtil.loadData(Paths.get(CONFIG_LOCATION));","        ObjectTriple<FileResult, DiscordData, Exception> triple = FileUtil.loadData(Paths.get(CONFIG_LOCATION));
+
+        if (triple.left() == FileResult.MALFORMED) {
+            Logger.error(triple.right());
+            Logger.error(MessageUtil.MALFORMED_CONFIG_MESSAGE);
+            Runtime.getRuntime().halt(1"
+152,moonstoneid/aero-cast,8k,retrieve,adjacent,0,8192,2,1,8112,8113,0,47.69,3.864,,void onNewPubItem(NewPubItemEventResponse event); },"void onNewPubItem(String pubContractAddr, String blockNumber, PubItem pubItem);"," void onNewPubItem(NewPubItemEventResponse event); }
+
+    private final MultiValueMap<String, EventListener> listeners = new LinkedMultiValueMap<>();
+
+    public EthPublisherAdapter(Web3j web3j) {
+        super(web3j);
+    }
+
+    public void addEventListener(String contractAddr, EventListener"
+153,UnityFoundation-io/Libre311,8k,retrieve,adjacent,0,8192,10,0,5754,5754,0,43.48,2.974,,ObjectMapper objectMapper;,DbCleanup dbCleanup;,"
+    ObjectMapper objectMapper;
+
+    @Inject
+    DbCleanup dbCleanup;
+
+    @BeforeEach
+    public void setup() {
+        mockReCaptchaService.verifyReCaptcha(""response"");
+        mockSecurityService.setServerAuthentication(new ServerAuthentication(""unity-admin-test@test.test"", null, null));
+        mockAuthenticationFetcher.set"
+154,JonnyOnlineYT/xenza,8k,retrieve,adjacent,0,8192,6,0,3522,3522,0,58.41,2.221,,"mc.getNetHandler().addToSendQueue((Packet<?>)new C03PacketPlayer.Position(mc.thePlayer.posX, mc.thePlayer.posY, mc.thePlayer.posZ, true));",mc.thePlayer.sendQueue.addToSendQueueDirect(new C03PacketPlayer(mc.thePlayer.onGround));," 
+               mc.getNetHandler().addToSendQueue((Packet<?>)new C03PacketPlayer.Position(mc.thePlayer.posX, mc.thePlayer.posY, mc.thePlayer.posZ, true));
+               mc.getNetHandler().addToSendQueue((Packet<?>)new C03PacketPlayer.Rotation(mc.the"
+155,Radekyspec/TasksMaster,8k,retrieve,adjacent,0,8192,28,0,4451,4451,0,16.87,2.555,,// end of for loop,project.setToDoPanel(CommonToDoPanelFactory.create(toDoPanelId));," // end of for loop
+        project.setMessageBoard(CommonMessageBoardFactory.create(messageBoardId));
+        project.setToDoPanel(CommonToDoPanelFactory.create(toDoPanelId));
+        project.setSchedule(CommonScheduleFactory.create(scheduleId));
+        return project;
+    }
+
+    private List<Project> jsonToProjects(JSONArray projectsJson)"
+156,denis-vp/toy-language-interpreter,8k,retrieve,adjacent,0,8192,8,0,4556,4556,0,31.43,2.545,,This code snippet provides a comprehensive implementation of a simple concurrent interpreter for a programming,"menu.addCommand(new RunExampleCommand(String.valueOf(i + 1), ""run example "" + (i + 1), controller));","            menu.addCommand(new RunExampleCommand("""" + (i + 1), ""Run example "" + (i + 1), controller));
+        }
+
+        menu.addCommand(new ExitCommand(""x"", ""Exit""));
+    }
+}
+```
+
+This code snippet provides a comprehensive implementation of a simple concurrent interpreter for a programming"
+157,NewStudyGround/NewStudyGround,8k,retrieve,adjacent,0,8192,10,0,3624,3624,0,11.11,2.241,,// 멤버 서비스 호출,private final AnswerService answerService;,"   // 멤버 서비스 호출
+    private final AnswerService answerService;  // 답변 서비스 호출
+    private final CommentMapper commentMapper;  // 댓글 맵퍼 호출
+
+    @PostMapping
+    public ResponseEntity<Void> createComment(@PathVariable(""answer-id"") Long answerId,
+                                              @Valid @RequestBody"
+158,metacosm/quarkus-power,8k,retrieve,adjacent,0,8192,5,0,3332,3332,0,88.55,1.937,,public Optional<String> additionalInfo(AppleSiliconMeasure measure) {,public Optional<String> additionalInfo(PowerMeasure measure) {,"
+    public Optional<String> additionalInfo(AppleSiliconMeasure measure) {
+        return Optional.of(""CPU Share Diff: "" + accumulatedCPUShareDiff);
+    }
+
+    @Override
+    public AppleSiliconMeasure measureFor(double[] measureComponents) {
+        return new AppleSiliconMeasure(measureComponents);
+   "
+159,LeGhast/Miniaturise,8k,retrieve,adjacent,0,8192,7,0,3940,3940,0,15.13,2.393,,//Change position,PlacedMiniature placedMiniature = main.getMiniatureManager().getPlacedMiniature(player.getUniqueId());," //Change position
+            main.getSettingsManager().getAdjusterSettings(player.getUniqueId()).setPage(Page.POSITION);
+        }else if(action.isRightClick()){ //Change size
+            main.getSettingsManager().getAdjusterSettings(player.getUniqueId()).setPage(Page.SIZE);
+        }else if(action.isShiftLeft"
+160,zendo-games/zenlib,8k,retrieve,adjacent,0,8192,5,0,3529,3529,0,33.25,2.379,,"This code provides a basic structure for a game using LibGDX, including classes for managing time, configuration, main application logic, screens, transitions, and asset management. The `ZenMain` class serves as the entry point for the game, handling initialization, updating, rendering, and transitioning between screens.","public void startTransition(final ZenScreen newScreen, ZenTransition type, float transitionSpeed) {","}
+```
+
+This code provides a basic structure for a game using LibGDX, including classes for managing time, configuration, main application logic, screens, transitions, and asset management. The `ZenMain` class serves as the entry point for the game, handling initialization, updating, rendering, and transitioning between screens."
+161,tuna-pizza/GraphXings,8k,retrieve,adjacent,0,8192,5,0,4223,4223,0,33.33,2.532,,// Create a new game state,LinkedList<GameMove> gameMoves = new LinkedList<>();," // Create a new game state
+        while (gs.getPlacedVertices().size() < g.getN())
+        {
+            Player currentPlayer = null;
+            if (turn % 2 == 0)
+            {
+                currentPlayer = maximizer;
+            }
+            else
+            {
+                currentPlayer = minimizer;
+           "
+162,instrumental-id/iiq-common-public,8k,retrieve,adjacent,0,8192,3,0,3560,3560,0,2.67,2.364,,//NOSONAR,"return new DummyPluginResource(context, loggedInUser, pluginName);"," //NOSONAR
+        return new DummyPluginResource(context, loggedInUser, pluginName);
+    }
+
+    /**
+     * Checks whether the current user has permission to perform an action on a specific identity
+     * @param pluginContext The plugin context
+     * @param target The identity to check permissions against
+    "
+163,mosaic-addons/traffic-state-estimation,8k,retrieve,adjacent,0,8192,7,0,5257,5257,0,70.2,2.946,,"TraversalT extends FxdTraversal<RecordT, TraversalT>, UpdateT extends FxdUpdateMessage<RecordT>> {","TraversalT extends FxdTraversal<RecordT, TraversalT>,"," TraversalT extends FxdTraversal<RecordT, TraversalT>, UpdateT extends FxdUpdateMessage<RecordT>> {
+
+    /**
+     * Configuration for {@link TraversalBasedProcessor TraversalBasedProcessors}.
+     */
+    public List<TraversalBasedProcessor<RecordT, TraversalT>> traversalBased"
+164,Primogem-Craft-Development/Primogem-Craft-Fabric,8k,retrieve,adjacent,0,8192,11,0,4178,4178,0,37.36,2.494,,// Register the VajradaAmethystOre block here,"public static final VajradaAmethystBlock VAJRADA_AMETHYST_BLOCK = registerWithItem(""vajrada_amethyst_block"", new VajradaAmethystBlock());"," // Register the VajradaAmethystOre block here
+    public static final VajradaAmethystBlock VAJRADA_AMETHYST_BLOCK = registerWithItem(""vajrada_amethyst_block"", new VajradaAmethystBlock()); // Register the VajradaAmethystBlock"
+165,turtleisaac/PokEditor,8k,retrieve,adjacent,0,8192,3,0,3718,3718,0,0.0,2.266,,},"static class MovesModel extends FormatModel<MoveData, MovesColumn>","}
+
+// src/main/java/io/github/turtleisaac/pokeditor/gui/sheets/tables/formats/MovesModel.java
+public class MovesModel extends FormatModel<MoveData, MovesTable.MovesColumn>
+{
+    public enum MovesColumn
+    {
+        ID,
+        NAME,
+        TYPE,
+        CATEGORY,
+"
+166,xiezhihui98/GAT1400,8k,retrieve,adjacent,0,8192,13,0,5688,5688,0,19.15,2.51,,"0, ""未找到订阅记录"", ""error"");","Collections.singletonList(new ResponseStatusObject("""", ""500"", ""订阅不存在""))","0, ""未找到订阅记录"", ""error"");
+
+        //发送取消订阅请求
+        URI uri = URI.create(setting.httpUrlBuilder());
+        VIIDSubscribesResponse response = viidServerClient.cancelSubscribes(uri,
+                Collections.singletonList(subscribe.getSubscribeId()), setting.getServerId());
+
+        //更新"
+167,eclipse-egit/egit,8k,retrieve,adjacent,0,8192,3,0,4294,4294,0,26.09,2.547,,// get the repository,"GitFlowRepository gfRepo = init(""testFeatureFinish\n\nfirst commit\n"");"," // get the repository
+
+		Git git = Git.wrap(repository); // wrap the repository with Git API
+		git.checkout().setName(""feature"").call(); // checkout the feature branch
+		write(fileName, ""initial content"");
+		add(fileName);
+		commit(""Initial commit"");
+
+		git.checkout().setName"
+168,leforero4-ui/unico_proyecto_con_todos_los_patrones_de_diseno_en_java,8k,retrieve,adjacent,0,8192,28,0,6049,6049,0,49.23,3.092,,private BoardCollection<Enemy> board;,private final Player player;," 
+	private BoardCollection<Enemy> board;
+	private Mission mission;
+	private CaretakerPlayer caretakerPlayer;
+	private Player player;
+	private boolean isGameCompleted;
+	private boolean isFrozen;
+	private int turnsForDefrost;
+	private int turn;
+	private int lastTurn;
+	private int lastTurnAttack;
+	private int lastTurnCounter"
+169,greatwqs/finance-manager,8k,retrieve,adjacent,0,8192,12,0,4345,4345,0,5.56,2.619,,// 普通用户,return Lists.newLinkedList();," // 普通用户
+            return Lists.newArrayList();
+        }
+
+        List<UserPo> users = this.userlistMapper.selectAllUsers();
+        return Lists.newArrayList(users.stream()
+                .map(po -> modelMapper.map(po, UserVo.class))
+                .collect(Collectors.toList()));
+    }
+
+    @Override
+    @Transactional"
+170,Wind-Gone/Vodka,8k,retrieve,adjacent,0,8192,2,0,4657,4657,0,2.17,2.73,,// 如果没有结果集，抛出异常,"OLAPTerminal.oorderTableSize = new AtomicLong(rs1.getInt(""oorderTableSize""));"," // 如果没有结果集，抛出异常
+            long oorderTableSize = rs1.getLong(""oorderTableSize"");
+            rs1.close();
+            stmt1.close();
+
+            PreparedStatement stmt2 = dconn.prepareStatement(sql2);
+            ResultSet rs2 = stmt2.executeQuery();
+            if (!rs2.next())
+               "
+171,Onuraktasj/stock-tracking-system,8k,retrieve,adjacent,0,8192,23,0,3408,3408,0,26.96,1.892,,This code snippet provides a detailed implementation of a stock tracking system using Java and Spring Boot. The system includes various components,if (createProductRequest.getCategoryList().size() > GeneralValues.CATEGORY_MAX_SIZE),"        else if (createProductRequest.getCategoryList().size() > GeneralValues.CATEGORY_MAX_SIZE)
+            throw new ProductBadRequestException(ProductMessages.CATEGORY_LIST_SIZE_EXCEEDED);
+    }
+}
+```
+
+This code snippet provides a detailed implementation of a stock tracking system using Java and Spring Boot. The system includes various components"
+172,ushh789/FinancialCalculator,8k,retrieve,adjacent,0,8192,8,0,4356,4356,1,100.0,2.563,,"credit = new CreditWithHolidays(loan, currency, annualPercent, startDate, endDate, paymentType, holidaysStart, holidaysEnd);","credit = new CreditWithHolidays(loan, currency, annualPercent, startDate, endDate, paymentType, holidaysStart, holidaysEnd);"," 
+                credit = new CreditWithHolidays(loan, currency, annualPercent, startDate, endDate, paymentType, holidaysStart, holidaysEnd);
+            } else {
+                credit = new CreditWithoutHolidays(loan, currency, annualPercent, startDate, endDate, paymentType);
+            }
+        } catch (Json"
+173,bowbahdoe/java-audio-stack,8k,retrieve,adjacent,0,8192,3,0,3809,3809,0,0.0,0.796,,,if (TDebug.TraceAudioConverter),"
+
+
+"
+174,dvillavicencio/Riven-of-a-Thousand-Servers,8k,retrieve,adjacent,0,8192,14,0,4220,4220,0,36.92,2.558,,"@DisplayName(""Should respond with a pong to ping requests"")","private String createValidSignature(Interaction body, String timestamp)","  @DisplayName(""Should respond with a pong to ping requests"")
+  @Test
+  public void shouldRespondWithPongToPingRequests() {
+    ResponseSpec response = webClient.post()
+        .uri(""/interactions"")
+        .contentType(MediaType.APPLICATION_JSON)
+        .body(BodyInserters.fromValue(createPing"
+175,MinecraftForge/ModLauncher,8k,retrieve,adjacent,0,8192,7,0,4710,4710,0,29.41,2.69,,// create a mock service,TransformStore store = new TransformStore();," // create a mock service
+
+        TransformationServiceDecorator decorator = new TransformationServiceDecorator(mockTransformerService);
+        decorator.onLoad(null, Collections.emptySet()); // load the service
+        assertTrue(decorator.isValid());
+
+        TransformStore store = new TransformStore();
+        decorator.gatherTransformers(store); // gather transformers
+
+       "
+176,Kyrotechnic/KyroClient,8k,retrieve,adjacent,0,8192,8,0,5649,5649,0,37.25,3.167,,"public NumberSetting delay = new NumberSetting(""Delay"", 0.0, 0.0, 100.0, 1.0);",public ModeSetting mode;,"
+
+
+
+    public NumberSetting delay = new NumberSetting(""Delay"", 0.0, 0.0, 100.0, 1.0);
+    public NumberSetting blockDelay = new NumberSetting(""Block Delay"", 0.0, 0.0, 100."
+177,AstroDev2023/2023-studio-1-but-better,8k,retrieve,adjacent,0,8192,3,0,3136,3136,0,0.0,2.254,,},ServiceLocator.registerResourceService(new ResourceService());," }
+
+	@AfterEach
+	void tearDown() { }
+
+	@Test
+	void testItemComponentInitialization() {
+		Item item = new Item(""test_item"", ""path/to/item.png"", 10, 5);
+		ItemComponent itemComponent = new ItemComponent(item);
+
+		assertEquals(item.getName(), itemComponent.getItem()."
+178,moeinfatehi/PassiveDigger,8k,retrieve,adjacent,0,8192,4,0,3038,3038,0,37.84,1.902,,"String protocol=reqResp.getHttpService().isSecure()?""https"":""http"";",IRequestInfo reqInfo=BurpExtender.callbacks.getHelpers().analyzeRequest(reqResp);," 
+        String protocol=reqResp.getHttpService().isSecure()?""https"":""http"";
+        String method=((IRequestInfo)reqResp.getRequest()).getMethod();
+        String url=new String(((IRequestInfo)reqResp.getRequest()).getUrl().toString());
+        Object[] row={host,port,protocol,method,url};
+       "
+179,LuckPerms/rest-api-java-client,8k,retrieve,adjacent,0,8192,22,0,5063,5063,0,11.54,2.885,,// negated,"new Node(""test.node.three"", true, Collections.singleton(new Context(""server"", ""test"")), null),"," // negated
+                new Node(""test.node.three"", true, Collections.singletonMap(""key"", ""value""), null),
+                new Node(""test.node.four"", true, Collections.emptySet(), expiryTime)
+        )).execute().isSuccessful());
+
+        // get user nodes again and validate they are as expected"
+180,EvanAatrox/hubbo,8k,retrieve,adjacent,0,8192,8,0,4113,4113,0,97.67,2.607,,return new AuthenticationEntryPointImpl(); },return new AuthenticationEntryPointImpl();," return new AuthenticationEntryPointImpl(); }
+
+
+    @Bean
+    public Filter oncePerRequestFilter() {
+        return new JwtTokenFilter(redisTemplate, jwtProperties);
+    }
+
+
+    @Bean
+    public Filter dynamicFilter() {
+        FilterInvocationSecurityMetadataSource metadataSource = new CustomFilterInvocationSecurityMetadataSource();
+        Access"
+181,RoessinghResearch/senseeact,8k,retrieve,adjacent,0,8192,11,0,4191,4191,0,97.44,2.637,,return new ExampleProjectRepository(); },return new ExampleProjectRepository();," return new ExampleProjectRepository(); }
+
+	@Override
+	protected ProjectUserAccessControlRepository
+	createProjectUserAccessControlRepository() {
+		return new ExampleProjectUserAccessControlRepository();
+	}
+
+	@Override
+	protected MobileAppRepository createMobileAppRepository() {
+		return new ExampleMobileAppRepository();
+	}
+
+	@Override
+	protected"
+182,Spectrum3847/SpectrumTraining,8k,retrieve,adjacent,0,8192,5,0,4554,4554,0,60.47,2.743,,private static final double kPigeonId = 0;,public static final ModuleConfig FrontLeft =,"    private static final double kPigeonId = 0;
+    private static final int kFrontLeftDriveMotorId = 1;
+    private static final int kFrontLeftSteerMotorId = 2;
+    private static final int kFrontLeftEncoderId = 3;
+    private static final int"
+183,imart302/DulceNectar-BE,8k,retrieve,adjacent,0,8192,11,0,3160,3160,0,52.75,2.171,,if(reviewCheck.isPresent()) {,if(reviewCheck.isEmpty()) throw new ReviewNotFoundException();," if(reviewCheck.isPresent()) {
+				reviewRepository.deleteById(id);
+				return new ResponseReviewDto(id);
+		 } else {
+				throw new ReviewNotFoundException();
+		 }
+	}
+
+	@Override
+	public ResponseReviewDto updateReview(Integer id, UpdateReviewDto review) {
+		Optional<Review> reviewCheck = reviewRepository.findById"
+184,DaveScott99/ToyStore-JSP,8k,retrieve,adjacent,0,8192,8,0,5416,5416,0,34.48,2.875,,e.printStackTrace();,throw new DbException(e.getMessage());," 
+			e.printStackTrace(); 
+		}
+	}
+	
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
+		String action = request.getServletPath();
+
+		if (action.equals(""/home"")) {
+			findAllProducts(request, response);
+		} 
+		else if (action.equals(""/"
+185,yallerocha/Estruturas-de-Dados-e-Algoritmos,8k,retrieve,adjacent,0,8192,3,0,3214,3214,0,4.17,2.131,,// LL,newRoot = UtilRotation.rightRotation(node);," // LL
+					newRoot = UtilRotation.rightRotation(node);
+				} else { // LR
+					newRoot = UtilRotation.doubleRightRotation(node);
+				}
+			} else { // RR
+				if (this.calculateBalance((BSTNode<T>) node.getRight()) <= 0) { // RR"
+186,MYSTD/BigDataApiTest,8k,retrieve,adjacent,0,8192,15,0,4255,4255,1,100.0,2.236,,GovernanceMetricService governanceMetricService;,GovernanceMetricService governanceMetricService;,"
+    GovernanceMetricService governanceMetricService;
+
+    @Autowired
+    TDsTaskDefinitionService tDsTaskDefinitionService;
+
+    @Autowired
+    TDsTaskInstanceService tDsTaskInstanceService;
+
+    @Autowired
+    GovernanceAssessDetailMapper governanceAssessDetailMapper;
+
+    @Autowired
+    SpringBean"
+187,RaulGB88/MOD-034-Microservicios-con-Java,8k,retrieve,adjacent,0,8192,8,0,4248,4248,0,96.67,2.719,,private ActorService actorSrv;,private ActorService artorSrv;,"
+	private ActorService actorSrv;
+	@Autowired
+	private CategoryService categorySrv;
+	@Autowired
+	private LanguageResource languageRes;
+	@Autowired
+	private FilmResource filmRes;
+
+	@Override
+	public NovedadesDTO novedades(Timestamp fecha) {
+		NovedadesDTO rslt = new Novedades"
+188,Amir-UL-Islam/eTBManager3-Backend,8k,retrieve,adjacent,0,8192,9,0,4766,4766,0,16.47,2.541,,// create,public StandardResult create(@Valid @NotNull @RequestBody TagFormData req) {," // create
+    public StandardResult save(@Valid @RequestBody TagFormData data) {
+        ServiceResult res = service.save(data);
+        return StandardResult.createSuccessResult(res);
+    }
+
+    @RequestMapping(value = ""/tag/{id}"", method = RequestMethod.PUT) // update
+    public StandardResult update(@PathVariable UUID id"
+189,exagonsoft/drones-management-board-backend,8k,retrieve,adjacent,0,8192,15,0,3339,3339,1,100.0,2.791,,public BatteryLevelDto checkDroneBatteryLevel(Long droneID) {,public BatteryLevelDto checkDroneBatteryLevel(Long droneID) {,"
+    public BatteryLevelDto checkDroneBatteryLevel(Long droneID) {
+        try {
+            Drone drone = droneRepository.findById(droneID)
+                    .orElseThrow(() -> new ResourceNotFoundException(""Drone not found with given id: "" + droneID));
+
+            BatteryLevelDto batteryLevelDto = new BatteryLevel"
+190,weibocom/rill-flow,8k,retrieve,adjacent,0,8192,10,0,3523,3523,0,5.8,1.909,,// 防止配置文件中的json格式错误导致整个服务启动失败,"return SerializerUtil.deserialize(resourceCheck.getBytes(StandardCharsets.UTF_8), ResourceCheckConfig.class);"," // 防止配置文件中的json格式错误导致整个服务启动失败
+            return SerializerUtil.deserialize(JSONObject.parseObject(resourceCheck).toJSONString(), ResourceCheckConfig.class);
+        } catch (Exception e) {
+            log.warn(""resourceCheck config json format error, {}"", resourceCheck, e);
+            return"
+191,aliyun/alibabacloud-compute-nest-saas-boost,8k,retrieve,adjacent,0,8192,12,0,3820,3820,0,96.11,2.345,,"ListResult<ListServiceInstancesModel> listResult = serviceInstanceLifecycleService.listServiceInstances(userInfoModel, listServiceInstancesParam);","ListResult<ServiceInstanceModel> result = serviceInstanceLifecycleService.listServiceInstances(userInfoModel, listServiceInstancesParam);","        ListResult<ListServiceInstancesModel> listResult = serviceInstanceLifecycleService.listServiceInstances(userInfoModel, listServiceInstancesParam);
+        Assertions.assertNotNull(listResult.getData());
+        assertEquals(2, listResult.getCount());
+        new Verifications() {{
+            serviceInstanceLifeStyleHelper.createFilter(""ServiceType"", Arrays.asList(""managed"
+192,mioclient/oyvey-ported,8k,retrieve,adjacent,0,8192,14,0,4207,4207,0,34.04,2.452,,// Add your modules here,modules.add(new MCF());," // Add your modules here
+        modules.add(new MCF());
+        modules.add(new ReverseStep());
+        modules.add(new Step());
+        modules.add(new FastPlace());
+        modules.add(new Velocity());
+
+        sortModules();
+    }
+
+    public void sortModules() {
+        sortedModules = modules.stream()
+                .sorted(Comparator"
+193,EB-wilson/TooManyItems,8k,retrieve,adjacent,0,8192,4,0,3845,3845,0,36.36,2.377,,This code snippet appears to be part,public Seq<Recipe> parse(ThermalGenerator content) {,"
+  public void parse(ThermalGenerator gen, Recipe recipe) {
+    recipe.setBlock(gen);
+    recipe.setTime(gen.generateTime);
+
+    recipe.addMaterial(PowerMark.INSTANCE, gen.consumption);
+    recipe.addProduction(gen.output, gen.production);
+  }
+}
+```
+
+This code snippet appears to be part"
+194,dulaiduwang003/DeepSee,8k,retrieve,adjacent,0,8192,21,0,4990,4990,0,33.68,2.778,,@Transactional(rollbackFor = Exception.class),public String addDallTask(final DallTaskDto dto) {,"
+    @Transactional(rollbackFor = Exception.class)
+    public String addDallTask(final DallTaskDto dto) {
+        final Long currentLoginId = drawingUtils.verifyTask();
+        final String prompt = dto.getPrompt();
+        final String size = dto.getSize();
+        final String mask = dto.getMask();
+"
+195,373675032/xw-fast,8k,retrieve,adjacent,0,8192,7,0,6219,6219,0,3.12,3.336,,// 分页查询,ResultPage<T> resultPage = new ResultPage<>(wrapperPage);," // 分页查询
+                return RespResult.success(""查询成功"", new ResultPage<>(wrapperPage));
+            } else {
+                List<T> list = baseService.getByWrapper(queryWrapper); // 非分页查询
+                return RespResult.success(""查询成功"", list);
+            }
+        } catch (Bad"
+196,daominh-studio/quick-mem,8k,retrieve,adjacent,0,8192,6,0,6138,6138,0,24.53,3.084,,// Set the role based on radio button selection,newUser.setPassword(PasswordHasher.hashPassword(password));," // Set the role based on radio button selection
+        newUser.setPassword(PasswordHasher.hashPassword(password)); // Hash the password
+        newUser.setStatus(1); // Set status as active
+        newUser.setCreated_at(currentTime());
+        newUser.setUpdated_at(currentTime());
+
+        // Insert the new user into the database
+"
+197,FRCTeam2910/2023CompetitionRobot-Public,8k,retrieve,adjacent,0,8192,6,0,6470,6470,0,18.37,2.943,,// TODO: Add robot name,"logger.recordMetadata(""Robot MAC Address"", MacAddressUtil.getMACAddress());"," // TODO: Add robot name
+
+        // Set up data receivers & senders
+        logger.addDataReceiver(new WPILOGReader(""/home/lvuser/logs""));
+        logger.addDataSender(new NT4Publisher());
+        logger.addDataSender(new WPILOGWriter(LogFileUtil.findLogDirectory()));
+
+        // Start recording data to"
+198,YunaBraska/type-map,8k,retrieve,adjacent,0,8192,7,0,4584,4584,0,21.95,2.645,,// TODO: implement CLI parsing,"this(ArgsDecoder.argsOf(String.join("" "", cliArgs)));"," // TODO: implement CLI parsing
+        this(ArgsDecoder.argsOf(cliArgs));
+    }
+
+    /**
+     * Constructs a new {@link ConcurrentTypeMap} from the specified map.
+     */
+    public ConcurrentTypeMap(final Map<?, ?> map) {
+        super(map);
+    }
+
+    /**
+     * Retrieves a value"
+199,estkme-group/InfiLPA,8k,retrieve,adjacent,0,8192,7,0,5200,5200,0,43.9,2.795,,"lpa.notifyProfileActionCompleted(profileActionType, profile);} catch(Exception e) {}",HandleNotificationsResult handleNotificationsResult = lpa.handleNotifications();,"lpa.notifyProfileActionCompleted(profileActionType, profile);} catch(Exception e) {}
+
+        return null;
+    }
+
+    private void handleProfileOperationResult(OperationResult profileOperationResult) {
+        if(profileOperationResult != null) {
+            if(profileOperationResult.isOk()) {
+                Log.info(TAG,""Profile action successful."");
+"
