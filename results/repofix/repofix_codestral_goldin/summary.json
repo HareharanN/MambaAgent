@@ -1,0 +1,144 @@
+{
+ "n": 64,
+ "edit_unit": [
+  "function"
+ ],
+ "regions_mode": [
+  "gold-in"
+ ],
+ "gold_inserted": 32.8125,
+ "fixed": 6.25,
+ "fixed_ci95": [
+  2.5,
+  15.0
+ ],
+ "retrieved": 100.0,
+ "located": 39.0625,
+ "located_ci95": [
+  28.1,
+  51.3
+ ],
+ "located_region": 21.875,
+ "located_region_ci95": [
+  13.5,
+  33.4
+ ],
+ "located_lines": 15.625,
+ "located_lines_ci95": [
+  8.7,
+  26.4
+ ],
+ "fixed_given_located": 16.0,
+ "fixed_given_region": 28.571428571428573,
+ "turn1": 3.125,
+ "by_turn": {
+  "1": 3.125,
+  "2": 4.6875,
+  "3": 6.25,
+  "4": 6.25
+ },
+ "by_repo": {
+  "cachetools": {
+   "n": 8,
+   "retrieved": 100.0,
+   "located": 25.0,
+   "located_region": 25.0,
+   "fixed": 0.0
+  },
+  "inflection": {
+   "n": 8,
+   "retrieved": 100.0,
+   "located": 37.5,
+   "located_region": 37.5,
+   "fixed": 25.0
+  },
+  "jmespath": {
+   "n": 8,
+   "retrieved": 100.0,
+   "located": 37.5,
+   "located_region": 0.0,
+   "fixed": 0.0
+  },
+  "more-itertools": {
+   "n": 8,
+   "retrieved": 100.0,
+   "located": 50.0,
+   "located_region": 37.5,
+   "fixed": 25.0
+  },
+  "parse": {
+   "n": 8,
+   "retrieved": 100.0,
+   "located": 50.0,
+   "located_region": 25.0,
+   "fixed": 0.0
+  },
+  "schedule": {
+   "n": 8,
+   "retrieved": 100.0,
+   "located": 62.5,
+   "located_region": 12.5,
+   "fixed": 0.0
+  },
+  "sqlparse": {
+   "n": 8,
+   "retrieved": 100.0,
+   "located": 12.5,
+   "located_region": 12.5,
+   "fixed": 0.0
+  },
+  "tabulate": {
+   "n": 8,
+   "retrieved": 100.0,
+   "located": 37.5,
+   "located_region": 25.0,
+   "fixed": 0.0
+  }
+ },
+ "by_kind": {
+  "arithmetic": {
+   "n": 13,
+   "fixed": 0.0
+  },
+  "boolean": {
+   "n": 5,
+   "fixed": 0.0
+  },
+  "comparison": {
+   "n": 9,
+   "fixed": 0.0
+  },
+  "constant": {
+   "n": 34,
+   "fixed": 11.764705882352942
+  },
+  "negation": {
+   "n": 3,
+   "fixed": 0.0
+  }
+ },
+ "by_issue_naming": {
+  "names the function": {
+   "n": 22,
+   "retrieved": 100.0,
+   "fixed": 13.636363636363637
+  },
+  "does not": {
+   "n": 42,
+   "retrieved": 100.0,
+   "fixed": 2.380952380952381
+  }
+ },
+ "errors": 0,
+ "error_types": {},
+ "stages": {
+  "exec": 73,
+  "validate": 148,
+  "parse": 26
+ },
+ "index_files": 14.2,
+ "token_counters": [
+  "mistralai/Mamba-Codestral-7B-v0.1"
+ ],
+ "wall_s": 98.9
+}

@@ -1,0 +1,9 @@
+model,rule,EM_pct,ES,device,session,decoding
+Codestral Mamba 7B,codeonly (primary),28.0,71.13,RTX 6000 Ada 48GB,session 3,temperature 0; no sampling defaults in the model's config; raw-code prompt via /v1/completions
+Qwen2.5-Coder-7B (base),codeonly (primary),27.0,65.61,L40S 48GB,session 4,temperature 0; no sampling defaults in the model's config; raw-code prompt via /v1/completions
+Codestral Mamba 7B,firstline,27.5,70.44,RTX 6000 Ada 48GB,session 3,temperature 0; no sampling defaults in the model's config; raw-code prompt via /v1/completions
+Qwen2.5-Coder-7B (base),firstline,23.5,56.78,L40S 48GB,session 4,temperature 0; no sampling defaults in the model's config; raw-code prompt via /v1/completions
+Codestral Mamba 7B,firstcode,28.0,71.02,RTX 6000 Ada 48GB,session 3,temperature 0; no sampling defaults in the model's config; raw-code prompt via /v1/completions
+Qwen2.5-Coder-7B (base),firstcode,26.5,65.21,L40S 48GB,session 4,temperature 0; no sampling defaults in the model's config; raw-code prompt via /v1/completions
+Codestral Mamba 7B,"anywhere (upper bound, not a metric)",31.5,,RTX 6000 Ada 48GB,session 3,temperature 0; no sampling defaults in the model's config; raw-code prompt via /v1/completions
+Qwen2.5-Coder-7B (base),"anywhere (upper bound, not a metric)",33.0,,L40S 48GB,session 4,temperature 0; no sampling defaults in the model's config; raw-code prompt via /v1/completions

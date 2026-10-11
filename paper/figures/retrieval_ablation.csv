@@ -1,0 +1,5 @@
+retriever,bug_region_offered_pct,bug_file_offered_pct,diff_vs_hybrid_pts,ci95,discordant,p
+"hybrid BM25 + all-MiniLM-L6-v2, reciprocal rank fusion (used in all runs)",67.2,92.2,,,,
+BM25 only,71.9,92.2,-4.7 (hybrid minus BM25),"[-13.3, +3.9]",2/5,0.45
+all-MiniLM-L6-v2 only,50.0,79.7,+17.2 (hybrid minus MiniLM),"[+6.4, +27.2]",12/1,0.0034
+"chance (six library regions at random, exact)",30.3,79.8,,,,

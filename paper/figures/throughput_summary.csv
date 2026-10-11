@@ -1,0 +1,5 @@
+input_tokens,output_tokens,runs,codestral_duration_mean_s,codestral_duration_sd_s,qwen_duration_mean_s,qwen_duration_sd_s,ratio_qwen_over_codestral_of_means,ratio_min_paired_by_run,ratio_max_paired_by_run,codestral_mean_tpot_ms,codestral_mean_ttft_s,codestral_peak_output_tok_per_s,qwen_mean_tpot_ms,qwen_mean_ttft_s,qwen_peak_output_tok_per_s
+8000,256,3,63.7,3.1,84.8,4.5,1.33,1.30,1.36,128.4,26.9,1170.7,178.9,33.2,912.0
+8000,2048,3,158.3,5.6,262.9,5.6,1.66,1.64,1.69,62.5,26.2,1216.0,80.3,44.9,968.7
+30000,2048,3,299.8,11.7,851.1,30.7,2.84,2.83,2.85,89.6,101.3,1216.0,84.0,351.7,270.0
+32000,256,3,214.9,13.8,397.7,22.0,1.85,1.84,1.87,184.1,104.5,559.3,286.7,189.3,256.7

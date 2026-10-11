@@ -1,8 +1,9 @@
 """Client for any OpenAI-compatible completion server (vLLM in this project).
 
 Transient failures (connection errors, timeouts, 429, 5xx) are retried with
-exponential backoff; client errors (other 4xx) fail immediately with the
-server's message, since retrying a malformed request cannot succeed.
+exponential backoff -- about a minute in total by default, enough to ride out
+an SSH tunnel being reopened -- and client errors (other 4xx) fail immediately
+with the server's message, since retrying a malformed request cannot succeed.
 
 ``ping`` measures round-trip time to the server so the agent trace can
 separate network latency from generation time when the model is remote.
@@ -24,7 +25,15 @@ _RETRY_STATUS = frozenset({429, 500, 502, 503, 504})
 
 
 class LLMError(RuntimeError):
-    pass
+    """The server could not be reached, or kept failing after retries."""
+
+
+class LLMRequestError(LLMError):
+    """The server answered, but rejected this request (HTTP 4xx).
+
+    Unlike a dead server this is specific to one prompt -- e.g. a context-length
+    overflow -- so an evaluation records it against that task and moves on.
+    """
 
 
 @dataclass(frozen=True)
@@ -39,10 +48,10 @@ class Completion:
 class LLMClient:
     def __init__(self, base_url: str, model: str, fmt: PromptFormat, *,
                  api_key: str | None = None, timeout: float = 600.0,
-                 max_retries: int = 3, backoff: float = 1.5,
+                 max_retries: int = 5, backoff: float = 2.0,
                  session: requests.Session | None = None) -> None:
         root = base_url.rstrip("/")
-        self.root = root[:-3] if root.endswith("/v1") else root
+        self.root = root.removesuffix("/v1")
         self.model = model
         self.fmt = fmt
         self.timeout = timeout
@@ -112,6 +121,6 @@ class LLMClient:
                 log.warning("server returned %s; retrying", resp.status_code)
                 continue
             if resp.status_code >= 400:
-                raise LLMError(f"HTTP {resp.status_code} from {url}: {resp.text[:500]}")
+                raise LLMRequestError(f"HTTP {resp.status_code} from {url}: {resp.text[:500]}")
             return resp.json()
         raise LLMError(f"{url} failed after {self.max_retries + 1} attempts: {last}")

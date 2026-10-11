@@ -1,0 +1,75 @@
+{
+ "n": 64,
+ "top_k": 6,
+ "offered": 50.0,
+ "offered_file": 79.6875,
+ "region_recall": {
+  "1": 23.4375,
+  "2": 31.25,
+  "3": 37.5,
+  "4": 46.875,
+  "6": 50.0,
+  "8": 54.6875,
+  "10": 59.375,
+  "15": 67.1875,
+  "20": 68.75
+ },
+ "file_recall": {
+  "1": 68.75,
+  "2": 73.4375,
+  "3": 75.0,
+  "4": 76.5625,
+  "6": 79.6875,
+  "8": 79.6875,
+  "10": 79.6875,
+  "15": 79.6875,
+  "20": 81.25
+ },
+ "by_repo": {
+  "cachetools": {
+   "n": 8,
+   "offered": 62.5,
+   "offered_file": 75.0
+  },
+  "inflection": {
+   "n": 8,
+   "offered": 100.0,
+   "offered_file": 100.0
+  },
+  "jmespath": {
+   "n": 8,
+   "offered": 75.0,
+   "offered_file": 87.5
+  },
+  "more-itertools": {
+   "n": 8,
+   "offered": 50.0,
+   "offered_file": 50.0
+  },
+  "parse": {
+   "n": 8,
+   "offered": 37.5,
+   "offered_file": 100.0
+  },
+  "schedule": {
+   "n": 8,
+   "offered": 37.5,
+   "offered_file": 100.0
+  },
+  "sqlparse": {
+   "n": 8,
+   "offered": 0.0,
+   "offered_file": 25.0
+  },
+  "tabulate": {
+   "n": 8,
+   "offered": 37.5,
+   "offered_file": 100.0
+  }
+ },
+ "prompt_tokens_max": 13321,
+ "bug_region_tokens_max": 1514,
+ "token_counters": [
+  "mistralai/Mamba-Codestral-7B-v0.1"
+ ]
+}

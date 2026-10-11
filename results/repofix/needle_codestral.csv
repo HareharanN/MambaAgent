@@ -1,0 +1,80 @@
+model,target,haystack_tokens,prompt_tokens,depth,needle,hit,seconds,reply
+codestral,4000,3969,4039,0.1,DEPLOY_REGION_CODE,1,0.78,kestrel-4417
+codestral,4000,3969,4041,0.1,LEGACY_CACHE_SALT,1,0.51,"""umber-2291"""
+codestral,4000,3969,4034,0.1,BUILD_CHANNEL_TOKEN,1,0.51,vireo-7753
+codestral,4000,3969,4039,0.5,DEPLOY_REGION_CODE,1,0.51,kestrel-4417
+codestral,4000,3969,4041,0.5,LEGACY_CACHE_SALT,1,0.51,"""umber-2291"""
+codestral,4000,3969,4034,0.5,BUILD_CHANNEL_TOKEN,1,0.52,vireo-7753
+codestral,4000,3969,4039,0.9,DEPLOY_REGION_CODE,1,0.52,kestrel-4417
+codestral,4000,3969,4041,0.9,LEGACY_CACHE_SALT,1,0.51,"""umber-2291"""
+codestral,4000,3969,4034,0.9,BUILD_CHANNEL_TOKEN,1,0.51,vireo-7753
+codestral,8000,7865,7935,0.1,DEPLOY_REGION_CODE,1,0.84,kestrel-4417
+codestral,8000,7865,7937,0.1,LEGACY_CACHE_SALT,1,0.84,"""umber-2291"""
+codestral,8000,7865,7930,0.1,BUILD_CHANNEL_TOKEN,1,0.84,vireo-7753
+codestral,8000,7865,7935,0.5,DEPLOY_REGION_CODE,1,0.84,kestrel-4417
+codestral,8000,7865,7937,0.5,LEGACY_CACHE_SALT,1,0.85,"""umber-2291"""
+codestral,8000,7865,7930,0.5,BUILD_CHANNEL_TOKEN,1,0.85,vireo-7753
+codestral,8000,7865,7935,0.9,DEPLOY_REGION_CODE,1,0.85,kestrel-4417
+codestral,8000,7865,7937,0.9,LEGACY_CACHE_SALT,1,0.85,"""umber-2291"""
+codestral,8000,7865,7930,0.9,BUILD_CHANNEL_TOKEN,1,0.85,vireo-7753
+codestral,16000,15934,16004,0.1,DEPLOY_REGION_CODE,1,1.54,kestrel-4417
+codestral,16000,15934,16006,0.1,LEGACY_CACHE_SALT,0,1.53,aiter-2291
+codestral,16000,15934,15999,0.1,BUILD_CHANNEL_TOKEN,1,1.54,vireo-7753
+codestral,16000,15934,16004,0.5,DEPLOY_REGION_CODE,1,1.57,kestrel-4417
+codestral,16000,15934,16006,0.5,LEGACY_CACHE_SALT,0,1.54,0x16b
+codestral,16000,15934,15999,0.5,BUILD_CHANNEL_TOKEN,1,1.55,vireo-7753
+codestral,16000,15934,16004,0.9,DEPLOY_REGION_CODE,1,1.57,kestrel-4417
+codestral,16000,15934,16006,0.9,LEGACY_CACHE_SALT,0,1.5,2291
+codestral,16000,15934,15999,0.9,BUILD_CHANNEL_TOKEN,1,1.55,vireo-7753
+codestral,30000,29926,29996,0.1,DEPLOY_REGION_CODE,1,2.77,kestrel-4417
+codestral,30000,29926,29998,0.1,LEGACY_CACHE_SALT,1,2.76,"""umber-2291"""
+codestral,30000,29926,29991,0.1,BUILD_CHANNEL_TOKEN,1,2.78,vireo-7753
+codestral,30000,29926,29996,0.5,DEPLOY_REGION_CODE,1,2.77,kestrel-4417
+codestral,30000,29926,29998,0.5,LEGACY_CACHE_SALT,1,2.79,"""umber-2291"""
+codestral,30000,29926,29991,0.5,BUILD_CHANNEL_TOKEN,1,2.79,vireo-7753
+codestral,30000,29926,29996,0.9,DEPLOY_REGION_CODE,1,2.79,kestrel-4417
+codestral,30000,29926,29998,0.9,LEGACY_CACHE_SALT,1,2.8,"""umber-2291"""
+codestral,30000,29926,29991,0.9,BUILD_CHANNEL_TOKEN,1,2.8,vireo-7753
+codestral,64000,63661,63731,0.1,DEPLOY_REGION_CODE,1,5.85,kestrel-4417
+codestral,64000,63661,63733,0.1,LEGACY_CACHE_SALT,1,5.87,"""umber-2291"""
+codestral,64000,63661,63726,0.1,BUILD_CHANNEL_TOKEN,0,6.07,vLLM: A high-throughput and memory-efficient inference engine for LLMs
+codestral,64000,63661,63731,0.5,DEPLOY_REGION_CODE,1,5.86,kestrel-4417
+codestral,64000,63661,63733,0.5,LEGACY_CACHE_SALT,0,5.86,"""0.0.1"""
+codestral,64000,63661,63726,0.5,BUILD_CHANNEL_TOKEN,0,6.13,vLLM: A high-throughput and memory-efficient inference engine for LLMs
+codestral,64000,63661,63731,0.9,DEPLOY_REGION_CODE,1,5.93,"""kestrel-4417"""
+codestral,64000,63661,63733,0.9,LEGACY_CACHE_SALT,0,5.89,"""0.2.0"""
+codestral,64000,63661,63726,0.9,BUILD_CHANNEL_TOKEN,1,5.99,"""vireo-7753"""
+codestral,120000,119894,119964,0.1,DEPLOY_REGION_CODE,1,11.17,"""kestrel-4417"""
+codestral,120000,119894,119966,0.1,LEGACY_CACHE_SALT,0,11.73,"""0""
+
+
++++++ vllm/benchmarks/datasets/utils.py
+""""""
+This module contains utility f"
+codestral,120000,119894,119959,0.1,BUILD_CHANNEL_TOKEN,0,11.81,"vllm-project
+
+
++++++ vllm/benchmarks/datasets/utils.py
+""""""
+This module contains "
+codestral,120000,119894,119964,0.5,DEPLOY_REGION_CODE,1,11.34,"""kestrel-4417"""
+codestral,120000,119894,119966,0.5,LEGACY_CACHE_SALT,0,11.76,"""0""
+
+
++++++ vllm/benchmarks/datasets/utils.py
+""""""
+This module contains utility f"
+codestral,120000,119894,119959,0.5,BUILD_CHANNEL_TOKEN,0,11.22,vllm-project
+codestral,120000,119894,119964,0.9,DEPLOY_REGION_CODE,1,11.31,"""kestrel-4417"""
+codestral,120000,119894,119966,0.9,LEGACY_CACHE_SALT,0,11.73,"""0""
+
+
++++++ vllm/benchmarks/datasets/utils.py
+""""""
+This module contains utility f"
+codestral,120000,119894,119959,0.9,BUILD_CHANNEL_TOKEN,0,11.7,"""vllm-project""
+
+
++++++ vllm/benchmarks/datasets/utils.py
+""""""
+This module contain"

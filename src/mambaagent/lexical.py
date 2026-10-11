@@ -93,7 +93,10 @@ class BM25:
         if not self.n_docs or k <= 0:
             return []
         scores = np.zeros(self.n_docs, dtype=np.float32)
-        for term in set(query_tokens):
+        # First-occurrence order, not set order: float32 sums depend on the order
+        # terms are added, and set order changes with PYTHONHASHSEED, so near-ties
+        # could rank differently in two processes -- e.g. in the two model arms.
+        for term in dict.fromkeys(query_tokens):
             entry = self._postings.get(term)
             if entry is None:
                 continue

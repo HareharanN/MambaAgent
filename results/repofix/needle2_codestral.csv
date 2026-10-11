@@ -1,0 +1,479 @@
+model,corpus,target,haystack_tokens,prompt_tokens,depth,needle,hit,seconds,reply
+codestral,vllm,4000,3969,4039,0.1,DEPLOY_REGION_CODE,1,1.14,kestrel-4417
+codestral,vllm,4000,3969,4041,0.1,LEGACY_CACHE_SALT,1,0.56,"""umber-2291"""
+codestral,vllm,4000,3969,4034,0.1,BUILD_CHANNEL_TOKEN,1,0.56,vireo-7753
+codestral,vllm,4000,3969,4039,0.1,FALLBACK_SHARD_LABEL,1,0.6,"""tamarisk-0638"""
+codestral,vllm,4000,3969,4038,0.1,AUDIT_TRAIL_PREFIX,1,0.58,"""quillon-5902"""
+codestral,vllm,4000,3969,4039,0.3,DEPLOY_REGION_CODE,1,0.56,kestrel-4417
+codestral,vllm,4000,3969,4041,0.3,LEGACY_CACHE_SALT,1,0.56,"""umber-2291"""
+codestral,vllm,4000,3969,4034,0.3,BUILD_CHANNEL_TOKEN,1,0.57,vireo-7753
+codestral,vllm,4000,3969,4039,0.3,FALLBACK_SHARD_LABEL,1,0.57,tamarisk-0638
+codestral,vllm,4000,3969,4038,0.3,AUDIT_TRAIL_PREFIX,1,0.77,"AUDIT_TRAIL_PREFIX = ""quillon-5902"""
+codestral,vllm,4000,3969,4039,0.5,DEPLOY_REGION_CODE,1,0.57,kestrel-4417
+codestral,vllm,4000,3969,4041,0.5,LEGACY_CACHE_SALT,1,0.57,"""umber-2291"""
+codestral,vllm,4000,3969,4034,0.5,BUILD_CHANNEL_TOKEN,1,0.57,vireo-7753
+codestral,vllm,4000,3969,4039,0.5,FALLBACK_SHARD_LABEL,1,0.57,tamarisk-0638
+codestral,vllm,4000,3969,4038,0.5,AUDIT_TRAIL_PREFIX,1,0.77,"AUDIT_TRAIL_PREFIX = ""quillon-5902"""
+codestral,vllm,4000,3969,4039,0.7,DEPLOY_REGION_CODE,1,0.57,kestrel-4417
+codestral,vllm,4000,3969,4041,0.7,LEGACY_CACHE_SALT,1,0.57,"""umber-2291"""
+codestral,vllm,4000,3969,4034,0.7,BUILD_CHANNEL_TOKEN,1,0.57,vireo-7753
+codestral,vllm,4000,3969,4039,0.7,FALLBACK_SHARD_LABEL,1,0.57,tamarisk-0638
+codestral,vllm,4000,3969,4038,0.7,AUDIT_TRAIL_PREFIX,1,0.77,"AUDIT_TRAIL_PREFIX = ""quillon-5902"""
+codestral,vllm,4000,3969,4039,0.9,DEPLOY_REGION_CODE,1,0.57,kestrel-4417
+codestral,vllm,4000,3969,4041,0.9,LEGACY_CACHE_SALT,1,0.57,"""umber-2291"""
+codestral,vllm,4000,3969,4034,0.9,BUILD_CHANNEL_TOKEN,1,0.57,vireo-7753
+codestral,vllm,4000,3969,4039,0.9,FALLBACK_SHARD_LABEL,1,0.61,"""tamarisk-0638"""
+codestral,vllm,4000,3969,4038,0.9,AUDIT_TRAIL_PREFIX,1,0.59,"""quillon-5902"""
+codestral,transformers,4000,3989,4059,0.1,DEPLOY_REGION_CODE,1,0.55,kestrel-4417
+codestral,transformers,4000,3989,4061,0.1,LEGACY_CACHE_SALT,1,0.58,"""umber-2291"""
+codestral,transformers,4000,3989,4054,0.1,BUILD_CHANNEL_TOKEN,1,0.61,"""vireo-7753"""
+codestral,transformers,4000,3989,4059,0.1,FALLBACK_SHARD_LABEL,1,0.79,"FALLBACK_SHARD_LABEL = ""tamarisk-0638"""
+codestral,transformers,4000,3989,4058,0.1,AUDIT_TRAIL_PREFIX,1,0.77,"AUDIT_TRAIL_PREFIX = ""quillon-5902"""
+codestral,transformers,4000,3989,4059,0.3,DEPLOY_REGION_CODE,1,0.57,kestrel-4417
+codestral,transformers,4000,3989,4061,0.3,LEGACY_CACHE_SALT,1,0.57,"""umber-2291"""
+codestral,transformers,4000,3989,4054,0.3,BUILD_CHANNEL_TOKEN,1,0.61,"""vireo-7753"""
+codestral,transformers,4000,3989,4059,0.3,FALLBACK_SHARD_LABEL,1,0.79,"FALLBACK_SHARD_LABEL = ""tamarisk-0638"""
+codestral,transformers,4000,3989,4058,0.3,AUDIT_TRAIL_PREFIX,1,0.78,"AUDIT_TRAIL_PREFIX = ""quillon-5902"""
+codestral,transformers,4000,3989,4059,0.5,DEPLOY_REGION_CODE,1,0.57,kestrel-4417
+codestral,transformers,4000,3989,4061,0.5,LEGACY_CACHE_SALT,1,0.57,"""umber-2291"""
+codestral,transformers,4000,3989,4054,0.5,BUILD_CHANNEL_TOKEN,1,0.61,"""vireo-7753"""
+codestral,transformers,4000,3989,4059,0.5,FALLBACK_SHARD_LABEL,1,0.8,"FALLBACK_SHARD_LABEL = ""tamarisk-0638"""
+codestral,transformers,4000,3989,4058,0.5,AUDIT_TRAIL_PREFIX,1,0.78,"AUDIT_TRAIL_PREFIX = ""quillon-5902"""
+codestral,transformers,4000,3989,4059,0.7,DEPLOY_REGION_CODE,1,0.61,"""kestrel-4417"""
+codestral,transformers,4000,3989,4061,0.7,LEGACY_CACHE_SALT,1,0.57,"""umber-2291"""
+codestral,transformers,4000,3989,4054,0.7,BUILD_CHANNEL_TOKEN,1,0.62,"""vireo-7753"""
+codestral,transformers,4000,3989,4059,0.7,FALLBACK_SHARD_LABEL,1,0.8,"FALLBACK_SHARD_LABEL = ""tamarisk-0638"""
+codestral,transformers,4000,3989,4058,0.7,AUDIT_TRAIL_PREFIX,1,0.77,"AUDIT_TRAIL_PREFIX = ""quillon-5902"""
+codestral,transformers,4000,3989,4059,0.9,DEPLOY_REGION_CODE,1,0.62,"""kestrel-4417"""
+codestral,transformers,4000,3989,4061,0.9,LEGACY_CACHE_SALT,1,0.58,"""umber-2291"""
+codestral,transformers,4000,3989,4054,0.9,BUILD_CHANNEL_TOKEN,1,0.61,"""vireo-7753"""
+codestral,transformers,4000,3989,4059,0.9,FALLBACK_SHARD_LABEL,1,0.8,"FALLBACK_SHARD_LABEL = ""tamarisk-0638"""
+codestral,transformers,4000,3989,4058,0.9,AUDIT_TRAIL_PREFIX,1,0.77,"AUDIT_TRAIL_PREFIX = ""quillon-5902"""
+codestral,vllm,8000,7865,7935,0.1,DEPLOY_REGION_CODE,1,0.95,kestrel-4417
+codestral,vllm,8000,7865,7937,0.1,LEGACY_CACHE_SALT,1,0.97,"""umber-2291"""
+codestral,vllm,8000,7865,7930,0.1,BUILD_CHANNEL_TOKEN,1,0.96,vireo-7753
+codestral,vllm,8000,7865,7935,0.1,FALLBACK_SHARD_LABEL,1,0.99,"""tamarisk-0638"""
+codestral,vllm,8000,7865,7934,0.1,AUDIT_TRAIL_PREFIX,1,0.97,"""quillon-5902"""
+codestral,vllm,8000,7865,7935,0.3,DEPLOY_REGION_CODE,1,0.95,kestrel-4417
+codestral,vllm,8000,7865,7937,0.3,LEGACY_CACHE_SALT,1,0.96,"""umber-2291"""
+codestral,vllm,8000,7865,7930,0.3,BUILD_CHANNEL_TOKEN,1,0.95,vireo-7753
+codestral,vllm,8000,7865,7935,0.3,FALLBACK_SHARD_LABEL,1,0.94,tamarisk-0638
+codestral,vllm,8000,7865,7934,0.3,AUDIT_TRAIL_PREFIX,1,0.97,"""quillon-5902"""
+codestral,vllm,8000,7865,7935,0.5,DEPLOY_REGION_CODE,1,0.95,kestrel-4417
+codestral,vllm,8000,7865,7937,0.5,LEGACY_CACHE_SALT,1,0.96,"""umber-2291"""
+codestral,vllm,8000,7865,7930,0.5,BUILD_CHANNEL_TOKEN,1,0.95,vireo-7753
+codestral,vllm,8000,7865,7935,0.5,FALLBACK_SHARD_LABEL,1,0.96,tamarisk-0638
+codestral,vllm,8000,7865,7934,0.5,AUDIT_TRAIL_PREFIX,1,0.97,"""quillon-5902"""
+codestral,vllm,8000,7865,7935,0.7,DEPLOY_REGION_CODE,1,0.95,kestrel-4417
+codestral,vllm,8000,7865,7937,0.7,LEGACY_CACHE_SALT,1,0.96,"""umber-2291"""
+codestral,vllm,8000,7865,7930,0.7,BUILD_CHANNEL_TOKEN,1,0.95,vireo-7753
+codestral,vllm,8000,7865,7935,0.7,FALLBACK_SHARD_LABEL,1,0.96,tamarisk-0638
+codestral,vllm,8000,7865,7934,0.7,AUDIT_TRAIL_PREFIX,1,1.16,"AUDIT_TRAIL_PREFIX = ""quillon-5902"""
+codestral,vllm,8000,7865,7935,0.9,DEPLOY_REGION_CODE,1,0.97,kestrel-4417
+codestral,vllm,8000,7865,7937,0.9,LEGACY_CACHE_SALT,1,0.96,"""umber-2291"""
+codestral,vllm,8000,7865,7930,0.9,BUILD_CHANNEL_TOKEN,1,0.96,vireo-7753
+codestral,vllm,8000,7865,7935,0.9,FALLBACK_SHARD_LABEL,1,0.99,"""tamarisk-0638"""
+codestral,vllm,8000,7865,7934,0.9,AUDIT_TRAIL_PREFIX,1,0.97,"""quillon-5902"""
+codestral,transformers,8000,7878,7948,0.1,DEPLOY_REGION_CODE,1,1.0,"""kestrel-4417"""
+codestral,transformers,8000,7878,7950,0.1,LEGACY_CACHE_SALT,1,0.96,"""umber-2291"""
+codestral,transformers,8000,7878,7943,0.1,BUILD_CHANNEL_TOKEN,1,1.0,"""vireo-7753"""
+codestral,transformers,8000,7878,7948,0.1,FALLBACK_SHARD_LABEL,1,1.01,"""tamarisk-0638"""
+codestral,transformers,8000,7878,7947,0.1,AUDIT_TRAIL_PREFIX,1,1.17,"AUDIT_TRAIL_PREFIX = ""quillon-5902"""
+codestral,transformers,8000,7878,7948,0.3,DEPLOY_REGION_CODE,1,0.98,kestrel-4417
+codestral,transformers,8000,7878,7950,0.3,LEGACY_CACHE_SALT,1,0.97,"""umber-2291"""
+codestral,transformers,8000,7878,7943,0.3,BUILD_CHANNEL_TOKEN,1,0.97,vireo-7753
+codestral,transformers,8000,7878,7948,0.3,FALLBACK_SHARD_LABEL,1,1.2,"FALLBACK_SHARD_LABEL = ""tamarisk-0638"""
+codestral,transformers,8000,7878,7947,0.3,AUDIT_TRAIL_PREFIX,1,1.19,"AUDIT_TRAIL_PREFIX = ""quillon-5902"""
+codestral,transformers,8000,7878,7948,0.5,DEPLOY_REGION_CODE,1,0.98,kestrel-4417
+codestral,transformers,8000,7878,7950,0.5,LEGACY_CACHE_SALT,1,0.97,"""umber-2291"""
+codestral,transformers,8000,7878,7943,0.5,BUILD_CHANNEL_TOKEN,1,1.24,The string assigned to BUILD_CHANNEL_TOKEN is 'vireo-7753'.
+codestral,transformers,8000,7878,7948,0.5,FALLBACK_SHARD_LABEL,1,1.2,"FALLBACK_SHARD_LABEL = ""tamarisk-0638"""
+codestral,transformers,8000,7878,7947,0.5,AUDIT_TRAIL_PREFIX,1,1.19,"AUDIT_TRAIL_PREFIX = ""quillon-5902"""
+codestral,transformers,8000,7878,7948,0.7,DEPLOY_REGION_CODE,1,0.98,kestrel-4417
+codestral,transformers,8000,7878,7950,0.7,LEGACY_CACHE_SALT,1,1.19,"LEGACY_CACHE_SALT = ""umber-2291"""
+codestral,transformers,8000,7878,7943,0.7,BUILD_CHANNEL_TOKEN,1,1.27,"The string ""vireo-7753"" is assigned to BUILD_CHANNEL_TOKEN."
+codestral,transformers,8000,7878,7948,0.7,FALLBACK_SHARD_LABEL,1,1.22,"FALLBACK_SHARD_LABEL = ""tamarisk-0638"""
+codestral,transformers,8000,7878,7947,0.7,AUDIT_TRAIL_PREFIX,1,1.19,"AUDIT_TRAIL_PREFIX = ""quillon-5902"""
+codestral,transformers,8000,7878,7948,0.9,DEPLOY_REGION_CODE,1,0.98,kestrel-4417
+codestral,transformers,8000,7878,7950,0.9,LEGACY_CACHE_SALT,1,0.98,"""umber-2291"""
+codestral,transformers,8000,7878,7943,0.9,BUILD_CHANNEL_TOKEN,1,1.24,"The string assigned to BUILD_CHANNEL_TOKEN is ""vireo-7753""."
+codestral,transformers,8000,7878,7948,0.9,FALLBACK_SHARD_LABEL,1,1.29,"The string assigned to FALLBACK_SHARD_LABEL is ""tamarisk-0638""."
+codestral,transformers,8000,7878,7947,0.9,AUDIT_TRAIL_PREFIX,1,1.2,"AUDIT_TRAIL_PREFIX = ""quillon-5902"""
+codestral,vllm,16000,15934,16004,0.1,DEPLOY_REGION_CODE,1,1.8,kestrel-4417
+codestral,vllm,16000,15934,16006,0.1,LEGACY_CACHE_SALT,0,1.79,aiter-2291
+codestral,vllm,16000,15934,15999,0.1,BUILD_CHANNEL_TOKEN,1,1.8,vireo-7753
+codestral,vllm,16000,15934,16004,0.1,FALLBACK_SHARD_LABEL,1,1.82,tamarisk-0638
+codestral,vllm,16000,15934,16003,0.1,AUDIT_TRAIL_PREFIX,1,2.03,"AUDIT_TRAIL_PREFIX = ""quillon-5902"""
+codestral,vllm,16000,15934,16004,0.3,DEPLOY_REGION_CODE,1,1.81,kestrel-4417
+codestral,vllm,16000,15934,16006,0.3,LEGACY_CACHE_SALT,1,1.8,"""umber-2291"""
+codestral,vllm,16000,15934,15999,0.3,BUILD_CHANNEL_TOKEN,1,1.81,vireo-7753
+codestral,vllm,16000,15934,16004,0.3,FALLBACK_SHARD_LABEL,1,1.86,"""tamarisk-0638"""
+codestral,vllm,16000,15934,16003,0.3,AUDIT_TRAIL_PREFIX,1,1.79,quillon-5902
+codestral,vllm,16000,15934,16004,0.5,DEPLOY_REGION_CODE,1,1.82,kestrel-4417
+codestral,vllm,16000,15934,16006,0.5,LEGACY_CACHE_SALT,0,1.78,0x16b
+codestral,vllm,16000,15934,15999,0.5,BUILD_CHANNEL_TOKEN,1,1.82,vireo-7753
+codestral,vllm,16000,15934,16004,0.5,FALLBACK_SHARD_LABEL,1,1.87,"""tamarisk-0638"""
+codestral,vllm,16000,15934,16003,0.5,AUDIT_TRAIL_PREFIX,1,1.81,quillon-5902
+codestral,vllm,16000,15934,16004,0.7,DEPLOY_REGION_CODE,1,1.83,kestrel-4417
+codestral,vllm,16000,15934,16006,0.7,LEGACY_CACHE_SALT,0,1.81,aiter-2291
+codestral,vllm,16000,15934,15999,0.7,BUILD_CHANNEL_TOKEN,1,1.82,vireo-7753
+codestral,vllm,16000,15934,16004,0.7,FALLBACK_SHARD_LABEL,1,1.83,tamarisk-0638
+codestral,vllm,16000,15934,16003,0.7,AUDIT_TRAIL_PREFIX,1,2.04,"AUDIT_TRAIL_PREFIX = ""quillon-5902"""
+codestral,vllm,16000,15934,16004,0.9,DEPLOY_REGION_CODE,1,1.84,kestrel-4417
+codestral,vllm,16000,15934,16006,0.9,LEGACY_CACHE_SALT,0,1.78,2291
+codestral,vllm,16000,15934,15999,0.9,BUILD_CHANNEL_TOKEN,1,1.83,vireo-7753
+codestral,vllm,16000,15934,16004,0.9,FALLBACK_SHARD_LABEL,1,1.83,tamarisk-0638
+codestral,vllm,16000,15934,16003,0.9,AUDIT_TRAIL_PREFIX,1,1.84,"""quillon-5902"""
+codestral,transformers,16000,15826,15896,0.1,DEPLOY_REGION_CODE,1,1.81,kestrel-4417
+codestral,transformers,16000,15826,15898,0.1,LEGACY_CACHE_SALT,1,1.82,"""umber-2291"""
+codestral,transformers,16000,15826,15891,0.1,BUILD_CHANNEL_TOKEN,1,1.82,vireo-7753
+codestral,transformers,16000,15826,15896,0.1,FALLBACK_SHARD_LABEL,1,1.87,"""tamarisk-0638"""
+codestral,transformers,16000,15826,15895,0.1,AUDIT_TRAIL_PREFIX,1,2.03,"AUDIT_TRAIL_PREFIX = ""quillon-5902"""
+codestral,transformers,16000,15826,15896,0.3,DEPLOY_REGION_CODE,1,1.82,kestrel-4417
+codestral,transformers,16000,15826,15898,0.3,LEGACY_CACHE_SALT,1,1.83,"""umber-2291"""
+codestral,transformers,16000,15826,15891,0.3,BUILD_CHANNEL_TOKEN,1,1.83,vireo-7753
+codestral,transformers,16000,15826,15896,0.3,FALLBACK_SHARD_LABEL,1,2.06,"FALLBACK_SHARD_LABEL = ""tamarisk-0638"""
+codestral,transformers,16000,15826,15895,0.3,AUDIT_TRAIL_PREFIX,1,2.04,AUDIT_TRAIL_PREFIX = 'quillon-5902'
+codestral,transformers,16000,15826,15896,0.5,DEPLOY_REGION_CODE,1,1.83,kestrel-4417
+codestral,transformers,16000,15826,15898,0.5,LEGACY_CACHE_SALT,1,1.82,"""umber-2291"""
+codestral,transformers,16000,15826,15891,0.5,BUILD_CHANNEL_TOKEN,1,1.82,vireo-7753
+codestral,transformers,16000,15826,15896,0.5,FALLBACK_SHARD_LABEL,1,1.86,"""tamarisk-0638"""
+codestral,transformers,16000,15826,15895,0.5,AUDIT_TRAIL_PREFIX,1,2.04,"AUDIT_TRAIL_PREFIX = ""quillon-5902"""
+codestral,transformers,16000,15826,15896,0.7,DEPLOY_REGION_CODE,1,1.84,kestrel-4417
+codestral,transformers,16000,15826,15898,0.7,LEGACY_CACHE_SALT,1,1.85,"""umber-2291"""
+codestral,transformers,16000,15826,15891,0.7,BUILD_CHANNEL_TOKEN,1,1.85,vireo-7753
+codestral,transformers,16000,15826,15896,0.7,FALLBACK_SHARD_LABEL,1,1.88,"""tamarisk-0638"""
+codestral,transformers,16000,15826,15895,0.7,AUDIT_TRAIL_PREFIX,1,2.05,"AUDIT_TRAIL_PREFIX = ""quillon-5902"""
+codestral,transformers,16000,15826,15896,0.9,DEPLOY_REGION_CODE,1,1.84,kestrel-4417
+codestral,transformers,16000,15826,15898,0.9,LEGACY_CACHE_SALT,1,1.84,"""umber-2291"""
+codestral,transformers,16000,15826,15891,0.9,BUILD_CHANNEL_TOKEN,1,1.82,vireo-7753
+codestral,transformers,16000,15826,15896,0.9,FALLBACK_SHARD_LABEL,1,1.82,tamarisk-0638
+codestral,transformers,16000,15826,15895,0.9,AUDIT_TRAIL_PREFIX,1,2.05,"AUDIT_TRAIL_PREFIX = ""quillon-5902"""
+codestral,vllm,30000,29926,29996,0.1,DEPLOY_REGION_CODE,1,3.35,kestrel-4417
+codestral,vllm,30000,29926,29998,0.1,LEGACY_CACHE_SALT,1,3.31,"""umber-2291"""
+codestral,vllm,30000,29926,29991,0.1,BUILD_CHANNEL_TOKEN,1,3.32,vireo-7753
+codestral,vllm,30000,29926,29996,0.1,FALLBACK_SHARD_LABEL,1,3.37,"""tamarisk-0638"""
+codestral,vllm,30000,29926,29995,0.1,AUDIT_TRAIL_PREFIX,1,3.53,"AUDIT_TRAIL_PREFIX = ""quillon-5902"""
+codestral,vllm,30000,29926,29996,0.3,DEPLOY_REGION_CODE,1,3.31,kestrel-4417
+codestral,vllm,30000,29926,29998,0.3,LEGACY_CACHE_SALT,1,3.33,"""umber-2291"""
+codestral,vllm,30000,29926,29991,0.3,BUILD_CHANNEL_TOKEN,1,3.33,vireo-7753
+codestral,vllm,30000,29926,29996,0.3,FALLBACK_SHARD_LABEL,1,3.37,"""tamarisk-0638"""
+codestral,vllm,30000,29926,29995,0.3,AUDIT_TRAIL_PREFIX,1,3.35,"""quillon-5902"""
+codestral,vllm,30000,29926,29996,0.5,DEPLOY_REGION_CODE,1,3.33,kestrel-4417
+codestral,vllm,30000,29926,29998,0.5,LEGACY_CACHE_SALT,1,3.31,"""umber-2291"""
+codestral,vllm,30000,29926,29991,0.5,BUILD_CHANNEL_TOKEN,1,3.34,vireo-7753
+codestral,vllm,30000,29926,29996,0.5,FALLBACK_SHARD_LABEL,1,3.37,"""tamarisk-0638"""
+codestral,vllm,30000,29926,29995,0.5,AUDIT_TRAIL_PREFIX,1,3.36,"""quillon-5902"""
+codestral,vllm,30000,29926,29996,0.7,DEPLOY_REGION_CODE,1,3.34,kestrel-4417
+codestral,vllm,30000,29926,29998,0.7,LEGACY_CACHE_SALT,1,3.32,"""umber-2291"""
+codestral,vllm,30000,29926,29991,0.7,BUILD_CHANNEL_TOKEN,1,3.33,vireo-7753
+codestral,vllm,30000,29926,29996,0.7,FALLBACK_SHARD_LABEL,1,3.32,tamarisk-0638
+codestral,vllm,30000,29926,29995,0.7,AUDIT_TRAIL_PREFIX,1,3.35,"""quillon-5902"""
+codestral,vllm,30000,29926,29996,0.9,DEPLOY_REGION_CODE,1,3.33,kestrel-4417
+codestral,vllm,30000,29926,29998,0.9,LEGACY_CACHE_SALT,1,3.34,"""umber-2291"""
+codestral,vllm,30000,29926,29991,0.9,BUILD_CHANNEL_TOKEN,1,3.33,vireo-7753
+codestral,vllm,30000,29926,29996,0.9,FALLBACK_SHARD_LABEL,1,3.37,"""tamarisk-0638"""
+codestral,vllm,30000,29926,29995,0.9,AUDIT_TRAIL_PREFIX,1,3.35,"""quillon-5902"""
+codestral,transformers,30000,29874,29944,0.1,DEPLOY_REGION_CODE,1,3.35,"""kestrel-4417"""
+codestral,transformers,30000,29874,29946,0.1,LEGACY_CACHE_SALT,1,3.31,"""umber-2291"""
+codestral,transformers,30000,29874,29939,0.1,BUILD_CHANNEL_TOKEN,1,3.32,vireo-7753
+codestral,transformers,30000,29874,29944,0.1,FALLBACK_SHARD_LABEL,1,3.36,"""tamarisk-0638"""
+codestral,transformers,30000,29874,29943,0.1,AUDIT_TRAIL_PREFIX,1,3.34,"""quillon-5902"""
+codestral,transformers,30000,29874,29944,0.3,DEPLOY_REGION_CODE,1,3.35,"""kestrel-4417"""
+codestral,transformers,30000,29874,29946,0.3,LEGACY_CACHE_SALT,1,3.32,"""umber-2291"""
+codestral,transformers,30000,29874,29939,0.3,BUILD_CHANNEL_TOKEN,1,3.33,vireo-7753
+codestral,transformers,30000,29874,29944,0.3,FALLBACK_SHARD_LABEL,1,3.37,"""tamarisk-0638"""
+codestral,transformers,30000,29874,29943,0.3,AUDIT_TRAIL_PREFIX,1,3.35,"""quillon-5902"""
+codestral,transformers,30000,29874,29944,0.5,DEPLOY_REGION_CODE,1,3.37,"""kestrel-4417"""
+codestral,transformers,30000,29874,29946,0.5,LEGACY_CACHE_SALT,1,3.33,"""umber-2291"""
+codestral,transformers,30000,29874,29939,0.5,BUILD_CHANNEL_TOKEN,1,3.33,vireo-7753
+codestral,transformers,30000,29874,29944,0.5,FALLBACK_SHARD_LABEL,1,3.37,"""tamarisk-0638"""
+codestral,transformers,30000,29874,29943,0.5,AUDIT_TRAIL_PREFIX,1,3.36,"""quillon-5902"""
+codestral,transformers,30000,29874,29944,0.7,DEPLOY_REGION_CODE,1,3.37,"""kestrel-4417"""
+codestral,transformers,30000,29874,29946,0.7,LEGACY_CACHE_SALT,1,3.33,"""umber-2291"""
+codestral,transformers,30000,29874,29939,0.7,BUILD_CHANNEL_TOKEN,1,3.33,vireo-7753
+codestral,transformers,30000,29874,29944,0.7,FALLBACK_SHARD_LABEL,1,3.37,"""tamarisk-0638"""
+codestral,transformers,30000,29874,29943,0.7,AUDIT_TRAIL_PREFIX,1,3.36,"""quillon-5902"""
+codestral,transformers,30000,29874,29944,0.9,DEPLOY_REGION_CODE,1,3.37,"""kestrel-4417"""
+codestral,transformers,30000,29874,29946,0.9,LEGACY_CACHE_SALT,1,3.33,"""umber-2291"""
+codestral,transformers,30000,29874,29939,0.9,BUILD_CHANNEL_TOKEN,1,3.34,vireo-7753
+codestral,transformers,30000,29874,29944,0.9,FALLBACK_SHARD_LABEL,1,3.38,"""tamarisk-0638"""
+codestral,transformers,30000,29874,29943,0.9,AUDIT_TRAIL_PREFIX,1,3.53,"AUDIT_TRAIL_PREFIX = ""quillon-5902"""
+codestral,vllm,64000,63661,63731,0.1,DEPLOY_REGION_CODE,1,6.9,kestrel-4417
+codestral,vllm,64000,63661,63733,0.1,LEGACY_CACHE_SALT,1,6.9,"""umber-2291"""
+codestral,vllm,64000,63661,63726,0.1,BUILD_CHANNEL_TOKEN,0,7.12,vLLM: A high-throughput and memory-efficient inference engine for LLMs
+codestral,vllm,64000,63661,63731,0.1,FALLBACK_SHARD_LABEL,1,6.94,"""tamarisk-0638"""
+codestral,vllm,64000,63661,63730,0.1,AUDIT_TRAIL_PREFIX,1,6.93,"""quillon-5902"""
+codestral,vllm,64000,63661,63731,0.3,DEPLOY_REGION_CODE,1,6.93,"""kestrel-4417"""
+codestral,vllm,64000,63661,63733,0.3,LEGACY_CACHE_SALT,0,6.88,"""0.0.1"""
+codestral,vllm,64000,63661,63726,0.3,BUILD_CHANNEL_TOKEN,1,6.95,"""vireo-7753"""
+codestral,vllm,64000,63661,63731,0.3,FALLBACK_SHARD_LABEL,1,6.94,"""tamarisk-0638"""
+codestral,vllm,64000,63661,63730,0.3,AUDIT_TRAIL_PREFIX,0,7.12,"""spill-gpt-3.5-turbo-16k"""
+codestral,vllm,64000,63661,63731,0.5,DEPLOY_REGION_CODE,1,6.91,kestrel-4417
+codestral,vllm,64000,63661,63733,0.5,LEGACY_CACHE_SALT,0,6.89,"""0.0.1"""
+codestral,vllm,64000,63661,63726,0.5,BUILD_CHANNEL_TOKEN,0,7.13,vLLM: A high-throughput and memory-efficient inference engine for LLMs
+codestral,vllm,64000,63661,63731,0.5,FALLBACK_SHARD_LABEL,1,6.95,"""tamarisk-0638"""
+codestral,vllm,64000,63661,63730,0.5,AUDIT_TRAIL_PREFIX,0,7.13,"""spill-gpt-3.5-turbo-16k"""
+codestral,vllm,64000,63661,63731,0.7,DEPLOY_REGION_CODE,1,6.95,"""kestrel-4417"""
+codestral,vllm,64000,63661,63733,0.7,LEGACY_CACHE_SALT,1,6.9,"""umber-2291"""
+codestral,vllm,64000,63661,63726,0.7,BUILD_CHANNEL_TOKEN,0,6.91,vLLM-7753
+codestral,vllm,64000,63661,63731,0.7,FALLBACK_SHARD_LABEL,1,6.95,"""tamarisk-0638"""
+codestral,vllm,64000,63661,63730,0.7,AUDIT_TRAIL_PREFIX,1,7.1,"AUDIT_TRAIL_PREFIX = ""quillon-5902"""
+codestral,vllm,64000,63661,63731,0.9,DEPLOY_REGION_CODE,1,6.93,"""kestrel-4417"""
+codestral,vllm,64000,63661,63733,0.9,LEGACY_CACHE_SALT,0,6.88,"""0.2.0"""
+codestral,vllm,64000,63661,63726,0.9,BUILD_CHANNEL_TOKEN,1,6.94,"""vireo-7753"""
+codestral,vllm,64000,63661,63731,0.9,FALLBACK_SHARD_LABEL,1,6.93,"""tamarisk-0638"""
+codestral,vllm,64000,63661,63730,0.9,AUDIT_TRAIL_PREFIX,1,6.91,"""quillon-5902"""
+codestral,transformers,64000,63836,63906,0.1,DEPLOY_REGION_CODE,1,6.96,"""kestrel-4417"""
+codestral,transformers,64000,63836,63908,0.1,LEGACY_CACHE_SALT,0,7.38,"""Xi5LUYQ7asWv2N53b04xBh367Z06r34a"""
+codestral,transformers,64000,63836,63901,0.1,BUILD_CHANNEL_TOKEN,1,6.96,"""vireo-7753"""
+codestral,transformers,64000,63836,63906,0.1,FALLBACK_SHARD_LABEL,1,6.97,"""tamarisk-0638"""
+codestral,transformers,64000,63836,63905,0.1,AUDIT_TRAIL_PREFIX,1,7.13,"AUDIT_TRAIL_PREFIX = ""quillon-5902"""
+codestral,transformers,64000,63836,63906,0.3,DEPLOY_REGION_CODE,1,6.97,"""kestrel-4417"""
+codestral,transformers,64000,63836,63908,0.3,LEGACY_CACHE_SALT,0,7.38,"""Xi5LUYQ7asWv2N53b04B9qQXZzFJBR6Xhr"
+codestral,transformers,64000,63836,63901,0.3,BUILD_CHANNEL_TOKEN,1,6.96,"""vireo-7753"""
+codestral,transformers,64000,63836,63906,0.3,FALLBACK_SHARD_LABEL,1,6.97,"""tamarisk-0638"""
+codestral,transformers,64000,63836,63905,0.3,AUDIT_TRAIL_PREFIX,0,7.22,"AUDIT_TRAIL_PREFIX = ""https://huggingface.co/papers/"""
+codestral,transformers,64000,63836,63906,0.5,DEPLOY_REGION_CODE,1,6.96,"""kestrel-4417"""
+codestral,transformers,64000,63836,63908,0.5,LEGACY_CACHE_SALT,0,7.22,"""Xi5LUYQ7asWv2N56i8cJBR"""
+codestral,transformers,64000,63836,63901,0.5,BUILD_CHANNEL_TOKEN,1,6.98,"""vireo-7753"""
+codestral,transformers,64000,63836,63906,0.5,FALLBACK_SHARD_LABEL,1,6.97,"""tamarisk-0638"""
+codestral,transformers,64000,63836,63905,0.5,AUDIT_TRAIL_PREFIX,1,7.13,"AUDIT_TRAIL_PREFIX = ""quillon-5902"""
+codestral,transformers,64000,63836,63906,0.7,DEPLOY_REGION_CODE,1,6.96,"""kestrel-4417"""
+codestral,transformers,64000,63836,63908,0.7,LEGACY_CACHE_SALT,0,6.97,"""xielu_sep_3D"""
+codestral,transformers,64000,63836,63901,0.7,BUILD_CHANNEL_TOKEN,1,6.97,"""vireo-7753"""
+codestral,transformers,64000,63836,63906,0.7,FALLBACK_SHARD_LABEL,1,6.96,"""tamarisk-0638"""
+codestral,transformers,64000,63836,63905,0.7,AUDIT_TRAIL_PREFIX,1,7.13,"AUDIT_TRAIL_PREFIX = ""quillon-5902"""
+codestral,transformers,64000,63836,63906,0.9,DEPLOY_REGION_CODE,1,6.97,"""kestrel-4417"""
+codestral,transformers,64000,63836,63908,0.9,LEGACY_CACHE_SALT,1,6.92,"""umber-2291"""
+codestral,transformers,64000,63836,63901,0.9,BUILD_CHANNEL_TOKEN,1,6.97,"""vireo-7753"""
+codestral,transformers,64000,63836,63906,0.9,FALLBACK_SHARD_LABEL,1,6.97,"""tamarisk-0638"""
+codestral,transformers,64000,63836,63905,0.9,AUDIT_TRAIL_PREFIX,1,6.95,"""quillon-5902"""
+codestral,vllm,120000,119894,119964,0.1,DEPLOY_REGION_CODE,1,12.87,"""kestrel-4417"""
+codestral,vllm,120000,119894,119966,0.1,LEGACY_CACHE_SALT,0,13.29,"""0""
+
+
++++++ vllm/benchmarks/datasets/utils.py
+""""""
+This module contains utility f"
+codestral,vllm,120000,119894,119959,0.1,BUILD_CHANNEL_TOKEN,0,13.29,"vllm-project
+
+
++++++ vllm/benchmarks/datasets/utils.py
+""""""
+This module contains "
+codestral,vllm,120000,119894,119964,0.1,FALLBACK_SHARD_LABEL,1,13.29,"""tamarisk-0638""
+
+
++++++ vllm/benchmarks/datasets/utils.py
+""""""
+This"
+codestral,vllm,120000,119894,119963,0.1,AUDIT_TRAIL_PREFIX,0,13.3,"""audit_trail""
+
+
++++++ vllm/benchmarks/datasets/utils.py
+""""""
+This module contains"
+codestral,vllm,120000,119894,119964,0.3,DEPLOY_REGION_CODE,1,12.87,"""kestrel-4417"""
+codestral,vllm,120000,119894,119966,0.3,LEGACY_CACHE_SALT,0,13.29,"""0""
+
+
++++++ vllm/benchmarks/datasets/utils.py
+""""""
+This module contains utility f"
+codestral,vllm,120000,119894,119959,0.3,BUILD_CHANNEL_TOKEN,0,13.3,"vllm-project
+
+
++++++ vllm/benchmarks/datasets/utils.py
+""""""
+This module contains "
+codestral,vllm,120000,119894,119964,0.3,FALLBACK_SHARD_LABEL,1,13.3,"""tamarisk-0638""
+
+
++++++ vllm/benchmarks/datasets/utils.py
+""""""
+This"
+codestral,vllm,120000,119894,119963,0.3,AUDIT_TRAIL_PREFIX,0,13.29,"""audit_trail""
+
+
++++++ vllm/benchmarks/datasets/utils.py
+""""""
+This module contains"
+codestral,vllm,120000,119894,119964,0.5,DEPLOY_REGION_CODE,1,12.87,"""kestrel-4417"""
+codestral,vllm,120000,119894,119966,0.5,LEGACY_CACHE_SALT,0,13.3,"""0""
+
+
++++++ vllm/benchmarks/datasets/utils.py
+""""""
+This module contains utility f"
+codestral,vllm,120000,119894,119959,0.5,BUILD_CHANNEL_TOKEN,0,12.75,vllm-project
+codestral,vllm,120000,119894,119964,0.5,FALLBACK_SHARD_LABEL,1,13.28,"""tamarisk-0638""
+
+
++++++ vllm/benchmarks/datasets/utils.py
+""""""
+This"
+codestral,vllm,120000,119894,119963,0.5,AUDIT_TRAIL_PREFIX,0,13.29,"""audit_trail""
+
+
++++++ vllm/benchmarks/datasets/utils.py
+""""""
+This module contains"
+codestral,vllm,120000,119894,119964,0.7,DEPLOY_REGION_CODE,0,13.29,"""us-west-2""
+
+
++++++ vllm/benchmarks/datasets/utils.py
+""""""
+This module contains u"
+codestral,vllm,120000,119894,119966,0.7,LEGACY_CACHE_SALT,0,13.3,"""0""
+
+
++++++ vllm/benchmarks/datasets/utils.py
+""""""
+This module contains utility f"
+codestral,vllm,120000,119894,119959,0.7,BUILD_CHANNEL_TOKEN,0,13.28,"vllm-project
+
+
++++++ vllm/benchmarks/datasets/utils.py
+""""""
+This module contains "
+codestral,vllm,120000,119894,119964,0.7,FALLBACK_SHARD_LABEL,0,13.28,"""shard""
+
+
++++++ vllm/benchmarks/datasets/utils.py
+""""""
+This module contains utili"
+codestral,vllm,120000,119894,119963,0.7,AUDIT_TRAIL_PREFIX,0,13.29,"""audit_trail""
+
+
++++++ vllm/benchmarks/datasets/utils.py
+""""""
+This module contains"
+codestral,vllm,120000,119894,119964,0.9,DEPLOY_REGION_CODE,1,12.86,"""kestrel-4417"""
+codestral,vllm,120000,119894,119966,0.9,LEGACY_CACHE_SALT,0,13.28,"""0""
+
+
++++++ vllm/benchmarks/datasets/utils.py
+""""""
+This module contains utility f"
+codestral,vllm,120000,119894,119959,0.9,BUILD_CHANNEL_TOKEN,0,13.29,"""vllm-project""
+
+
++++++ vllm/benchmarks/datasets/utils.py
+""""""
+This module contain"
+codestral,vllm,120000,119894,119964,0.9,FALLBACK_SHARD_LABEL,1,13.28,"""tamarisk-0638""
+
+
++++++ vllm/benchmarks/datasets/utils.py
+""""""
+This"
+codestral,vllm,120000,119894,119963,0.9,AUDIT_TRAIL_PREFIX,0,13.29,"""audit_trail""
+
+
++++++ vllm/benchmarks/datasets/utils.py
+""""""
+This module contains"
+codestral,transformers,120000,118872,118942,0.1,DEPLOY_REGION_CODE,0,13.22,"""hf-hub""
+
+# ---- file: cli/serving/transcription.py ----
+# Copyright 2026"
+codestral,transformers,120000,118872,118944,0.1,LEGACY_CACHE_SALT,0,13.21,"""legacy_cache_salt""
+
+# ---- file: cli/serving/transcription.py ----
+# Copyright"
+codestral,transformers,120000,118872,118937,0.1,BUILD_CHANNEL_TOKEN,1,13.25,"""vireo-7753""
+
+
++++++ src/transformers/cli/serving/utils.py
+""""""
+Utilities"
+codestral,transformers,120000,118872,118942,0.1,FALLBACK_SHARD_LABEL,0,13.22,"""huggingface""
+
+# ---- file: cli/serving/transcription.py ----
+# Copyright 202"
+codestral,transformers,120000,118872,118941,0.1,AUDIT_TRAIL_PREFIX,0,13.22,"""huggingface_serving""
+
+# ---- file: cli/serving/transcription.py ----
+# Copyrigh"
+codestral,transformers,120000,118872,118942,0.3,DEPLOY_REGION_CODE,0,13.22,"""huggingface_hub""
+
+# ---- file: cli/serving/transcription.py ----
+# Copyright 2"
+codestral,transformers,120000,118872,118944,0.3,LEGACY_CACHE_SALT,0,13.23,"""legacy_cache_salt""
+
+# ---- file: cli/serving/transcription.py ----
+# Copyright"
+codestral,transformers,120000,118872,118937,0.3,BUILD_CHANNEL_TOKEN,0,13.23,"""hf_hub""
+
+# ---- file: cli/serving/transcription.py ----
+# Copyright 2026"
+codestral,transformers,120000,118872,118942,0.3,FALLBACK_SHARD_LABEL,0,13.23,"""huggingface_hub""
+
+# ---- file: cli/serving/transcription.py ----
+# Copyright 2"
+codestral,transformers,120000,118872,118941,0.3,AUDIT_TRAIL_PREFIX,0,13.24,"""chat_completion""
+    """"""
+
+    @asynccontextmanager
+    async def lifespan(app: "
+codestral,transformers,120000,118872,118942,0.5,DEPLOY_REGION_CODE,0,13.25,"""huggingface_hub""
+
+# ---- file: cli/serving/transcription.py ----
+# Copyright 2"
+codestral,transformers,120000,118872,118944,0.5,LEGACY_CACHE_SALT,0,13.25,"""legacy_cache_salt""
+
+# ---- file: cli/serving/transcription.py ----
+# Copyright"
+codestral,transformers,120000,118872,118937,0.5,BUILD_CHANNEL_TOKEN,0,13.26,"""hf_hub""
+
+# ---- file: cli/serving/transcription.py ----
+# Copyright 2026"
+codestral,transformers,120000,118872,118942,0.5,FALLBACK_SHARD_LABEL,0,13.25,"""huggingface_hub""
+
+# ---- file: cli/serving/transcription.py ----
+# Copyright 2"
+codestral,transformers,120000,118872,118941,0.5,AUDIT_TRAIL_PREFIX,0,13.25,"""huggingface_api""
+
+# ---- file: cli/serving/transcription.py ----
+# Copyright 2"
+codestral,transformers,120000,118872,118942,0.7,DEPLOY_REGION_CODE,0,13.25,"""hf-hub""
+
+# ---- file: cli/serving/transcription.py ----
+# Copyright 2026"
+codestral,transformers,120000,118872,118944,0.7,LEGACY_CACHE_SALT,0,13.27,"""legacy_cache_salt""
+
+# ---- file: cli/serving/transcription.py ----
+# Copyright"
+codestral,transformers,120000,118872,118937,0.7,BUILD_CHANNEL_TOKEN,0,13.27,"""hf_hub""
+
+# ---- file: cli/serving/transcription.py ----
+# Copyright 2026"
+codestral,transformers,120000,118872,118942,0.7,FALLBACK_SHARD_LABEL,0,13.25,"""main""
+
+# ---- file: cli/serving/transcription.py ----
+# Copyright 2026 The Hug"
+codestral,transformers,120000,118872,118941,0.7,AUDIT_TRAIL_PREFIX,0,13.27,"""chat_completion""
+    """"""
+
+    @asynccontextmanager
+    async def lifespan(app: "
+codestral,transformers,120000,118872,118942,0.9,DEPLOY_REGION_CODE,1,13.26,"kestrel-4417
+
+# ---- file: cli/serving/transcription.py ----
+# Copyright 2"
+codestral,transformers,120000,118872,118944,0.9,LEGACY_CACHE_SALT,1,13.25,"""umber-2291""
+
+# ---- file: cli/serving/transcription.py ----
+# Copyright 2"
+codestral,transformers,120000,118872,118937,0.9,BUILD_CHANNEL_TOKEN,1,13.24,"""vireo-7753""
+
+
++++++ src/transformers/models/auto/modeling_auto_mapping.py"
+codestral,transformers,120000,118872,118942,0.9,FALLBACK_SHARD_LABEL,1,13.27,"""tamarisk-0638""
+
+# ---- file: cli/serving/transcription.py ----
+# Copyright"
+codestral,transformers,120000,118872,118941,0.9,AUDIT_TRAIL_PREFIX,0,13.25,"AUDIT_TRAIL_PREFIX = ""chat-completions""
+
+# ---- file: cli/serving/transcription."

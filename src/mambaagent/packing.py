@@ -11,6 +11,11 @@ Excerpts come last on purpose. The RQ4 pilot (journal §16.6) measured roughly
 4 ES points lost per extra snippet, so the packer never pads with marginal
 context; it is also why ``top_k`` defaults low.
 
+In region and function mode (repository-level repair) item 2 is a set of
+numbered editable regions -- retrieved spans of library code -- instead of
+whole files, and everything else is unchanged. The two modes pack identical
+context and differ only in the system prompt and the output format.
+
 History has two modes, both used by RQ5:
 
 ``last`` (default)
@@ -47,7 +52,17 @@ from dataclasses import dataclass, field
 from typing import Literal
 
 from .chunking import language_for
-from .prompts import FENCE_LANG, SYSTEM_PROMPT, code_block, output_format
+from .edits import Region
+from .prompts import (
+    FENCE_LANG,
+    SYSTEM_PROMPT,
+    SYSTEM_PROMPT_FUNCTIONS,
+    SYSTEM_PROMPT_REGIONS,
+    code_block,
+    function_format,
+    output_format,
+    region_format,
+)
 from .retrieval import Hit
 from .tokens import TokenCounter
 
@@ -79,6 +94,11 @@ class PackedPrompt:
     dropped: list[str] = field(default_factory=list)
     sections: dict[str, int] = field(default_factory=dict)
     history_full: int = 0  # earlier attempts shown in full (the rest summarised)
+    regions: list[Region] = field(default_factory=list)  # region mode: what may be rewritten
+
+
+def _overlaps(chunk_path: str, start: int, end: int, regions: list[Region]) -> bool:
+    return any(r.path == chunk_path and not (end < r.start or start > r.end) for r in regions)
 
 
 class PromptPacker:
@@ -104,7 +124,10 @@ class PromptPacker:
         return self.budget - self.max_new_tokens - TEMPLATE_OVERHEAD
 
     def pack(self, task: str, hits: list[Hit], editable: dict[str, str],
-             history: list[Feedback] | None = None) -> PackedPrompt:
+             history: list[Feedback] | None = None,
+             regions: list[Region] | None = None, unit: str = "region") -> PackedPrompt:
+        if regions is not None:
+            return self._pack_regions(task, hits, regions, history or [], unit)
         count = self.counter.count
         history = history or []
 
@@ -184,6 +207,108 @@ class PromptPacker:
             history_full=n_full,
         )
 
+    # ---------------------------------------------------------------- regions
+
+    def _pack_regions(self, task: str, hits: list[Hit], regions: list[Region],
+                      history: list[Feedback], unit: str = "region") -> PackedPrompt:
+        """Region mode: numbered editable spans instead of whole files.
+
+        Same priorities as whole files -- instructions, then what may be edited,
+        then feedback, then read-only excerpts -- but the editable unit is a
+        retrieved span, so a bug in a 5,000-line file costs the prompt one
+        region rather than the whole file. Regions keep the numbers the agent
+        gave them: a number means the same code on every turn of a task, since
+        the previous answer is replayed in the retry prompt. A region that does
+        not fit is dropped and its number is not reused.
+        """
+        count = self.counter.count
+        lang = FENCE_LANG.get(language_for(regions[0].path) if regions else
+                              (hits[0].chunk.language if hits else ""), "")
+        if unit not in ("region", "function"):
+            raise ValueError(f"unknown span unit: {unit}")
+        system = SYSTEM_PROMPT_FUNCTIONS if unit == "function" else SYSTEM_PROMPT_REGIONS
+        instructions = function_format if unit == "function" else region_format
+
+        def fmt_block(rs: list[Region]) -> str:
+            return f"## Output format\n{instructions(lang, [r.rid for r in rs])}"
+
+        def region_block(r: Region) -> str:
+            return (f"### [{r.rid}] {r.path}  lines {r.start}-{r.end}  (EDITABLE)\n"
+                    f"{code_block(r.text, language_for(r.path))}")
+
+        task_block = f"## Task\n{task.strip()}"
+        sections = {"system": count(system), "task": count(task_block),
+                    "format": count(fmt_block(regions))}
+        used = sum(sections.values())
+        if used > self.available:
+            raise PromptBudgetError(
+                f"task and instructions alone need {used} tokens; budget allows {self.available}"
+            )
+
+        fitted: list[Region] = []
+        dropped: list[str] = []
+        before = used
+        for r in regions:
+            n = count(region_block(r))
+            if used + n <= self.available:
+                fitted.append(r)
+                used += n
+            else:
+                dropped.append(f"{r.id} (editable, {n} tokens)")
+        if regions and not fitted:
+            raise PromptBudgetError(
+                f"no editable region fits the budget ({', '.join(dropped)}); raise --budget"
+            )
+        shown = fitted
+        blocks = [region_block(r) for r in shown]
+        used = before + sum(count(b) for b in blocks)
+        sections["editable"] = used - before
+        final_fmt = fmt_block(shown)
+        used += count(final_fmt) - sections["format"]
+        sections["format"] = count(final_fmt)
+
+        feedback_block, n_full = "", 0
+        if history and self.feedback != "none":
+            feedback_block, n_full = self._feedback(history, self.available - used,
+                                                    unit="regions")
+            sections["feedback"] = count(feedback_block)
+            used += sections["feedback"]
+
+        excerpt_blocks: list[str] = []
+        excerpt_ids: list[str] = []
+        before = used
+        for hit in hits:
+            ch = hit.chunk
+            if _overlaps(ch.path, ch.start_line, ch.end_line, shown):
+                continue  # already present as an editable region
+            head = f"### {ch.path}  lines {ch.start_line}-{ch.end_line}  (read-only excerpt)"
+            block = f"{head}\n{code_block(ch.text, ch.language)}"
+            n = count(block)
+            if used + n <= self.available:
+                excerpt_blocks.append(block)
+                excerpt_ids.append(ch.id)
+                used += n
+            else:
+                dropped.append(ch.id)
+        sections["excerpts"] = used - before
+
+        parts = []
+        if excerpt_blocks:
+            parts.append("## Repository context\n\n" + "\n\n".join(excerpt_blocks))
+        if blocks:
+            parts.append("## Editable regions\n\n" + "\n\n".join(blocks))
+        if feedback_block:
+            parts.append(feedback_block)
+        parts += [task_block, final_fmt]
+        user = "\n\n".join(parts)
+
+        return PackedPrompt(
+            system=system, user=user,
+            tokens=count(system) + count(user),
+            editable=list(dict.fromkeys(r.path for r in shown)), excerpts=excerpt_ids,
+            dropped=dropped, sections=sections, history_full=n_full, regions=shown,
+        )
+
     # ---------------------------------------------------------------- feedback
 
     def _attempt_block(self, fb: Feedback, heading: str) -> str:
@@ -196,7 +321,8 @@ class PromptPacker:
         parts += ["\n#### Why it failed", code_block(output or fb.summary)]
         return "\n".join(parts)
 
-    def _feedback(self, history: list[Feedback], room: int) -> tuple[str, int]:
+    def _feedback(self, history: list[Feedback], room: int,
+                  unit: str = "files") -> tuple[str, int]:
         """Render history within ``room`` tokens; returns (text, attempts shown in full).
 
         Newest attempts get full blocks first. Anything that does not fit is
@@ -204,7 +330,7 @@ class PromptPacker:
         exceeds the budget however long the loop runs.
         """
         count = self.counter.count
-        footer = ("\nFix the problem. Start again from the editable files as shown above; "
+        footer = (f"\nFix the problem. Start again from the editable {unit} as shown above; "
                   "your previous changes were discarded.")
         wanted = len(history) if self.history == "full" else 1
 

@@ -1,0 +1,8 @@
+more-itertools  v11.1.0   64be96ceb2a6e836f76f069f4a96d2394d59fd0c
+cachetools      v7.2.0    3c082c654c2804b9354e4b62dbd2994f1aac464d
+sqlparse        0.6.0     2f40da99b50d81135aecf96f6b08fcfa338a96de
+inflection      0.5.1     b00d4d348b32ef5823221b20ee4cbd1d2d924462
+tabulate        v0.10.0   3b4cd509820e4c45cd2aaba833aa585ea6308b94
+parse           1.22.2    529dc2e01a0d882ec55d673304253b40eb4d38b2
+jmespath        1.1.0     6ff419a8b171d055a9bfc6904605bceb8b7a80ef
+schedule        1.2.2     82a43db1b938d8fdf60103bd41f329e06c8d3651

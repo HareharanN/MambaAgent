@@ -1,0 +1,4 @@
+model,decoding,session,turn1_pass_pct,turn1_tasks,within4_pass_pct,within4_tasks,within4_wilson95_lo,within4_wilson95_hi,cumulative_le1_le2_le3_le4_pct,prefix_caching
+Codestral Mamba 7B,"greedy, no penalty",session 4,51.8,85,62.8,103,55.2,69.8,51.8/57.9/60.4/62.8,off
+Qwen2.5-Coder-7B-Instruct,"greedy, no penalty (--generation-config vllm)",session 6,61.0,100,70.7,116,63.4,77.2,61.0/65.9/69.5/70.7,on (vLLM default)
+Qwen2.5-Coder-7B-Instruct,greedy + checkpoint generation_config defaults applied by vLLM (repetition penalty 1.1; top-k 20/top-p 0.8 on retries),session 4,55.5,91,65.2,107,57.7,72.1,55.5/61.0/63.4/65.2,on (vLLM default)

@@ -1,0 +1,13 @@
+# Expected pilot set: --per-repo 1 --candidates 60 --per-file 12 --issue summary --seed 1 --exclude tasks.jsonl
+# Reference: the Docker build on the laptop, 2026-09-28, at the commits in manifest.txt.
+# Build tasks in Docker only: a local build sees the host's packages (journal §25.10).
+# A build elsewhere must match line for line; check with
+#   mambaagent-repofix --tasks <manifest>.jsonl --list | diff - <(grep -v '^#' <this file>)
+more-itertools/0   more_itertools/more.py:1920:17  constant   '0' -> '1'  (zip_offset)
+cachetools/0       src/cachetools/_cached.py:97:20  constant   '0' -> '1'  (_unlocked_info)
+sqlparse/0         sqlparse/sql.py:235:43  constant   '0' -> '1'  (_token_matching)
+inflection/0       inflection/__init__.py:113:18  arithmetic '+' -> '-'  (_irregular)
+tabulate/0         tabulate/__init__.py:2766:36  constant   '0' -> '1'  (_update_lines)
+parse/0            parse/__init__.py:836:34  arithmetic '+' -> '-'  (_handle_field)
+jmespath/0         jmespath/lexer.py:63:31  comparison '==' -> '!='  (tokenize)
+schedule/0         schedule/__init__.py:437:25  comparison '!=' -> '=='  (saturday)

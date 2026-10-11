@@ -1,0 +1,7 @@
+model,condition,n,bug_region_offered_turn1_pct,bug_file_edited_pct,bug_region_edited_pct,bug_function_edited_pct,fixed_pct,fixed_tasks,fixed_turn1_pct,attempt_stages_exec_validate_parse
+Codestral Mamba 7B,retrieved,64,67.2,32.8,15.6,12.5,6.2,4,3.1,61/151/35
+Codestral Mamba 7B,gold-in,64,100.0,39.1,21.9,15.6,6.2,4,3.1,73/148/26
+Codestral Mamba 7B,gold-only,64,100.0,35.9,35.9,32.8,10.9,7,9.4,49/172/17
+Qwen2.5-Coder-7B-Instruct,retrieved,64,67.2,50.0,34.4,34.4,18.8,12,15.6,98/119/6
+Qwen2.5-Coder-7B-Instruct,gold-in,64,100.0,53.1,40.6,40.6,25.0,16,20.3,94/116/2
+Qwen2.5-Coder-7B-Instruct,gold-only,64,100.0,81.2,81.2,73.4,35.9,23,28.1,109/83/4

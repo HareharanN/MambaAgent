@@ -18,6 +18,7 @@ dev = ["pytest>=8"]
 [project.scripts]
 mambaagent = "mambaagent.cli:main"
 mambaagent-hefix = "mambaagent.evals.humanevalfix:main"
+mambaagent-repofix = "mambaagent.evals.repofix:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

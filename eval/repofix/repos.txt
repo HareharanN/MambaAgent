@@ -1,0 +1,20 @@
+# Repositories used for repository-level repair tasks.
+#   name | url | tag | test command
+#
+# Every entry is pure Python, vendors no binaries, and its suite passes on a
+# clean checkout with pytest alone. Tags were resolved and the suites verified
+# on 2026-09-28; the commit each tag resolved to is recorded in manifest.txt at
+# setup time, which is what reproduction should use.
+#
+# Command notes: PYTHONPATH=src:. makes src-layout packages importable without
+# installing them, since the sandbox has no network. -o addopts="" drops
+# coverage flags some projects set in their pytest config. the jmespath extra/ directory
+# needs hypothesis and is excluded.
+more-itertools | https://github.com/more-itertools/more-itertools | v11.1.0 | PYTHONPATH=src:. python -m pytest -q -o addopts=""
+cachetools     | https://github.com/tkem/cachetools               | v7.2.0  | PYTHONPATH=src:. python -m pytest -q -o addopts=""
+sqlparse       | https://github.com/andialbrecht/sqlparse         | 0.6.0   | PYTHONPATH=src:. python -m pytest -q -o addopts=""
+inflection     | https://github.com/jpvanhal/inflection           | 0.5.1   | PYTHONPATH=src:. python -m pytest -q -o addopts=""
+tabulate       | https://github.com/astanin/python-tabulate       | v0.10.0 | PYTHONPATH=src:. python -m pytest -q -o addopts=""
+parse          | https://github.com/r1chardj0n3s/parse            | 1.22.2  | PYTHONPATH=src:. python -m pytest -q -o addopts=""
+jmespath       | https://github.com/jmespath/jmespath.py          | 1.1.0   | PYTHONPATH=src:. python -m pytest -q -o addopts="" --ignore=extra
+schedule       | https://github.com/dbader/schedule               | 1.2.2   | PYTHONPATH=src:. python -m pytest -q -o addopts=""

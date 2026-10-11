@@ -1,0 +1,14 @@
+model,haystack_target_tokens,hits,trials,recall_pct,wilson95_lo,wilson95_hi,median_seconds_per_trial,prompt_tokens_min,prompt_tokens_max
+Codestral Mamba 7B,4000,50,50,100.0,92.9,100,0.6,4034,4061
+Codestral Mamba 7B,8000,50,50,100.0,92.9,100,1.0,7930,7950
+Codestral Mamba 7B,16000,46,50,92.0,81.2,96.8,1.8,15891,16006
+Codestral Mamba 7B,30000,50,50,100.0,92.9,100,3.3,29939,29998
+Codestral Mamba 7B,64000,37,50,74.0,60.4,84.1,7.0,63726,63908
+Codestral Mamba 7B,120000,13,50,26.0,15.9,39.6,13.3,118937,119966
+"Qwen2.5-Coder-7B-Instruct (native, 32,768 limit)",4000,50,50,100.0,92.9,100,0.5,4022,4046
+"Qwen2.5-Coder-7B-Instruct (native, 32,768 limit)",8000,50,50,100.0,92.9,100,0.9,7950,8032
+"Qwen2.5-Coder-7B-Instruct (native, 32,768 limit)",16000,50,50,100.0,92.9,100,1.9,15703,15982
+"Qwen2.5-Coder-7B-Instruct (native, 32,768 limit)",30000,50,50,100.0,92.9,100,4.0,29866,30051
+"Qwen2.5-Coder-7B-Instruct + static YaRN x4 (131,072 limit)",30000,50,50,100.0,92.9,100,4.0,29866,30051
+"Qwen2.5-Coder-7B-Instruct + static YaRN x4 (131,072 limit)",64000,49,50,98.0,89.5,99.6,11.2,62908,63743
+"Qwen2.5-Coder-7B-Instruct + static YaRN x4 (131,072 limit)",120000,50,50,100.0,92.9,100,29.9,119137,119931

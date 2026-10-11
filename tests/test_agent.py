@@ -267,7 +267,7 @@ def test_retrieval_picks_editable_file_without_targets(repo, tmp_path):
 def test_summarize_failure(output, expected):
     got = summarize_failure(output)
     if expected == "AssertionError":
-        assert got.startswith("E       assert") or got.startswith("FAILED")
+        assert got.startswith(("E       assert", "FAILED"))
     else:
         assert expected in got
 
@@ -373,3 +373,23 @@ def test_ping_returns_nan_when_unreachable():
             raise requests.ConnectionError("down")
 
     assert math.isnan(LLMClient("http://x", "m", FORMATS["chatml"], session=Down([])).ping())
+
+
+def test_feedback_filter_rewrites_output_before_it_reaches_the_prompt(repo, tmp_path):
+    """Repository-level repair relies on this to keep the bug's location hidden."""
+    agent, llm = make_agent(repo, tmp_path, [WRONG, RIGHT],
+                            feedback_filter=lambda text: "REDACTED FAILURE")
+    result = agent.run("mean() returns the wrong value; fix it")
+
+    assert result.success and len(result.attempts) == 2
+    assert "REDACTED FAILURE" in llm.prompts[1]
+    assert "AssertionError" not in llm.prompts[1]
+    assert result.attempts[0].summary == "REDACTED FAILURE"
+    shutil.rmtree(result.workdir)
+
+
+def test_without_a_feedback_filter_output_is_unchanged(repo, tmp_path):
+    agent, llm = make_agent(repo, tmp_path, [WRONG, RIGHT])
+    result = agent.run("mean() returns the wrong value; fix it")
+    assert "AssertionError" in llm.prompts[1]
+    shutil.rmtree(result.workdir)

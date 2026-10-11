@@ -17,7 +17,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from .agent import Agent, AgentConfig, Attempt
+from .agent import SPAN_UNITS, Agent, AgentConfig, Attempt
 from .edits import apply_edits
 from .index import RepoIndex, make_embedder
 from .llm import LLMClient, LLMError
@@ -105,10 +105,12 @@ def cmd_run(args: argparse.Namespace) -> int:
 
     config = AgentConfig(top_k=args.top_k, editable_files=args.editable,
                          max_retries=args.retries, max_new_tokens=args.max_new_tokens,
-                         temperature=args.temperature, seed=args.seed)
+                         temperature=args.temperature, seed=args.seed,
+                         edit_unit=args.edit_unit)
     agent = Agent(
         index=index,
-        retriever=Retriever(index, mode=args.retrieval),
+        retriever=Retriever(index, mode=args.retrieval,
+                            max_per_file=0 if args.edit_unit in SPAN_UNITS else 2),
         packer=PromptPacker(counter, args.budget, args.max_new_tokens, history=args.history,
                             feedback=args.feedback),
         llm=LLMClient(args.base_url, args.model, FORMATS[args.format],
@@ -175,6 +177,10 @@ def build_parser() -> argparse.ArgumentParser:
     g.add_argument("--max-new-tokens", type=int, default=2048)
     g.add_argument("--top-k", type=int, default=4, help="retrieved excerpts")
     g.add_argument("--editable", type=int, default=1, help="top files shown in full")
+    g.add_argument("--edit-unit", choices=["file", "region", "function"], default="file",
+                   help="file: rewrite whole files; region: rewrite retrieved spans; "
+                        "function: write the corrected function, placed among the "
+                        "retrieved spans (both for files too long to rewrite whole)")
     g.add_argument("--retries", type=int, default=3)
     g.add_argument("--temperature", type=float, default=0.0)
     g.add_argument("--retrieval", choices=["dense", "lexical", "hybrid"], default="hybrid")

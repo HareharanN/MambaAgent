@@ -68,8 +68,8 @@ class Retriever:
         per_file: Counter[str] = Counter()
         for i in ordered:
             chunk = self.index.chunks[i]
-            if per_file[chunk.path] >= self.max_per_file:
-                continue
+            if self.max_per_file and per_file[chunk.path] >= self.max_per_file:
+                continue  # 0 = no cap: region-level localization needs every span
             if any(_overlap(chunk, h.chunk) > self.max_overlap for h in hits):
                 continue
             dr, lr = ranks[i]

@@ -1,0 +1,7 @@
+model,condition,fixed_pct,wilson95_lo,wilson95_hi,region_edited_pct,region_wilson95_lo,region_wilson95_hi
+Codestral Mamba 7B,retrieved,6.2,2.5,15.0,15.6,8.7,26.4
+Codestral Mamba 7B,gold-in,6.2,2.5,15.0,21.9,13.5,33.4
+Codestral Mamba 7B,gold-only,10.9,5.4,20.9,35.9,25.3,48.2
+Qwen2.5-Coder-7B-Instruct,retrieved,18.8,11.1,30.0,34.4,23.9,46.6
+Qwen2.5-Coder-7B-Instruct,gold-in,25.0,16.0,36.8,40.6,29.5,52.9
+Qwen2.5-Coder-7B-Instruct,gold-only,35.9,25.3,48.2,81.2,70.0,88.9

@@ -3,6 +3,7 @@
 import json
 import sys
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
@@ -15,13 +16,22 @@ class FakeVLLM:
     """Completions, /tokenize and /detokenize, with a character-level "tokenizer"."""
 
     def __init__(self, responses=(), max_model_len=32768):
-        self.responses = list(responses)
+        # Either a queue of canned replies (the last one repeats once exhausted)
+        # or a callable taking the prompt, for tests where the right reply
+        # depends on which file the agent was told it may edit.
+        self.responses = responses if callable(responses) else list(responses)
         self.requests: list[dict] = []
         self.tokenize_calls = 0
         self.max_model_len = max_model_len
         outer = self
 
         class Handler(BaseHTTPRequestHandler):
+            # Every response below sets Content-Length, so persistent connections
+            # are well formed. Under the default HTTP/1.0 the server closes after
+            # each response while the client keeps the socket pooled, and the next
+            # request intermittently fails with RemoteDisconnected.
+            protocol_version = "HTTP/1.1"
+
             def log_message(self, *args):
                 pass
 
@@ -46,7 +56,17 @@ class FakeVLLM:
                 if self.path == "/detokenize":
                     return self._send(200, {"prompt": "".join(map(chr, body["tokens"]))})
                 outer.requests.append({"path": self.path, **body})
-                text = outer.responses.pop(0)
+                # Repeat the final scripted response rather than running out.
+                # With targets=[] the agent may legitimately need a second turn
+                # -- retrieval does not always put the buggy file in the editable
+                # set first -- and exhausting the queue raised inside the handler,
+                # which reached the client as a connection reset rather than as
+                # anything a test could diagnose.
+                if callable(outer.responses):
+                    text = outer.responses(body.get("prompt", ""))
+                else:
+                    text = (outer.responses.pop(0) if len(outer.responses) > 1
+                            else (outer.responses[0] if outer.responses else ""))
                 self._send(200, {
                     "choices": [{"text": text, "finish_reason": "stop"}],
                     # Same character-level "tokenizer" as /tokenize, as in real vLLM.
@@ -54,9 +74,30 @@ class FakeVLLM:
                               "completion_tokens": len(text)},
                 })
 
+        ThreadingHTTPServer.daemon_threads = True
         self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
         self.url = f"http://127.0.0.1:{self.server.server_address[1]}"
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self._wait_ready()
+
+    def _wait_ready(self, timeout=5.0):
+        """Block until /health answers.
+
+        Clients built against this server (the token counter above all) treat a
+        connection failure as a reason to degrade silently rather than raise, so
+        a server that is not yet listening turns into a different token counter
+        and a differently packed prompt instead of an error.
+        """
+        import urllib.error
+        import urllib.request
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            try:
+                with urllib.request.urlopen(self.url + "/health", timeout=0.5):
+                    return
+            except (urllib.error.URLError, OSError):
+                time.sleep(0.01)
+        raise RuntimeError("FakeVLLM did not become ready")
 
     def close(self):
         self.server.shutdown()
@@ -131,7 +172,7 @@ def test_cli_search_and_index(repo, tmp_path, capsys):
 def test_python_dash_m_entry_point():
     import subprocess
     out = subprocess.run([sys.executable, "-m", "mambaagent", "--help"],
-                         capture_output=True, text=True)
+                         capture_output=True, text=True, check=False)
     assert out.returncode == 0 and "index" in out.stdout and "run" in out.stdout
 
 

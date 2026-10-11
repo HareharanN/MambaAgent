@@ -113,7 +113,7 @@ class ServerCounter:
     def __init__(self, base_url: str, model: str, *, session: requests.Session | None = None,
                  timeout: float = 30.0) -> None:
         root = base_url.rstrip("/")
-        self.root = root[:-3] if root.endswith("/v1") else root
+        self.root = root.removesuffix("/v1")
         self.model = model
         self.name = f"server:{model}"
         self.session = session or requests.Session()
@@ -166,6 +166,6 @@ def make_counter(tokenizer: str | None, *, base_url: str | None = None,
                 raise ValueError("server token counting needs a base URL and model")
             return ServerCounter(base_url, model)
         return HFCounter(tokenizer)
-    except Exception as exc:  # any failure degrades to the heuristic
+    except Exception as exc:  # noqa: BLE001 - any failure degrades to the heuristic
         log.warning("token counter %r unavailable (%s); using heuristic counts", tokenizer, exc)
         return HeuristicCounter()

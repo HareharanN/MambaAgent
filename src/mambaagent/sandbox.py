@@ -66,11 +66,11 @@ def _clip(data: bytes) -> str:
 
 
 def _run(argv: list[str], timeout: float, cwd: Path | None = None,
-         on_timeout=None) -> ExecResult:
+         on_timeout=None, env: dict[str, str] | None = None) -> ExecResult:
     """Run ``argv`` in its own process group so a timeout kills every descendant."""
     start = time.perf_counter()
     proc = subprocess.Popen(argv, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                            stdin=subprocess.DEVNULL, start_new_session=True)
+                            stdin=subprocess.DEVNULL, start_new_session=True, env=env)
     try:
         out, err = proc.communicate(timeout=timeout)
         return ExecResult(proc.returncode, _clip(out), _clip(err),
@@ -100,13 +100,14 @@ class DockerSandbox:
         if shutil.which("docker") is None:
             raise SandboxError("docker is not installed or not on PATH")
         probe = subprocess.run(["docker", "version", "--format", "{{.Server.Version}}"],
-                               capture_output=True, text=True)
+                               capture_output=True, text=True, check=False)
         if probe.returncode != 0:
             raise SandboxError(f"docker daemon unreachable: {probe.stderr.strip()[:300]}")
         if subprocess.run(["docker", "image", "inspect", self.image],
-                          capture_output=True).returncode != 0:
+                          capture_output=True, check=False).returncode != 0:
             log.info("pulling sandbox image %s", self.image)
-            pulled = subprocess.run(["docker", "pull", self.image], capture_output=True, text=True)
+            pulled = subprocess.run(["docker", "pull", self.image], capture_output=True,
+                                    text=True, check=False)
             if pulled.returncode != 0:
                 raise SandboxError(f"cannot pull {self.image}: {pulled.stderr.strip()[:300]}")
         self._checked = True
@@ -132,18 +133,29 @@ class DockerSandbox:
         name = f"mambaagent-{uuid.uuid4().hex[:12]}"
 
         def kill() -> None:
-            subprocess.run(["docker", "kill", name], capture_output=True)
+            subprocess.run(["docker", "kill", name], capture_output=True, check=False)
 
         # Allow container start-up on top of the command's own time limit.
         return _run(self.argv(workdir, command, name), self.timeout + 15, on_timeout=kill)
 
 
 class LocalSandbox:
-    """UNSAFE: runs model-written code directly on this machine."""
+    """UNSAFE: runs model-written code directly on this machine.
+
+    Bytecode caching is switched off, as it is in the Docker image. Python
+    trusts a cached ``.pyc`` when the source's size and mtime (in whole
+    seconds) match, and a one-token edit often keeps the size: two versions of
+    a file written within the same second then run the *first* version's
+    bytecode. Measured on schedule and inflection, where suites finish in
+    under a second, this dropped three genuinely caught mutations from the
+    task set; the confirmation re-run cannot catch it, since the stale file is
+    stale for both runs.
+    """
 
     def __init__(self, *, timeout: float = 60.0) -> None:
         self.timeout = timeout
         log.warning("LocalSandbox provides NO isolation; model-written code runs on the host")
 
     def run(self, workdir: Path, command: str) -> ExecResult:
-        return _run(["sh", "-c", command], self.timeout, cwd=workdir)
+        env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
+        return _run(["sh", "-c", command], self.timeout, cwd=workdir, env=env)
