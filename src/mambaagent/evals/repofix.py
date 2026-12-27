@@ -104,7 +104,7 @@ from ..agent import (
     make_region,
     plan_regions,
 )
-from ..chunking import chunk_file
+from ..chunking import PYTHON_CHUNKING, ChunkConfig, chunk_file
 from ..edits import (
     Region,
     is_support_path,
@@ -116,7 +116,7 @@ from ..edits import (
 from ..index import Embedder, RepoIndex, make_embedder
 from ..llm import LLMClient, LLMError, LLMRequestError
 from ..packing import FeedbackMode, History, PromptBudgetError, PromptPacker
-from ..placement import apply_placements, definitions, place_code
+from ..placement import Placer, apply_placements, definitions, place_code
 from ..prompts import FORMATS
 from ..retrieval import Hit, Mode, Retriever
 from ..sandbox import DockerSandbox, LocalSandbox, Sandbox, SandboxError
@@ -683,8 +683,15 @@ def evaluate(tasks: list[FixTask], s: Settings, out: Path, *, sandbox: Sandbox,
 
 # ------------------------------------------------------------------ model-free checks
 
+def _bug_function(source: str, line: int) -> tuple[int, int] | None:
+    """Lines of the innermost function holding ``line``; None for module-level code."""
+    fn = min((d for d in definitions(source) if d.kind == "def" and d.start <= line <= d.end),
+             key=lambda d: d.end - d.start, default=None)
+    return (fn.start, fn.end) if fn else None
+
+
 def localize(tasks: list[FixTask], s: Settings, embedder: Embedder, out: Path,
-             depth: int = 20) -> dict:
+             depth: int = 20, chunking: ChunkConfig | None = None) -> dict:
     """Retrieval dry run: no model, no sandbox.
 
     For every task, builds the index of the buggy repository, retrieves with
@@ -694,15 +701,22 @@ def localize(tasks: list[FixTask], s: Settings, embedder: Embedder, out: Path,
     first region in the bug's file among the library regions the ranking
     yields -- the smallest ``--top-k`` that would have offered it -- so one
     pass gives recall at every depth.
+
+    ``chunking`` replaces the default chunker (the indexing ablation, read by
+    ``eval/repofix/index_ablation.py``). For that comparison each row also holds
+    the ranked regions with their token counts, and ``function_whole``: whether
+    the function holding the bug is wholly shown, by the placement rule.
     """
+    chunking = chunking or ChunkConfig()
     out.mkdir(parents=True, exist_ok=True)
     rows = []
     for task in tasks:
         mut = task.mut
         scratch = Path(tempfile.mkdtemp(prefix="repofix-loc-"))
         try:
-            repo, _, _ = _prepare(task, scratch)
-            index = RepoIndex.build(repo, embedder, cache_dir=scratch / "cache")
+            repo, _, buggy = _prepare(task, scratch)
+            index = RepoIndex.build(repo, embedder, chunking=chunking,
+                                    cache_dir=scratch / "cache")
             counter = make_counter(s.tokenizer, base_url=s.base_url, model=s.model)
             packer = PromptPacker(counter, s.budget, s.config.max_new_tokens,
                                   history=s.history, feedback=s.feedback)
@@ -724,7 +738,9 @@ def localize(tasks: list[FixTask], s: Settings, embedder: Embedder, out: Path,
             packed = packer.pack(query, shown, {}, [], regions=regions,
                                  unit=s.config.edit_unit)
             bug_chunk = next((c for c in chunk_file(mut.path, (repo / mut.path).read_text(
-                encoding="utf-8")) if c.start_line <= mut.line <= c.end_line), None)
+                encoding="utf-8"), chunking) if c.start_line <= mut.line <= c.end_line), None)
+            fn = _bug_function(buggy, mut.line)
+            placer = Placer(packed.regions, {mut.path: buggy})
             rows.append({
                 "task_id": task.task_id, "repo": task.repo, "kind": mut.kind,
                 "bug_path": mut.path, "bug_line": mut.line,
@@ -737,6 +753,14 @@ def localize(tasks: list[FixTask], s: Settings, embedder: Embedder, out: Path,
                 "prompt_tokens": packed.tokens, "token_counter": counter.name,
                 "bug_region_tokens": counter.count(bug_chunk.text) if bug_chunk else -1,
                 "index_files": index.stats.files if index.stats else -1,
+                "chunking": chunking.python,
+                "library_regions": sum(1 for c in index.chunks if not is_test_path(c.path)
+                                       and not is_support_path(c.path)),
+                "region_tokens": sum(counter.count(r.text) for r in packed.regions),
+                "ranked_regions": [r.id for r in deep],
+                "ranked_tokens": [counter.count(r.text) for r in deep],
+                "function_lines": fn,
+                "function_whole": placer.shown(mut.path, *fn) if fn else None,
             })
         finally:
             shutil.rmtree(scratch, ignore_errors=True)
@@ -1142,6 +1166,9 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--history", choices=["last", "full"], default="last")
     g.add_argument("--feedback", choices=["attempt", "error", "none"], default="attempt")
     g.add_argument("--retrieval", choices=["dense", "lexical", "hybrid"], default="hybrid")
+    g.add_argument("--chunking", choices=PYTHON_CHUNKING, default="ast",
+                   help="ablation, --localize-only: ast (default) indexes Python by "
+                        "function and class; lines by fixed line windows")
     g.add_argument("--regions", choices=REGION_MODES, default="retrieved",
                    help="span units: retrieved (default) offers what retrieval finds; "
                         "gold-in guarantees the bug's region among the --top-k offered; "
@@ -1230,6 +1257,8 @@ def main(argv: list[str] | None = None) -> int:
                     fh.write(json.dumps(r) + "\n")
         return 0 if not bad else 1
 
+    if args.chunking != "ast" and not args.localize_only:
+        p.error("--chunking lines is an indexing ablation; use it with --localize-only")
     if args.regions != "retrieved" and args.edit_unit not in SPAN_UNITS:
         p.error(f"--regions {args.regions} needs --edit-unit function or region")
     settings = Settings(
@@ -1261,7 +1290,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.tokenizer == "server" and not args.base_url:
             settings.tokenizer = None  # no server to ask: estimate, it only sizes prompts
         out = args.out or Path("runs/localize")
-        summary = localize(tasks, settings, make_embedder(args.embedder), out)
+        summary = localize(tasks, settings, make_embedder(args.embedder), out,
+                           chunking=ChunkConfig(python=args.chunking))
         print(format_localize(summary))
         return 0
 

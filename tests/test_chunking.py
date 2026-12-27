@@ -1,3 +1,5 @@
+import pytest
+
 from mambaagent.chunking import ChunkConfig, _brace_boundaries, chunk_file, language_for
 
 PY = '''import os
@@ -106,3 +108,22 @@ def test_blank_only_gaps_are_dropped():
     src = "def a():\n    pass\n\n\n\n\ndef b():\n    pass\n"
     chunks = chunk_file("g.py", src, ChunkConfig(max_lines=2))
     assert all(c.text.strip() for c in chunks)
+
+
+def test_line_windows_ignore_python_structure():
+    cfg = ChunkConfig(max_lines=4, overlap=1, python="lines")
+    chunks = chunk_file("m.py", PY, cfg)
+    n = len(PY.splitlines())
+    covered = {i for c in chunks for i in range(c.start_line, c.end_line + 1)}
+    assert covered == set(range(1, n + 1))
+    assert all(c.symbol == "" and c.n_lines <= 4 for c in chunks)
+    assert [c.id for c in chunks] != [c.id for c in chunk_file("m.py", PY,
+                                                               ChunkConfig(max_lines=4, overlap=1))]
+
+
+def test_chunking_option_keeps_the_default_key_and_separates_the_ablation():
+    # The key every published index was built under.
+    assert ChunkConfig().key() == "979e54099858"
+    assert ChunkConfig(python="lines").key() != ChunkConfig().key()
+    with pytest.raises(ValueError):
+        ChunkConfig(python="line")

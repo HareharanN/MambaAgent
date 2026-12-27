@@ -1,0 +1,3 @@
+name, driver_version, memory.total [MiB]
+NVIDIA L40S, 595.112.13, 46068 MiB
+0.27.1 2.13.0+cu130 True

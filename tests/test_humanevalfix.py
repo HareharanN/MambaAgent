@@ -185,3 +185,22 @@ def test_summary_ignores_trace_rows_from_interrupted_runs(tasks, tmp_path):
     s = summarize(out)
     assert s["per_turn"][1]["attempts"] == 1
     assert s["failed_attempt_stages"] == {}
+
+
+def test_a_dead_server_stops_the_run_without_burning_the_queue(tasks, tmp_path, monkeypatch):
+    """Queued tasks must not run on after an error: their results would be discarded."""
+    from mambaagent.evals import humanevalfix
+    from mambaagent.llm import LLMError
+
+    started = []
+
+    def dead(task, *args):
+        started.append(task.task_id)
+        raise LLMError("connection refused")
+
+    monkeypatch.setattr(humanevalfix, "run_task", dead)
+    many = tasks * 20
+    with pytest.raises(LLMError):
+        evaluate(many, settings("http://localhost:1"), tmp_path / "out",
+                 sandbox=_PySandbox(timeout=5), embedder=HashEmbedder(64))
+    assert len(started) < len(many)

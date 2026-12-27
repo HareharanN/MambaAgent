@@ -1,0 +1,144 @@
+{
+ "n": 64,
+ "edit_unit": [
+  "function"
+ ],
+ "regions_mode": [
+  "gold-only"
+ ],
+ "gold_inserted": 32.8125,
+ "fixed": 42.1875,
+ "fixed_ci95": [
+  30.9,
+  54.4
+ ],
+ "retrieved": 100.0,
+ "located": 81.25,
+ "located_ci95": [
+  70.0,
+  88.9
+ ],
+ "located_region": 81.25,
+ "located_region_ci95": [
+  70.0,
+  88.9
+ ],
+ "located_lines": 73.4375,
+ "located_lines_ci95": [
+  61.5,
+  82.7
+ ],
+ "fixed_given_located": 51.92307692307692,
+ "fixed_given_region": 51.92307692307692,
+ "turn1": 29.6875,
+ "by_turn": {
+  "1": 29.6875,
+  "2": 35.9375,
+  "3": 39.0625,
+  "4": 42.1875
+ },
+ "by_repo": {
+  "cachetools": {
+   "n": 8,
+   "retrieved": 100.0,
+   "located": 75.0,
+   "located_region": 75.0,
+   "fixed": 62.5
+  },
+  "inflection": {
+   "n": 8,
+   "retrieved": 100.0,
+   "located": 87.5,
+   "located_region": 87.5,
+   "fixed": 62.5
+  },
+  "jmespath": {
+   "n": 8,
+   "retrieved": 100.0,
+   "located": 62.5,
+   "located_region": 62.5,
+   "fixed": 25.0
+  },
+  "more-itertools": {
+   "n": 8,
+   "retrieved": 100.0,
+   "located": 100.0,
+   "located_region": 100.0,
+   "fixed": 50.0
+  },
+  "parse": {
+   "n": 8,
+   "retrieved": 100.0,
+   "located": 100.0,
+   "located_region": 100.0,
+   "fixed": 12.5
+  },
+  "schedule": {
+   "n": 8,
+   "retrieved": 100.0,
+   "located": 87.5,
+   "located_region": 87.5,
+   "fixed": 50.0
+  },
+  "sqlparse": {
+   "n": 8,
+   "retrieved": 100.0,
+   "located": 62.5,
+   "located_region": 62.5,
+   "fixed": 37.5
+  },
+  "tabulate": {
+   "n": 8,
+   "retrieved": 100.0,
+   "located": 75.0,
+   "located_region": 75.0,
+   "fixed": 37.5
+  }
+ },
+ "by_kind": {
+  "arithmetic": {
+   "n": 13,
+   "fixed": 38.46153846153846
+  },
+  "boolean": {
+   "n": 5,
+   "fixed": 20.0
+  },
+  "comparison": {
+   "n": 9,
+   "fixed": 33.333333333333336
+  },
+  "constant": {
+   "n": 34,
+   "fixed": 47.05882352941177
+  },
+  "negation": {
+   "n": 3,
+   "fixed": 66.66666666666667
+  }
+ },
+ "by_issue_naming": {
+  "names the function": {
+   "n": 22,
+   "retrieved": 100.0,
+   "fixed": 63.63636363636363
+  },
+  "does not": {
+   "n": 42,
+   "retrieved": 100.0,
+   "fixed": 30.952380952380953
+  }
+ },
+ "errors": 0,
+ "error_types": {},
+ "stages": {
+  "exec": 101,
+  "validate": 84,
+  "parse": 4
+ },
+ "index_files": 14.2,
+ "token_counters": [
+  "Qwen/Qwen2.5-Coder-7B-Instruct"
+ ],
+ "wall_s": 105.0
+}

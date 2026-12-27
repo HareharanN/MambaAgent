@@ -1,0 +1,41 @@
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x7b1254b019e0>, trust_remote_code=False, seed=0, num_prompts=64, dataset_name='random', no_stream=False, dataset_path=None, no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=8000, random_output_len=2048, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label=None, backend='openai', base_url=None, host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=None, model='qwen7b', input_len=None, output_len=None, tokenizer='/workspace/models/qwen25-coder-7b-instruct', tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=inf, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='/workspace/results/bench', result_filename='neutralcheck_in8000_out2048.json', ignore_eos=True, self_timed=None, percentile_metrics='ttft,tpot,e2el', metric_percentiles='50,95,99', goodput=None, request_id_prefix='bench-26d3892b-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False)
+INFO 12-24 18:16:45 [utils.py:90] Sampling input_len from [8000, 8000] and output_len from [2048, 2048]
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: None
+  0%|          | 0/64 [00:00<?, ?it/s]  2%|▏         | 1/64 [04:26<4:39:58, 266.64s/it]  3%|▎         | 2/64 [04:29<1:55:17, 111.58s/it]  5%|▍         | 3/64 [04:31<1:02:32, 61.52s/it]   6%|▋         | 4/64 [04:33<38:02, 38.04s/it]    8%|▊         | 5/64 [04:35<24:42, 25.13s/it]  9%|▉         | 6/64 [04:38<16:49, 17.40s/it] 11%|█         | 7/64 [04:40<11:53, 12.52s/it] 12%|█▎        | 8/64 [04:43<08:42,  9.34s/it] 14%|█▍        | 9/64 [04:45<06:36,  7.21s/it] 16%|█▌        | 10/64 [04:48<05:12,  5.78s/it] 17%|█▋        | 11/64 [04:51<04:16,  4.84s/it] 19%|█▉        | 12/64 [04:53<03:26,  3.98s/it] 20%|██        | 13/64 [04:55<03:02,  3.58s/it] 22%|██▏       | 14/64 [04:58<02:45,  3.31s/it] 23%|██▎       | 15/64 [05:01<02:32,  3.12s/it] 25%|██▌       | 16/64 [05:03<02:25,  3.03s/it] 27%|██▋       | 17/64 [05:06<02:20,  2.98s/it] 28%|██▊       | 18/64 [05:09<02:15,  2.95s/it] 30%|██▉       | 19/64 [05:12<02:11,  2.93s/it] 31%|███▏      | 20/64 [05:14<01:55,  2.63s/it] 33%|███▎      | 21/64 [05:14<01:22,  1.92s/it] 34%|███▍      | 22/64 [05:15<00:59,  1.42s/it] 36%|███▌      | 23/64 [05:15<00:43,  1.06s/it] 38%|███▊      | 24/64 [05:15<00:32,  1.23it/s] 39%|███▉      | 25/64 [05:15<00:24,  1.57it/s] 41%|████      | 26/64 [05:15<00:19,  1.94it/s] 42%|████▏     | 27/64 [05:16<00:15,  2.33it/s] 44%|████▍     | 28/64 [05:16<00:13,  2.72it/s] 45%|████▌     | 29/64 [05:16<00:11,  3.09it/s] 47%|████▋     | 30/64 [05:16<00:09,  3.44it/s] 48%|████▊     | 31/64 [05:17<00:08,  3.98it/s] 50%|█████     | 32/64 [05:17<00:07,  4.19it/s] 52%|█████▏    | 33/64 [05:17<00:06,  4.44it/s] 53%|█████▎    | 34/64 [05:17<00:06,  4.63it/s] 55%|█████▍    | 35/64 [05:17<00:06,  4.78it/s] 56%|█████▋    | 36/64 [05:18<00:05,  4.90it/s] 58%|█████▊    | 37/64 [05:18<00:05,  5.00it/s] 59%|█████▉    | 38/64 [05:18<00:05,  5.11it/s] 61%|██████    | 39/64 [05:18<00:04,  5.21it/s] 62%|██████▎   | 40/64 [05:18<00:04,  5.31it/s] 64%|██████▍   | 41/64 [05:18<00:04,  5.44it/s] 66%|██████▌   | 42/64 [05:19<00:03,  5.56it/s] 67%|██████▋   | 43/64 [05:19<00:03,  5.68it/s] 69%|██████▉   | 44/64 [05:19<00:03,  5.83it/s] 70%|███████   | 45/64 [05:19<00:03,  5.98it/s] 72%|███████▏  | 46/64 [05:19<00:02,  6.11it/s] 73%|███████▎  | 47/64 [05:19<00:02,  6.26it/s] 75%|███████▌  | 48/64 [05:26<00:32,  2.04s/it] 77%|███████▋  | 49/64 [05:33<00:52,  3.47s/it] 78%|███████▊  | 50/64 [05:39<01:02,  4.44s/it] 80%|███████▉  | 51/64 [05:46<01:06,  5.13s/it] 81%|████████▏ | 52/64 [05:53<01:09,  5.82s/it] 83%|████████▎ | 53/64 [06:01<01:10,  6.38s/it] 84%|████████▍ | 54/64 [06:09<01:07,  6.71s/it] 86%|████████▌ | 55/64 [06:16<01:01,  6.81s/it] 88%|████████▊ | 56/64 [06:22<00:53,  6.73s/it] 89%|████████▉ | 57/64 [06:28<00:44,  6.40s/it] 91%|█████████ | 58/64 [06:33<00:35,  5.97s/it] 92%|█████████▏| 59/64 [06:33<00:21,  4.23s/it] 94%|█████████▍| 60/64 [06:33<00:11,  3.00s/it] 95%|█████████▌| 61/64 [06:33<00:06,  2.14s/it] 97%|█████████▋| 62/64 [06:33<00:03,  1.53s/it] 98%|█████████▊| 63/64 [06:33<00:01,  1.10s/it]100%|██████████| 64/64 [06:34<00:00,  1.24it/s]100%|██████████| 64/64 [06:34<00:00,  6.16s/it]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     64        
+Failed requests:                         0         
+Benchmark duration (s):                  394.08    
+Total input tokens:                      512000    
+Total generated tokens:                  131072    
+Request throughput (req/s):              0.16      
+Output token throughput (tok/s):         332.60    
+Peak output token throughput (tok/s):    907.00    
+Peak concurrent requests:                64.00     
+Total token throughput (tok/s):          1631.82   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          74461.48  
+Median TTFT (ms):                        48214.86  
+P50 TTFT (ms):                           48214.86  
+P95 TTFT (ms):                           305723.82 
+P99 TTFT (ms):                           312848.89 
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          121.69    
+Median TPOT (ms):                        131.68    
+P50 TPOT (ms):                           131.68    
+P95 TPOT (ms):                           140.75    
+P99 TPOT (ms):                           141.52    
+----------------End-to-end Latency----------------
+Mean E2EL (ms):                          323570.64 
+Median E2EL (ms):                        317323.75 
+P50 E2EL (ms):                           317323.75 
+P95 E2EL (ms):                           393709.27 
+P99 E2EL (ms):                           393997.21 
+==================================================

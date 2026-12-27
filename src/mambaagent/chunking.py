@@ -18,6 +18,7 @@ from dataclasses import asdict, dataclass
 from pathlib import PurePosixPath
 
 CHUNKER_VERSION = 1
+PYTHON_CHUNKING = ("ast", "lines")
 
 LANGUAGES: dict[str, str] = {
     ".py": "python",
@@ -65,9 +66,17 @@ class ChunkConfig:
     max_lines: int = 80
     max_chars: int = 4000
     overlap: int = 8
+    python: str = "ast"  # "ast", or "lines": ablation, cut Python into line windows
+
+    def __post_init__(self) -> None:
+        if self.python not in PYTHON_CHUNKING:
+            raise ValueError(f"unknown Python chunking: {self.python!r}")
 
     def key(self) -> str:
-        blob = json.dumps({**asdict(self), "v": CHUNKER_VERSION}, sort_keys=True)
+        fields = asdict(self)
+        if self.python == "ast":
+            del fields["python"]  # the default keeps the key it had before the option
+        blob = json.dumps({**fields, "v": CHUNKER_VERSION}, sort_keys=True)
         return hashlib.sha1(blob.encode()).hexdigest()[:12]
 
 
@@ -273,7 +282,7 @@ def chunk_file(path: str, source: str, cfg: ChunkConfig | None = None) -> list[C
 
     lang = language_for(path)
     units: list[_Unit] | None = None
-    if lang == "python":
+    if lang == "python" and cfg.python == "ast":
         units = _python_units(source, len(lines), cfg)
     elif lang in _BRACE_LANGUAGES:
         units = _brace_units(source, lines)

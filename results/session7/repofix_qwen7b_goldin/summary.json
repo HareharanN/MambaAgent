@@ -1,0 +1,144 @@
+{
+ "n": 64,
+ "edit_unit": [
+  "function"
+ ],
+ "regions_mode": [
+  "gold-in"
+ ],
+ "gold_inserted": 32.8125,
+ "fixed": 25.0,
+ "fixed_ci95": [
+  16.0,
+  36.8
+ ],
+ "retrieved": 100.0,
+ "located": 57.8125,
+ "located_ci95": [
+  45.6,
+  69.1
+ ],
+ "located_region": 40.625,
+ "located_region_ci95": [
+  29.5,
+  52.9
+ ],
+ "located_lines": 40.625,
+ "located_lines_ci95": [
+  29.5,
+  52.9
+ ],
+ "fixed_given_located": 43.24324324324324,
+ "fixed_given_region": 61.53846153846154,
+ "turn1": 20.3125,
+ "by_turn": {
+  "1": 20.3125,
+  "2": 23.4375,
+  "3": 23.4375,
+  "4": 25.0
+ },
+ "by_repo": {
+  "cachetools": {
+   "n": 8,
+   "retrieved": 100.0,
+   "located": 37.5,
+   "located_region": 37.5,
+   "fixed": 25.0
+  },
+  "inflection": {
+   "n": 8,
+   "retrieved": 100.0,
+   "located": 87.5,
+   "located_region": 37.5,
+   "fixed": 25.0
+  },
+  "jmespath": {
+   "n": 8,
+   "retrieved": 100.0,
+   "located": 37.5,
+   "located_region": 25.0,
+   "fixed": 25.0
+  },
+  "more-itertools": {
+   "n": 8,
+   "retrieved": 100.0,
+   "located": 75.0,
+   "located_region": 62.5,
+   "fixed": 37.5
+  },
+  "parse": {
+   "n": 8,
+   "retrieved": 100.0,
+   "located": 50.0,
+   "located_region": 25.0,
+   "fixed": 12.5
+  },
+  "schedule": {
+   "n": 8,
+   "retrieved": 100.0,
+   "located": 87.5,
+   "located_region": 75.0,
+   "fixed": 37.5
+  },
+  "sqlparse": {
+   "n": 8,
+   "retrieved": 100.0,
+   "located": 25.0,
+   "located_region": 25.0,
+   "fixed": 25.0
+  },
+  "tabulate": {
+   "n": 8,
+   "retrieved": 100.0,
+   "located": 62.5,
+   "located_region": 37.5,
+   "fixed": 12.5
+  }
+ },
+ "by_kind": {
+  "arithmetic": {
+   "n": 13,
+   "fixed": 15.384615384615385
+  },
+  "boolean": {
+   "n": 5,
+   "fixed": 0.0
+  },
+  "comparison": {
+   "n": 9,
+   "fixed": 33.333333333333336
+  },
+  "constant": {
+   "n": 34,
+   "fixed": 29.41176470588235
+  },
+  "negation": {
+   "n": 3,
+   "fixed": 33.333333333333336
+  }
+ },
+ "by_issue_naming": {
+  "names the function": {
+   "n": 22,
+   "retrieved": 100.0,
+   "fixed": 45.45454545454545
+  },
+  "does not": {
+   "n": 42,
+   "retrieved": 100.0,
+   "fixed": 14.285714285714286
+  }
+ },
+ "errors": 0,
+ "error_types": {},
+ "stages": {
+  "exec": 86,
+  "validate": 120,
+  "parse": 7
+ },
+ "index_files": 14.2,
+ "token_counters": [
+  "Qwen/Qwen2.5-Coder-7B-Instruct"
+ ],
+ "wall_s": 113.9
+}

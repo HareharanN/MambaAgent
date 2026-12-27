@@ -226,7 +226,14 @@ def evaluate(tasks: list[FixTask], s: Settings, out: Path, *, sandbox: Sandbox,
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
         futures = {pool.submit(run_task, t, s, embedder, sandbox, trace): t for t in todo}
         for fut in as_completed(futures):
-            row = fut.result()  # LLM/server errors propagate: fix, then rerun to resume
+            try:
+                row = fut.result()
+            except BaseException:
+                # LLM/server errors propagate: fix, then rerun to resume. Drop the
+                # queue first, or leaving the pool runs every remaining task and
+                # discards its result.
+                pool.shutdown(wait=False, cancel_futures=True)
+                raise
             results.write(row)
             finished += 1
             status = (f"PASS turn {row['success_turn']}" if row["success"]

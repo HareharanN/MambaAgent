@@ -647,6 +647,32 @@ def test_dry_run_predicts_the_turn_one_offer(repo, tmp_path):
             assert r["region_depth"] is not None and r["region_depth"] <= 4
 
 
+def test_line_window_dry_run_is_an_ablation_only(repo, tmp_path):
+    """--chunking lines changes the index of a dry run, and no model run accepts it."""
+    from mambaagent.evals.repofix import main
+
+    tasks = build_tasks([RepoSpec("statkit", str(repo), TEST_CMD)], PySandbox(timeout=60),
+                        per_repo=2, candidates=25, per_file=8, seed=3, issue="summary",
+                        confirm=False)
+    path = tmp_path / "tasks.jsonl"
+    path.write_text("".join(json.dumps(asdict(t)) + "\n" for t in tasks))
+    base = ["--tasks", str(path), "--embedder", "hash", "--tokenizer", "none"]
+    for name in ("ast", "lines"):
+        assert main([*base, "--localize-only", "--chunking", name,
+                     "--out", str(tmp_path / name)]) == 0
+    ast_rows, line_rows = ([json.loads(ln) for ln in
+                            (tmp_path / d / "localize.jsonl").read_text().splitlines()]
+                           for d in ("ast", "lines"))
+    assert {r["chunking"] for r in ast_rows} == {"ast"}
+    assert {r["chunking"] for r in line_rows} == {"lines"}
+    for r in [*ast_rows, *line_rows]:
+        assert len(r["ranked_regions"]) == len(r["ranked_tokens"])
+        assert r["offered"] == (r["region_depth"] is not None and r["region_depth"] <= 6)
+    with pytest.raises(SystemExit):
+        main([*base, "--chunking", "lines", "--out", str(tmp_path / "run"),
+              "--base-url", "http://localhost:1", "--model", "m"])
+
+
 def test_oracle_proves_every_task_fixable(repo):
     from mambaagent.evals.repofix import oracle
 

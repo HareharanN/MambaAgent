@@ -317,6 +317,7 @@ def main():
 
     base = f"http://{args.host}:{args.port}"
     out = []
+    failed_in_a_row = 0
     for i, ex in enumerate(rows):
         prompt, n_snips, n_tok, n_trunc = pack(
             ex, args.context_mode, args.budget, tok, embedder,
@@ -329,6 +330,11 @@ def main():
         except Exception as exc:                          # noqa: BLE001
             raw, wall, usage, err = "", 0.0, {}, \
                 f"{type(exc).__name__}: {exc}"[:160]
+        failed_in_a_row = failed_in_a_row + 1 if err else 0
+        if failed_in_a_row >= 5:
+            # A dead server would otherwise be scored as wrong answers.
+            sys.exit(f"5 requests in a row failed at sample {i}; nothing written. "
+                     f"Last error: {err}")
 
         pred = postprocess(raw, args.postprocess).strip()
         em = int(pred.split() == gold.split())
