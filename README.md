@@ -225,7 +225,8 @@ python eval/paper_numbers.py --repobench results/repobench --hefix results/human
 | `results/probes/` | Long-prompt coherence probes to 512,000 tokens, the serving-capacity sweeps for both models, and every server log |
 | `results/coherence/` | The 130M fine-tunes probed on normalized and raw Java source |
 | `results/repofix/` | Runs on an L40S 48 GB: repository repair for both models with normal retrieval (`repofix_*`) and with oracle localization (`*_goldin`, `*_goldonly`); the task set, the pilot set and the commit each repository was pinned to (`manifest.txt`); pilot runs; HumanEvalFix reruns (`hefix_*`); needle trials (`needle2_*.csv`; `needle_*.csv` is the first version); throughput runs (`bench/`, three per cell); every server log. Also the model-free checks (`localize*`, `oracle`) |
-| `paper/figures/` | The numbers behind each figure and table of the paper (CSV), every needle trial (`raw/`), the figures, and `make_figures.py`, which redraws them from the CSVs |
+| `results/session7/` | The paper's model comparisons: repair, HumanEvalFix and RepoBench on one L40S with matched decoding; throughput runs 4-5; power logs; indexing and token-budget checks. See `results/README.md` |
+| `paper/figures/` | From an earlier version of the paper: the numbers behind each figure and table of the paper (CSV), every needle trial (`raw/`), the figures, and `make_figures.py`, which redraws them from the CSVs |
 
 The trace files carry every turn's prompt size, output size, temperature, seed,
 round-trip time and raw response, which is what the per-turn cost table is
@@ -236,7 +237,8 @@ it only when retrying after a verbatim repeat. vLLM takes any sampling field a
 request leaves unset from the model's `generation_config.json`. For
 Qwen2.5-Coder-7B-Instruct that file sets, among others, a repetition penalty
 of 1.1, and every Instruct run here was served with it except
-`results/repofix/hefix_qwen7b_neutral`, served with `--generation-config vllm`.
+`results/repofix/hefix_qwen7b_neutral` and the accuracy runs in
+`results/session7/`, served with `--generation-config vllm`.
 Throughput runs (`bench/`) send no sampling fields.
 
 ## What is not here
